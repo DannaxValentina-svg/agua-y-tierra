@@ -1,0 +1,27 @@
+import { render, screen } from "@testing-library/react";
+import { describe, expect, it } from "vitest";
+import type { CoverSectionContent } from "@/lib/storymap/types";
+import { CoverSection } from "./CoverSection";
+
+const content: CoverSectionContent = {
+  type: "cover",
+  id: "portada",
+  eyebrow: "Maestría en Estudios Socioespaciales",
+  title: "El agua como articuladora socioespacial",
+  subtitle: "Una experiencia desde la Escuela Agroecológica.",
+  byline: { name: "Danna Valentina Castiblanco Castellanos", role: "Directora: Denisse Roca-Servat" },
+  scrollCue: "baja por el río",
+};
+
+describe("CoverSection", () => {
+  it("renders the title as the page's single h1", () => {
+    render(<CoverSection content={content} />);
+    expect(screen.getByRole("heading", { level: 1, name: content.title })).toBeInTheDocument();
+  });
+
+  it("renders the byline name and the scroll cue", () => {
+    render(<CoverSection content={content} />);
+    expect(screen.getByText(content.byline.name)).toBeInTheDocument();
+    expect(screen.getByText(content.scrollCue)).toBeInTheDocument();
+  });
+});

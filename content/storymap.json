@@ -1,0 +1,251 @@
+{
+  "meta": {
+    "title": "El agua, río abajo",
+    "description": "Una experiencia desde la Escuela Agroecológica (ESAGRO) en la vereda El Pajuí, San Francisco (Antioquia).",
+    "endNote": "El agua, río abajo · borrador para la sustentación"
+  },
+  "sections": [
+    {
+      "type": "cover",
+      "id": "portada",
+      "eyebrow": "Maestría en Estudios Socioespaciales · INER–UdeA · 2026",
+      "title": "El agua como articuladora socioespacial de la re-existencia",
+      "subtitle": "Una experiencia desde la Escuela Agroecológica (ESAGRO) en la vereda El Pajuí, San Francisco (Antioquia).",
+      "byline": {
+        "name": "Danna Valentina Castiblanco Castellanos",
+        "role": "Directora: Denisse Roca-Servat"
+      },
+      "scrollCue": "baja por el río"
+    },
+    {
+      "type": "question",
+      "id": "pregunta",
+      "align": "right",
+      "eyebrow": "La pregunta",
+      "question": "¿Cómo configura el agua el espacio de la finca, la vereda y la cuenca del río Santo Domingo, articulando las prácticas de cuidado, la gestión comunitaria y la autonomía campesina, en tensión con el ordenamiento territorial institucional?",
+      "objectives": [
+        "Comprender las prácticas de cuidado del agua y el suelo en la **finca** (cuerpo-territorio).",
+        "Identificar la gestión comunitaria y las relaciones hidrosociales en la **vereda** (la construcción de lo común).",
+        "Comprender las articulaciones alrededor del agua en la **cuenca** (defensa colectiva y re-existencia)."
+      ]
+    },
+    {
+      "type": "context",
+      "id": "contexto",
+      "eyebrow": "El territorio · un zoom que baja",
+      "title": "Dónde ocurre todo esto",
+      "items": [
+        {
+          "title": "San Francisco (Antioquia).",
+          "body": "Municipio de bosques y agua en el Oriente lejano; su misma riqueza hídrica lo puso en el mapa de la guerra y hoy en el de la disputa por sus fuentes."
+        },
+        {
+          "title": "La vereda El Pajuí.",
+          "body": "Laderas y quebradas regadas por afluentes del río Santo Domingo."
+        },
+        {
+          "title": "La finca El Algarrobo.",
+          "body": "Finca-escuela de la Asociación Campesina de Antioquia."
+        },
+        {
+          "title": "La ACA y la ESAGRO.",
+          "body": "La organización campesina y su escuela agroecológica, que trabaja de campesinx a campesinx y tiene en el convite su lugar de encuentro."
+        }
+      ],
+      "maps": [
+        {
+          "src": "/images/storymap/mapa-localizacion-san-francisco.jpg",
+          "alt": "Mapa de localización de San Francisco: Colombia, Antioquia, subregión del Oriente y el municipio",
+          "caption": "Localización de San Francisco: de Colombia al Oriente antioqueño y el municipio. Elaboración propia a partir de datos del IGAC.",
+          "width": 893,
+          "height": 502
+        },
+        {
+          "src": "/images/storymap/mapa-vereda-pajui-algarrobo.jpg",
+          "alt": "Mapa de la vereda El Pajuí y la finca El Algarrobo (ESAGRO) sobre imagen satelital",
+          "caption": "La vereda El Pajuí y la finca El Algarrobo (ESAGRO). Elaboración propia, MAGNA-SIRGAS / IGAC.",
+          "width": 900,
+          "height": 632
+        }
+      ]
+    },
+    {
+      "type": "roadmap",
+      "id": "mapa-conceptual",
+      "tag": "Hoja de ruta",
+      "title": "El mapa conceptual",
+      "body": "La finca, la vereda y la cuenca no son peldaños: son momentos de una misma trama que el agua teje (Massey). Aquí va el mapa de esas tres escalas. *Espacio reservado — lo insertás cuando esté listo.*"
+    },
+    {
+      "type": "methodology",
+      "id": "metodologia",
+      "align": "right",
+      "eyebrow": "Cómo llegué aquí",
+      "title": "Del taller que no fue, al acompañamiento",
+      "paragraphs": [
+        "La investigación nació como talleres de bordado y cartografía textil con mujeres. El territorio la reorientó: dejé la agenda y aprendí a estar, a escuchar, a embarrarme. Una etnografía situada, hecha en el estar.",
+        "La llamo una *poética de la atención*: hacerse disponible. Cada relatoría de las jornadas volvió a la ACA — el registro no salía solo hacia la tesis, regresaba al proceso. Ahí vive lo ético: reciprocidad y consentimiento."
+      ],
+      "pullQuote": {
+        "text": "Leer el agua entre escalas: la finca, la vereda y la cuenca.",
+        "cite": "el hilo que estructura el recorrido"
+      }
+    },
+    {
+      "type": "cluster",
+      "id": "afloramiento",
+      "eyebrow": "Afloramiento · la finca",
+      "title": "El cuerpo lee el agua",
+      "paragraphs": [
+        "En la finca, el campesinado hace la primera lectura de su propia condición: la humedad, el olor, la textura, la lombriz. Conocer el suelo es una forma de autonomía — la *soberanía diagnóstica*.",
+        "El saber campesino y el saber técnico trabajan juntos sin anularse. Lo ch'ixi, aquí, se toca con las manos."
+      ],
+      "pullQuote": {
+        "text": "\"No nace, el agua aflora.\"",
+        "cite": "Santiago Gómez, \"Machaca\" · promotor de la ACA"
+      },
+      "stamps": [
+        {
+          "src": "/images/storymap/foto-suelo-maiz-aca.jpg",
+          "alt": "Mano con la manilla de la ACA sobre el suelo sembrado de maíz y la cosecha de la finca",
+          "caption": "El suelo y la abundancia de la finca — la vida que el agua sostiene.",
+          "width": 640,
+          "height": 480
+        },
+        {
+          "src": "/images/storymap/foto-camiseta-mujeres-campesinas.jpg",
+          "alt": "Camiseta con la ilustración Mujeres campesinas, tejedoras, defensoras de la vida: una figura-cuerpo hecha de plantas",
+          "caption": "Mujeres campesinas, tejedoras y defensoras de la vida — el cuerpo-territorio y la trama que el agua teje.",
+          "width": 640,
+          "height": 535
+        }
+      ],
+      "cards": [
+        {
+          "title": "Soberanía diagnóstica",
+          "body": "Leer el suelo y el agua con el cuerpo: las tecnologías del cuidado."
+        },
+        {
+          "title": "El Plan de Finca",
+          "body": "Mapear la permanencia: memoria y deseos sobre el territorio."
+        },
+        {
+          "title": "Lo ch'ixi",
+          "body": "Saber campesino y saber técnico, juntos sin fundirse."
+        },
+        {
+          "title": "El fanzine",
+          "body": "Los saberes del suelo y el agua, devueltos al territorio."
+        }
+      ]
+    },
+    {
+      "type": "cluster",
+      "id": "vertiente",
+      "align": "right",
+      "eyebrow": "Vertiente · la vereda",
+      "title": "El agua se hace común",
+      "paragraphs": [
+        "La comunidad compró dos hectáreas para proteger el acueducto Manantial de Vida: rifas, aportes, trabajo compartido. Potreros que vuelven a ser bosque de recarga; tierra que sale del mercado.",
+        "Son relaciones hidrosociales leídas desde la comunalidad: otro ordenamiento, hecho desde abajo."
+      ],
+      "pullQuote": {
+        "text": "\"Para nosotros primero está el agua; si tenemos el agua, podemos desarrollar lo demás.\"",
+        "cite": "César Daza · Acueducto Comunitario Manantial de Vida"
+      },
+      "photoPlaceholder": "tu foto — el acueducto, el bosque de recarga, un convite",
+      "cards": [
+        {
+          "title": "Acuerdos hidrosociales",
+          "body": "Los pactos alrededor del agua, antes que la norma."
+        },
+        {
+          "title": "La compra de las 2 ha",
+          "body": "Tierra fuera del mercado para cuidar el acueducto: convite, rifas, aportes."
+        },
+        {
+          "title": "El agua como archivo",
+          "body": "En el cuidado del acueducto quedan las historias y la memoria del Pajuí."
+        },
+        {
+          "title": "El cercamiento de la guerra",
+          "body": "La historia de El Pajuí: despojo, desplazamiento y retorno con dignidad."
+        },
+        {
+          "title": "Cosmopolítica",
+          "body": "Un mundo donde caben muchos mundos."
+        }
+      ]
+    },
+    {
+      "type": "cluster",
+      "id": "cuenca",
+      "eyebrow": "Cuenca · la colisión",
+      "title": "Dos mapas sobre el mismo río",
+      "paragraphs": [
+        "En el río Santo Domingo chocan dos ordenamientos: el mapa del capital y el mapa de la vida. La incertidumbre misma del proyecto hidroeléctrico ya produce efectos sobre el territorio."
+      ],
+      "timeline": [
+        "1996 · primera solicitud",
+        "2013 · licencia CORNARE",
+        "+490 ha (EPM)",
+        "\"secreto empresarial\""
+      ],
+      "stamps": [
+        {
+          "src": "/images/storymap/dibujo-cuerpo-territorio-rio.jpg",
+          "alt": "Dibujo del cuerpo-territorio: una persona se dibuja y marca el cauce del río Santo Domingo, que cambió en 20 años",
+          "caption": "Cartografía del cuerpo-territorio: el cauce del río Santo Domingo, \"que ya no es como hace 20 años\".",
+          "width": 640,
+          "height": 480
+        }
+      ],
+      "cards": [
+        {
+          "title": "El agua institucional",
+          "body": "Concesión, licencia, oferta y demanda: el mapa del capital."
+        },
+        {
+          "title": "El agua campesina",
+          "body": "Vida, cuidado, permanencia: el mapa de la vida."
+        },
+        {
+          "title": "Ontologías relacionales",
+          "body": "Nada existe antes de las relaciones que lo constituyen (Escobar)."
+        },
+        {
+          "title": "La re-existencia",
+          "body": "Crear vida frente a la imposición de una sola forma de existir."
+        }
+      ]
+    },
+    {
+      "type": "closing",
+      "id": "desembocadura",
+      "eyebrow": "Desembocadura · reflexiones finales",
+      "title": "Lo que el agua dejó",
+      "intro": "El agua entrega lo que trae y deja al descubierto los hallazgos de este recorrido:",
+      "findings": [
+        "**El agua como articuladora socioespacial.** La finca, la vereda y la cuenca no son escalas separadas: son una trama que el agua mantiene unida. En El Pajuí, cuidar el agua más cercana es cuidar el río grande.",
+        "**La configuración hidrocomunitaria.** El cuidado de una fuente, los convites, el TECAM y la movilización son la misma trama — una forma de ordenar donde caben los desacuerdos. Se muestra multiespecie, cosmopolítica y comunal.",
+        "**El campesinado ordena el territorio.** A su manera y en sus ritmos (Plan de Finca, Plan de Vida Digna, TECAM). Su legitimidad nace del conocimiento de la comunidad, antes que del reconocimiento jurídico.",
+        "**Lo común, un campo de fricciones.** No se idealiza: se hace y se rehace conversando los desacuerdos, sobre todo cuando lo común está en riesgo.",
+        "**En términos metodológicos.** Investigar con el cuerpo puesto; reconocer los bordes de los propios alcances; la reciprocidad frente al ejercicio extractivo.",
+        "**Lo pedagógico de la ACA y la ESAGRO.** Una praxis autogestionada que enseña el territorio; la cebolla de huevo hace visible una relación que ya existe.",
+        "**La pregunta por la escuela.** El vínculo campo–ciudad, unido por el agua y la comida; llevar lo socioespacial al aula."
+      ],
+      "closingParagraph": "Y de ahí, aportes a debates abiertos: la Ley de Acueductos Comunitarios, el lugar del sujeto campesino en el ordenamiento y el acueducto con agencia. La deuda que se honra: la devolución a la ACA — el fanzine, la radio, volver al territorio.",
+      "pullQuote": {
+        "text": "El agua unió lo íntimo con lo político y el conocimiento con la vida. Suelto aquí la mano, sin dejar de hacer parte del juego de cuerdas.",
+        "cite": "el hilo sigue hasta el Magdalena"
+      },
+      "photoPlaceholder": "tu foto — el río grande, un atardecer, la comunidad"
+    },
+    {
+      "type": "thanks",
+      "id": "gracias",
+      "title": "Gracias",
+      "subtitle": "A la Asociación Campesina de Antioquia, a la ESAGRO y a la vereda El Pajuí. A Denisse. Lo recibido excede lo que cualquier tesis puede devolver."
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+/*
+ * Color tokens for the "El agua, río abajo" storymap: tierra (earth) as the
+ * base palette, agua (water) as the accent. Dark mode is driven by either
+ * prefers-color-scheme or an explicit [data-theme="dark"] override.
+ */
+:root {
+  --bg: #e7dfce;
+  --bg2: #d7cbb3;
+  --ink: #2e2a22;
+  --muted: #6f6453;
+  --tierra: #8a6a43;
+  --agua-1: #74b4c8;
+  --agua-2: #1f5e7a;
+  --accent: #1f6b7a;
+  --panel: rgba(248, 244, 236, 0.84);
+  --panel-brd: rgba(46, 42, 34, 0.14);
+  --sand: #c9b79b;
+  --stamp: #faf6ec;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14181a;
+    --bg2: #0e1315;
+    --ink: #ece4d6;
+    --muted: #a99f8c;
+    --tierra: #c79a66;
+    --agua-1: #5aa6bd;
+    --agua-2: #0e3b50;
+    --accent: #86c7d8;
+    --panel: rgba(20, 26, 28, 0.72);
+    --panel-brd: rgba(236, 228, 214, 0.16);
+    --sand: #3a3222;
+    --stamp: #efe9da;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #14181a;
+  --bg2: #0e1315;
+  --ink: #ece4d6;
+  --muted: #a99f8c;
+  --tierra: #c79a66;
+  --agua-1: #5aa6bd;
+  --agua-2: #0e3b50;
+  --accent: #86c7d8;
+  --panel: rgba(20, 26, 28, 0.72);
+  --panel-brd: rgba(236, 228, 214, 0.16);
+  --sand: #3a3222;
+  --stamp: #efe9da;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg2: var(--bg2);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-tierra: var(--tierra);
+  --color-agua-1: var(--agua-1);
+  --color-agua-2: var(--agua-2);
+  --color-accent: var(--accent);
+  --color-panel: var(--panel);
+  --color-panel-brd: var(--panel-brd);
+  --color-sand: var(--sand);
+  --color-stamp: var(--stamp);
+  --font-display: var(--font-fraunces);
+  --font-body: var(--font-hanken-grotesk);
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/*
+ * The polaroid-style corner-cut mask on figure photos. This four-gradient
+ * mask-composite trick has no Tailwind utility equivalent, so it stays here.
+ */
+.photo-stamp {
+  display: inline-block;
+  background: var(--stamp);
+  padding: 9px;
+  max-width: 100%;
+  box-shadow: 0 12px 26px -16px rgba(0, 0, 0, 0.6);
+  --r: 6px;
+  --g: 17px;
+  -webkit-mask:
+    radial-gradient(var(--r) at 50% 0, #0000 97%, #000) 0 0/var(--g) 100% repeat-x,
+    radial-gradient(var(--r) at 50% 100%, #0000 97%, #000) 0 100%/var(--g) 100% repeat-x,
+    radial-gradient(var(--r) at 0 50%, #0000 97%, #000) 0 0/100% var(--g) repeat-y,
+    radial-gradient(var(--r) at 100% 50%, #0000 97%, #000) 100% 0/100% var(--g) repeat-y;
+  -webkit-mask-composite: source-in, source-in, source-in;
+  mask-composite: intersect;
+}
+
+@keyframes pour {
+  0%,
+  100% {
+    opacity: 0.3;
+    transform: scaleY(0.7);
+  }
+  50% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
