@@ -18,6 +18,11 @@
       "scrollCue": "baja por el río"
     },
     {
+      "type": "epigraph",
+      "id": "epigrafe",
+      "text": "“Cuidar el agua más cercana es cuidar el río grande de la Magdalena”."
+    },
+    {
       "type": "question",
       "id": "pregunta",
       "align": "right",
@@ -74,7 +79,11 @@
       "id": "mapa-conceptual",
       "tag": "Hoja de ruta",
       "title": "El mapa conceptual",
-      "body": "La finca, la vereda y la cuenca no son peldaños: son momentos de una misma trama que el agua teje (Massey). Aquí va el mapa de esas tres escalas. *Espacio reservado — lo insertás cuando esté listo.*"
+      "body": "La finca, la vereda y la cuenca no son peldaños: son momentos de una misma trama que el agua teje (Massey). Este es el mapa de esas tres escalas.",
+      "navigationMap": {
+        "title": "Mapa de navegación",
+        "cta": "Abrir el mapa"
+      }
     },
     {
       "type": "methodology",

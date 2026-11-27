@@ -1,0 +1,267 @@
+{
+  "title": "MAPA DE NAVEGACIÓN",
+  "subtitle": "¿Cómo el agua configura el espacio de la finca, la vertiente y la cuenca?",
+  "stage": {
+    "width": 1680,
+    "height": 1690
+  },
+  "background": {
+    "src": "/images/storymap/mapa-navegacion-paisaje.svg",
+    "width": 1680,
+    "height": 1690
+  },
+  "fields": [
+    {
+      "kind": "s",
+      "label": "Configuración socioespacial",
+      "left": 255.0,
+      "top": 148.0
+    },
+    {
+      "kind": "o",
+      "label": "Onto-epistemológico",
+      "left": 765.0,
+      "top": 148.0
+    },
+    {
+      "kind": "e",
+      "label": "Ecología política del agua",
+      "left": 1275.0,
+      "top": 148.0
+    }
+  ],
+  "axisTitle": {
+    "text": "Recorrido de la\ninvestigación",
+    "top": 152.0
+  },
+  "axes": [
+    {
+      "name": "Finca",
+      "chapter": "II · Afloramiento",
+      "summary": "El agua aflora y el cuerpo se hace territorio",
+      "top": 266.0
+    },
+    {
+      "name": "Vertiente",
+      "chapter": "III · La vereda",
+      "summary": "La producción de lo común",
+      "top": 564.0
+    },
+    {
+      "name": "Cuenca",
+      "chapter": "IV · Dos órdenes en tensión",
+      "summary": "Defensa colectiva del agua",
+      "top": 842.0
+    },
+    {
+      "name": "Desembocadura",
+      "chapter": "V · El agua sigue su camino",
+      "summary": "Hallazgos y reflexiones del recorrido",
+      "top": 1266.0
+    }
+  ],
+  "spine": {
+    "top": 200.0,
+    "height": 1062.0,
+    "drops": [
+      74.0,
+      372.0,
+      650.0,
+      1074.0
+    ]
+  },
+  "cells": [
+    {
+      "left": 170.4,
+      "top": 190.0,
+      "width": 469.2,
+      "cards": [
+        {
+          "kind": "s",
+          "title": "Producción del espacio",
+          "authors": "Henri Lefebvre",
+          "link": "↳ 2.5 · el Plan de Finca"
+        }
+      ]
+    },
+    {
+      "left": 680.4,
+      "top": 190.0,
+      "width": 469.2,
+      "cards": [
+        {
+          "kind": "o",
+          "title": "Lo ch'ixi",
+          "authors": "Silvia Rivera Cusicanqui",
+          "link": "↳ 2.4 · cromatografía y biofábrica"
+        },
+        {
+          "kind": "o",
+          "title": "Ontología relacional",
+          "authors": "Arturo Escobar",
+          "link": "↳ 2.3 · el suelo ↻ vuelve en 4.3"
+        }
+      ]
+    },
+    {
+      "left": 1190.4,
+      "top": 190.0,
+      "width": 469.2,
+      "cards": [
+        {
+          "kind": "e",
+          "title": "Ciclo hidrosocial",
+          "authors": "Jamie Linton y Jessica Budds",
+          "link": "↳ 2.1 · cuando el agua aflora"
+        },
+        {
+          "kind": "e",
+          "title": "Cuerpo-territorio",
+          "authors": "Lorena Cabnal · Delmy Tania Cruz Hernández",
+          "link": "↳ 2.2 · la escala del cuerpo"
+        }
+      ]
+    },
+    {
+      "left": 170.4,
+      "top": 486.0,
+      "width": 469.2,
+      "cards": [
+        {
+          "kind": "s",
+          "title": "Territorio como expresión",
+          "authors": "Vinciane Despret",
+          "link": "↳ 3.6 · la convivencia y el bosque"
+        }
+      ]
+    },
+    {
+      "left": 680.4,
+      "top": 486.0,
+      "width": 469.2,
+      "cards": [
+        {
+          "kind": "o",
+          "title": "Multiespecie (y lo cosmopolítico)",
+          "authors": "Donna Haraway · Marisol de la Cadena · Isabelle Stengers",
+          "link": "↳ 3.6 · el guaco, la arriera, el mico"
+        }
+      ]
+    },
+    {
+      "left": 1190.4,
+      "top": 486.0,
+      "width": 469.2,
+      "cards": [
+        {
+          "kind": "e",
+          "title": "Relaciones hidrosociales",
+          "authors": "Rutgerd Boelens · Denisse Roca-Servat",
+          "link": "↳ 3.3–3.4 · lo común, los acuerdos"
+        }
+      ]
+    },
+    {
+      "left": 170.4,
+      "top": 724.0,
+      "width": 469.2,
+      "cards": [
+        {
+          "kind": "s",
+          "title": "Ordenamiento territorial",
+          "authors": "Mariana Arzeno",
+          "link": "↳ 4.1 · EOT, POMCA, licencia"
+        },
+        {
+          "kind": "s",
+          "title": "Bioespacio",
+          "authors": "Orlando Fals Borda",
+          "link": "↳ 4.2 · el orden común"
+        },
+        {
+          "kind": "s",
+          "title": "Escala · geometrías del poder",
+          "authors": "Doreen Massey",
+          "link": "↳ 4.1–4.2 · la cuenca en disputa"
+        }
+      ]
+    },
+    {
+      "left": 680.4,
+      "top": 724.0,
+      "width": 469.2,
+      "cards": [
+        {
+          "kind": "o",
+          "title": "El campesinado como sujeto",
+          "authors": "Jennifer Devine, Diana Ojeda y Soraya Yie Garzón",
+          "link": "↳ 4.2 · el sujeto que ordena"
+        },
+        {
+          "kind": "o",
+          "title": "Autonomía y ontología relacional",
+          "authors": "Arturo Escobar",
+          "link": "↳ 4.3 · dos mundos de agua ↻ viene de 2.3"
+        },
+        {
+          "kind": "o",
+          "title": "Re-existencia",
+          "authors": "Adolfo Albán Achinte",
+          "link": "↳ 4.2–4.4 · los planes, en clave de re-existencia"
+        }
+      ]
+    },
+    {
+      "left": 1190.4,
+      "top": 724.0,
+      "width": 469.2,
+      "cards": [
+        {
+          "kind": "e",
+          "title": "Lo hidrocomún",
+          "authors": "Lisa Blackmore",
+          "link": "↳ 4.4 · el agua como bien común"
+        }
+      ]
+    }
+  ],
+  "hub": {
+    "top": 414.0,
+    "title": "SOBERANÍA DIAGNÓSTICA",
+    "body": "Categoría emergente en la escala de la finca (cap.II), leer con el cuerpo las condiciones del suelo y del agua."
+  },
+  "synthesis": {
+    "top": 1128.0,
+    "title": "CONFIGURACIÓN\nHIDROCOMUNITARIA",
+    "subtitle": "Categoría emergente que reúne el recorrido entre las escalas",
+    "body": "Trama territorial que se produce en las relaciones construidas alrededor del agua, poniendo en relación prácticas, significados, conocimientos, personas, seres más que humanos y las escalas que el agua enhebra. Es **multiespecie, comunal, multiescalar y re-existente**, leída desde **lo ch'ixi**, y su primera expresión, en la finca, aparece a través de la soberanía diagnóstica."
+  },
+  "strip": {
+    "top": 1360.0,
+    "method": "**El método:** Se sigue el agua entre las escalas, sistematizando la experiencia de las jornadas de la ESAGRO desde una mirada situada y feminista. El territorio se escucha como una polifonía de voces, y por eso cada concepto toma cuerpo en momentos concretos del trabajo de campo.",
+    "scale": "**La escala:** La finca, la vertiente y la cuenca son momentos de un mismo recorrido que el agua va tejiendo, donde las relaciones se prolongan y cambian de sentido al pasar de una a otra. Por eso la escala no funciona como una jerarquía (Doreen Massey) y un mismo concepto puede volver a aparecer en varios capítulos.",
+    "disagreement": "**El desacuerdo:** Lo común se hace y se rehace en la fricción, las diferencias y conflictos hacen parte de la configuración hidrocomunitaria.",
+    "bridgesTitle": "Puentes entre campos",
+    "bridges": [
+      "**El otro orden:** bioespacio, re-existencia y comunalidad nombran el mundo propio campesino desde los tres campos.",
+      "**El agua-hilo:** lo multiespecie y el ciclo hidrosocial leen el agua como un entramado socionatural y más que humano.",
+      "**El sujeto que ordena:** el campesinado, como sujeto político y territorial, articula los tres campos en cada escala.",
+      "**La tensión:** agua-recurso y agua-vida, dos formas de relacionarse con el agua que lo ch'ixi sostiene sin fundirlas."
+    ],
+    "legend": [
+      {
+        "kind": "s",
+        "label": "Configuración socioespacial"
+      },
+      {
+        "kind": "o",
+        "label": "Onto-epistemológico"
+      },
+      {
+        "kind": "e",
+        "label": "Ecología política del agua"
+      }
+    ],
+    "legendNote": "↳ dónde el concepto se encuentra con el campo"
+  }
+}

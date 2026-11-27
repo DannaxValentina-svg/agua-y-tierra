@@ -27,10 +27,19 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
+    // suppressHydrationWarning: browser extensions (e.g. Dark Reader) add
+    // attributes to <html> before React hydrates. This only silences
+    // attribute mismatches on <html> itself, not on its children.
     <html
       lang="es"
       className={`${fraunces.variable} ${hankenGrotesk.variable} h-full antialiased`}
+      suppressHydrationWarning
     >
+      <head>
+        {/* The site has its own dark theme; ask the Dark Reader extension not
+            to restyle it (its inline edits cause hydration mismatches). */}
+        <meta name="darkreader-lock" />
+      </head>
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
   );

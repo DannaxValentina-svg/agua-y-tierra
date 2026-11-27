@@ -1,6 +1,7 @@
 import type { StorymapContent, StorymapSection } from "@/lib/storymap/types";
 import { RiverBackground } from "./RiverBackground";
 import { CoverSection } from "./sections/CoverSection";
+import { EpigraphSection } from "./sections/EpigraphSection";
 import { QuestionSection } from "./sections/QuestionSection";
 import { ContextSection } from "./sections/ContextSection";
 import { RoadmapSection } from "./sections/RoadmapSection";
@@ -13,6 +14,8 @@ function renderSection(section: StorymapSection) {
   switch (section.type) {
     case "cover":
       return <CoverSection content={section} />;
+    case "epigraph":
+      return <EpigraphSection content={section} />;
     case "question":
       return <QuestionSection content={section} />;
     case "context":

@@ -1,11 +1,21 @@
 import type { RoadmapSectionContent } from "@/lib/storymap/types";
+import { getNavigationMapContent } from "@/lib/storymap/content";
 import { Section } from "../Section";
 import { InlineText } from "../InlineText";
+import { NavigationMap } from "../navigation-map/NavigationMap";
+import { NavigationMapDialog } from "../navigation-map/NavigationMapDialog";
 
 export function RoadmapSection({ content }: { content: RoadmapSectionContent }) {
+  const clickable = content.navigationMap
+    ? "transition-transform duration-200 hover:-translate-y-1 has-[button:focus-visible]:outline-2 has-[button:focus-visible]:outline-offset-4 has-[button:focus-visible]:outline-accent"
+    : "";
+  const map = content.navigationMap ? getNavigationMapContent() : null;
+
   return (
     <Section>
-      <div className="mx-auto max-w-[44rem] rounded-2xl border-2 border-dashed border-accent bg-panel p-[clamp(28px,6vw,64px)] text-center">
+      <div
+        className={`relative mx-auto max-w-[44rem] rounded-2xl border-2 border-dashed border-accent bg-panel p-[clamp(28px,6vw,64px)] text-center ${clickable}`}
+      >
         <p className="text-[0.76rem] font-bold uppercase tracking-[0.18em] text-accent">
           {content.tag}
         </p>
@@ -15,6 +25,15 @@ export function RoadmapSection({ content }: { content: RoadmapSectionContent }) 
         <p className="mx-auto max-w-[34rem] text-muted">
           <InlineText text={content.body} />
         </p>
+        {content.navigationMap && map && (
+          <NavigationMapDialog
+            link={content.navigationMap}
+            width={map.stage.width}
+            height={map.stage.height}
+          >
+            <NavigationMap content={map} />
+          </NavigationMapDialog>
+        )}
       </div>
     </Section>
   );

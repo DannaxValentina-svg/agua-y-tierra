@@ -1,7 +1,7 @@
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { getStorymapContent } from "./content";
+import { getNavigationMapContent, getStorymapContent } from "./content";
 
 describe("getStorymapContent", () => {
   const content = getStorymapContent();
@@ -22,6 +22,7 @@ describe("getStorymapContent", () => {
     expect(types).toEqual(
       new Set([
         "cover",
+        "epigraph",
         "question",
         "context",
         "roadmap",
@@ -52,6 +53,16 @@ describe("getStorymapContent", () => {
       expect(image.width).toBeGreaterThan(0);
       expect(image.height).toBeGreaterThan(0);
     }
+  });
+
+  it("gives the navigation map a background that exists and cards in every field", () => {
+    const map = getNavigationMapContent();
+    expect(existsSync(path.join(process.cwd(), "public", map.background.src))).toBe(true);
+    expect(map.background.width).toBe(map.stage.width);
+    expect(map.background.height).toBe(map.stage.height);
+
+    const kinds = new Set(map.cells.flatMap((cell) => cell.cards.map((card) => card.kind)));
+    expect(kinds).toEqual(new Set(map.fields.map((field) => field.kind)));
   });
 
   it("gives each cluster section at least one card", () => {

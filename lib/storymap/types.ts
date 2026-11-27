@@ -37,6 +37,15 @@ export interface CoverSectionContent {
   scrollCue: string;
 }
 
+/** A standalone card holding a single phrase, e.g. right after the cover. */
+export interface EpigraphSectionContent {
+  type: "epigraph";
+  id: string;
+  text: string;
+  /** Optional attribution shown under the phrase. */
+  cite?: string;
+}
+
 export interface QuestionSectionContent {
   type: "question";
   id: string;
@@ -55,12 +64,21 @@ export interface ContextSectionContent {
   maps: MapFigure[];
 }
 
+/** A button on a roadmap card that opens the navigation map in a dialog. */
+export interface NavigationMapLink {
+  /** Dialog heading. */
+  title: string;
+  /** Label for the button that opens the dialog. */
+  cta: string;
+}
+
 export interface RoadmapSectionContent {
   type: "roadmap";
   id: string;
   tag: string;
   title: string;
   body: string;
+  navigationMap?: NavigationMapLink;
 }
 
 export interface MethodologySectionContent {
@@ -108,6 +126,7 @@ export interface ThanksSectionContent {
 
 export type StorymapSection =
   | CoverSectionContent
+  | EpigraphSectionContent
   | QuestionSectionContent
   | ContextSectionContent
   | RoadmapSectionContent
@@ -125,4 +144,43 @@ export interface StorymapMeta {
 export interface StorymapContent {
   meta: StorymapMeta;
   sections: StorymapSection[];
+}
+
+/* ---- Mapa de navegación (content/mapa-navegacion.json) ----
+ * Positions are in stage pixels: the map is laid out on a fixed
+ * stage (width × height) and scaled as a whole to fit the screen.
+ * Field kinds: s = socioespacial, o = onto-epistemológico, e = ecología política.
+ */
+export type NavigationMapField = "s" | "o" | "e";
+
+export interface NavigationMapCard {
+  kind: NavigationMapField;
+  title: string;
+  authors: string;
+  /** Where the concept meets the fieldwork (chapter reference). */
+  link: string;
+}
+
+export interface NavigationMapContent {
+  title: string;
+  subtitle: string;
+  stage: { width: number; height: number };
+  background: { src: string; width: number; height: number };
+  fields: { kind: NavigationMapField; label: string; left: number; top: number }[];
+  axisTitle: { text: string; top: number };
+  axes: { name: string; chapter: string; summary: string; top: number }[];
+  spine: { top: number; height: number; drops: number[] };
+  cells: { left: number; top: number; width: number; cards: NavigationMapCard[] }[];
+  hub: { top: number; title: string; body: string };
+  synthesis: { top: number; title: string; subtitle: string; body: string };
+  strip: {
+    top: number;
+    method: string;
+    scale: string;
+    disagreement: string;
+    bridgesTitle: string;
+    bridges: string[];
+    legend: { kind: NavigationMapField; label: string }[];
+    legendNote: string;
+  };
 }

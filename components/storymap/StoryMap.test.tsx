@@ -27,6 +27,17 @@ describe("StoryMap", () => {
     }
   });
 
+  it("renders the epigraph card right after the cover", () => {
+    const index = content.sections.findIndex((section) => section.type === "epigraph");
+    expect(content.sections[index - 1]?.type).toBe("cover");
+
+    const epigraph = content.sections[index];
+    render(<StoryMap content={content} />);
+    if (epigraph.type === "epigraph") {
+      expect(screen.getByText(epigraph.text).closest("blockquote")).toBeInTheDocument();
+    }
+  });
+
   it("renders the closing end note", () => {
     render(<StoryMap content={content} />);
     expect(screen.getByText(content.meta.endNote)).toBeInTheDocument();
