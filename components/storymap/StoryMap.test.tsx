@@ -21,7 +21,7 @@ describe("StoryMap", () => {
   it("renders every section from the content file", () => {
     render(<StoryMap content={content} />);
     for (const section of content.sections) {
-      if ("title" in section) {
+      if ("title" in section && section.title) {
         expect(screen.getByText(section.title)).toBeInTheDocument();
       }
     }
@@ -38,8 +38,13 @@ describe("StoryMap", () => {
     }
   });
 
-  it("renders the closing end note", () => {
-    render(<StoryMap content={content} />);
-    expect(screen.getByText(content.meta.endNote)).toBeInTheDocument();
+  it("renders the end note only when the content has one", () => {
+    const { unmount } = render(
+      <StoryMap content={{ ...content, meta: { ...content.meta, endNote: "Nota final" } }} />,
+    );
+    expect(screen.getByText("Nota final")).toBeInTheDocument();
+    unmount();
+    render(<StoryMap content={{ ...content, meta: { ...content.meta, endNote: undefined } }} />);
+    expect(screen.queryByText("Nota final")).not.toBeInTheDocument();
   });
 });

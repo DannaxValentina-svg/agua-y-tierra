@@ -33,6 +33,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="es"
       className={`${fraunces.variable} ${hankenGrotesk.variable} h-full antialiased`}
+      data-snap={meta.scrollSnap ?? "off"}
       suppressHydrationWarning
     >
       <head>

@@ -17,4 +17,11 @@ describe("NumberedList", () => {
     render(<NumberedList items={["comprender la **finca** y su cuidado"]} />);
     expect(screen.getByText("finca").tagName).toBe("STRONG");
   });
+
+  it("shows unnumbered drops instead of numbers with marker=\"drop\"", () => {
+    const { container } = render(<NumberedList items={["primero", "segundo"]} marker="drop" />);
+    const items = screen.getAllByRole("listitem");
+    expect(items[0]).toHaveTextContent(/^primero$/);
+    expect(container.querySelectorAll('[data-marker="drop"]')).toHaveLength(2);
+  });
 });

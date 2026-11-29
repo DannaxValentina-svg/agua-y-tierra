@@ -21,7 +21,7 @@ content.
 
 All page copy lives in `content/storymap.json`, typed by
 `lib/storymap/types.ts`. The page is an ordered list of sections, each
-tagged with a `type` (`cover`, `epigraph`, `question`, `context`, `roadmap`,
+tagged with a `type` (`cover`, `epigraph`, `question`, `objectives`, `context`, `roadmap`,
 `methodology`, `cluster`, `closing`, `thanks`). `components/storymap/StoryMap.tsx`
 dispatches each section's content to the matching component under
 `components/storymap/sections/`.

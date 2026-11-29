@@ -21,7 +21,7 @@ export function Section({
 
   return (
     <section
-      className={`relative z-[1] flex min-h-[84vh] flex-col justify-center py-[12vh] ${alignment} ${className}`}
+      className={`relative z-[1] flex min-h-[100svh] flex-col justify-center py-[3svh] ${alignment} ${className}`}
     >
       {children}
     </section>

@@ -9,7 +9,6 @@ describe("getStorymapContent", () => {
   it("exposes page metadata", () => {
     expect(content.meta.title).toBeTruthy();
     expect(content.meta.description).toBeTruthy();
-    expect(content.meta.endNote).toBeTruthy();
   });
 
   it("gives every section a unique id", () => {
@@ -24,9 +23,13 @@ describe("getStorymapContent", () => {
         "cover",
         "epigraph",
         "question",
+        "objectives",
         "context",
         "roadmap",
         "methodology",
+        "photo-steps",
+        "plate",
+        "concepts",
         "cluster",
         "closing",
         "thanks",
@@ -41,6 +44,15 @@ describe("getStorymapContent", () => {
     for (const section of content.sections) {
       if (section.type === "context") {
         images.push(...section.maps);
+      }
+      if (section.type === "plate" && section.image) images.push(section.image);
+      if (section.type === "concepts") {
+        for (const card of section.cards)
+          for (const group of card.detail?.groups ?? [])
+            for (const photo of group.photos) if (photo.image) images.push(photo.image);
+      }
+      if (section.type === "photo-steps") {
+        for (const photo of section.photos) if (photo.image) images.push(photo.image);
       }
       if (section.type === "cluster" && section.stamps) {
         images.push(...section.stamps);
@@ -69,6 +81,15 @@ describe("getStorymapContent", () => {
     for (const section of content.sections) {
       if (section.type === "cluster") {
         expect(section.cards.length).toBeGreaterThan(0);
+      }
+    }
+  });
+
+  it("gives every table row as many cells as the table has columns", () => {
+    for (const section of content.sections) {
+      if (section.type !== "methodology" || !section.table) continue;
+      for (const row of section.table.rows) {
+        expect(row).toHaveLength(section.table.columns.length);
       }
     }
   });

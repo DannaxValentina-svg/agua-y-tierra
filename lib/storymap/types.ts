@@ -35,6 +35,11 @@ export interface CoverSectionContent {
     role: string;
   };
   scrollCue: string;
+  /** Labels for the optional "fullscreen" toggle on the cover. */
+  fullscreen?: {
+    enter: string;
+    exit: string;
+  };
 }
 
 /** A standalone card holding a single phrase, e.g. right after the cover. */
@@ -52,7 +57,15 @@ export interface QuestionSectionContent {
   align: "right";
   eyebrow: string;
   question: string;
-  objectives: string[];
+}
+
+/** The specific objectives, on their own card right after the question. */
+export interface ObjectivesSectionContent {
+  type: "objectives";
+  id: string;
+  align?: "right";
+  eyebrow: string;
+  items: string[];
 }
 
 export interface ContextSectionContent {
@@ -81,6 +94,19 @@ export interface RoadmapSectionContent {
   navigationMap?: NavigationMapLink;
 }
 
+/** A small data table: header labels plus rows of the same length. */
+export interface DataTable {
+  columns: string[];
+  rows: string[][];
+}
+
+/** A labelled list of dates, plus an optional extra line marked with "+". */
+export interface FieldworkList {
+  heading: string;
+  items: string[];
+  extra?: string;
+}
+
 export interface MethodologySectionContent {
   type: "methodology";
   id: string;
@@ -88,7 +114,105 @@ export interface MethodologySectionContent {
   eyebrow: string;
   title: string;
   paragraphs: string[];
-  pullQuote: PullQuote;
+  /** Optional table shown after the paragraphs. */
+  table?: DataTable;
+  /** Optional list of fieldwork days shown after the paragraphs. */
+  fieldwork?: FieldworkList;
+  pullQuote?: PullQuote;
+  /** Optional side cards, laid out like the cluster sections' cards. */
+  cards?: CardItem[];
+}
+
+/**
+ * A photo "taped" to the page. Until the real file is added, leave out
+ * `image` and the caption is shown on a blank placeholder.
+ */
+export interface TapedPhoto {
+  caption: string;
+  image?: {
+    src: string;
+    alt: string;
+    width: number;
+    height: number;
+  };
+}
+
+/** Field photos taped to the page, beside a list of numbered steps. */
+export interface PhotoStepsSectionContent {
+  type: "photo-steps";
+  id: string;
+  eyebrow: string;
+  title: string;
+  photos: TapedPhoto[];
+  /** Short heading above the steps, e.g. whose method they follow. */
+  stepsHeading: string;
+  /** Each step supports the inline `**bold**`/`*italic*` markup. */
+  steps: string[];
+  /** Optional line shown after the steps. */
+  closing?: string;
+}
+
+/**
+ * A single full-width plate (lámina). Until the file is added, leave out
+ * `image` and a placeholder with `placeholder` as its label is shown.
+ */
+export interface PlateSectionContent {
+  type: "plate";
+  id: string;
+  placeholder: string;
+  image?: {
+    src: string;
+    alt: string;
+    width: number;
+    height: number;
+  };
+  caption?: string;
+}
+
+/** One group of techniques inside a concept card's detail panel. */
+export interface TechniqueGroup {
+  title: string;
+  /** Short gloss after the title, e.g. "leer". */
+  subtitle?: string;
+  techniques: string[];
+  photos: TapedPhoto[];
+}
+
+/** Extra content a concept card reveals when clicked. */
+export interface ConceptDetail {
+  /** Label of the card's open button, e.g. "Ver las tecnologías del cuidado". */
+  cta: string;
+  /** Phrase heading the panel. */
+  lead: string;
+  /** Short titled points (title — body), shown side by side. */
+  points?: CardItem[];
+  /** Groups of techniques, each with its photos. */
+  groups?: TechniqueGroup[];
+  /** Closing line at the foot of the panel. */
+  note?: string;
+}
+
+/** A concept card: bold title, short paragraph and optional authors. */
+export interface ConceptCard {
+  title: string;
+  body: string;
+  /** Shown in italics at the foot of the card. */
+  authors?: string;
+  /** If set, clicking the card opens a panel with this content. */
+  detail?: ConceptDetail;
+}
+
+/**
+ * A station opener: eyebrow, a wide horizontal title, a one-line framing
+ * sentence and a row of equal-size concept cards.
+ */
+export interface ConceptsSectionContent {
+  type: "concepts";
+  id: string;
+  eyebrow: string;
+  title: string;
+  lead: string;
+  cards: ConceptCard[];
 }
 
 export interface ClusterSectionContent {
@@ -105,16 +229,22 @@ export interface ClusterSectionContent {
   cards: CardItem[];
 }
 
+/**
+ * The closing reflections. Every part is optional so the closing can be
+ * split across several cards (each fitting one screen): e.g. one card
+ * with the findings, the next with the final paragraph, quote and photo.
+ */
 export interface ClosingSectionContent {
   type: "closing";
   id: string;
-  eyebrow: string;
-  title: string;
-  intro: string;
-  findings: string[];
-  closingParagraph: string;
-  pullQuote: PullQuote;
-  photoPlaceholder: string;
+  eyebrow?: string;
+  title?: string;
+  intro?: string;
+  /** Shown in two columns on wide screens. */
+  findings?: string[];
+  closingParagraph?: string;
+  pullQuote?: PullQuote;
+  photoPlaceholder?: string;
 }
 
 export interface ThanksSectionContent {
@@ -128,17 +258,29 @@ export type StorymapSection =
   | CoverSectionContent
   | EpigraphSectionContent
   | QuestionSectionContent
+  | ObjectivesSectionContent
   | ContextSectionContent
   | RoadmapSectionContent
   | MethodologySectionContent
+  | PhotoStepsSectionContent
+  | PlateSectionContent
+  | ConceptsSectionContent
   | ClusterSectionContent
   | ClosingSectionContent
   | ThanksSectionContent;
 
+/**
+ * Page scroll snapping: "mandatory" always settles on a card, "proximity"
+ * only when the scroll stops near one, "off" scrolls freely.
+ */
+export type ScrollSnapMode = "mandatory" | "proximity" | "off";
+
 export interface StorymapMeta {
   title: string;
   description: string;
-  endNote: string;
+  /** Optional small line under the last section. */
+  endNote?: string;
+  scrollSnap?: ScrollSnapMode;
 }
 
 export interface StorymapContent {

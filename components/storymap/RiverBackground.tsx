@@ -30,7 +30,10 @@ export function RiverBackground() {
         <svg
           viewBox="0 0 100 1000"
           preserveAspectRatio="none"
-          className="block h-full w-full"
+          // overflow-visible: at the mouth the river is wider than the
+          // centered column and spreads to the screen's edges (the body's
+          // overflow-x: hidden keeps it from adding a horizontal scroll).
+          className="block h-full w-full overflow-visible"
         >
           <defs>
             <linearGradient id="agua" x1="0" y1="0" x2="0" y2="1">

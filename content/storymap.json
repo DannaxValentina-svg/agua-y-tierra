@@ -2,7 +2,7 @@
   "meta": {
     "title": "El agua, río abajo",
     "description": "Una experiencia desde la Escuela Agroecológica (ESAGRO) en la vereda El Pajuí, San Francisco (Antioquia).",
-    "endNote": "El agua, río abajo · borrador para la sustentación"
+    "scrollSnap": "mandatory"
   },
   "sections": [
     {
@@ -15,7 +15,11 @@
         "name": "Danna Valentina Castiblanco Castellanos",
         "role": "Directora: Denisse Roca-Servat"
       },
-      "scrollCue": "baja por el río"
+      "scrollCue": "sigamos el agua",
+      "fullscreen": {
+        "enter": "Pantalla completa",
+        "exit": "Salir de pantalla completa"
+      }
     },
     {
       "type": "epigraph",
@@ -27,11 +31,16 @@
       "id": "pregunta",
       "align": "right",
       "eyebrow": "La pregunta",
-      "question": "¿Cómo configura el agua el espacio de la finca, la vereda y la cuenca del río Santo Domingo, articulando las prácticas de cuidado, la gestión comunitaria y la autonomía campesina, en tensión con el ordenamiento territorial institucional?",
-      "objectives": [
-        "Comprender las prácticas de cuidado del agua y el suelo en la **finca** (cuerpo-territorio).",
-        "Identificar la gestión comunitaria y las relaciones hidrosociales en la **vereda** (la construcción de lo común).",
-        "Comprender las articulaciones alrededor del agua en la **cuenca** (defensa colectiva y re-existencia)."
+      "question": "¿Cómo configura el agua el espacio de la finca, la vereda y la cuenca del río Santo Domingo, articulando las prácticas de cuidado, la gestión comunitaria y la autonomía campesina, en tensión con el ordenamiento territorial institucional?"
+    },
+    {
+      "type": "objectives",
+      "id": "objetivos",
+      "eyebrow": "Objetivos específicos",
+      "items": [
+        "Comprender las prácticas cotidianas de cuidado y conservación del agua y el suelo en la escala de la finca, reconociéndolas como estrategias que configuran la dimensión íntima del cuerpo-territorio.",
+        "Identificar las formas de gestión comunitaria y las relaciones hidrosociales en la escala de la vereda, como procesos de construcción de lo común y fortalecimiento del tejido social.",
+        "Comprender las formas de articulación que se producen alrededor del agua en la escala de la cuenca del río Santo Domingo, relacionadas con la defensa colectiva del territorio y la re-existencia campesina frente al modelo de desarrollo impuesto."
       ]
     },
     {
@@ -41,19 +50,19 @@
       "title": "Dónde ocurre todo esto",
       "items": [
         {
-          "title": "San Francisco (Antioquia).",
+          "title": "Localización general.",
           "body": "Municipio de bosques y agua en el Oriente lejano; su misma riqueza hídrica lo puso en el mapa de la guerra y hoy en el de la disputa por sus fuentes."
         },
         {
-          "title": "La vereda El Pajuí.",
+          "title": "Localización de la vereda.",
           "body": "Laderas y quebradas regadas por afluentes del río Santo Domingo."
         },
         {
-          "title": "La finca El Algarrobo.",
+          "title": "Localización de la finca.",
           "body": "Finca-escuela de la Asociación Campesina de Antioquia."
         },
         {
-          "title": "La ACA y la ESAGRO.",
+          "title": "La ESAGRO y la ACA.",
           "body": "La organización campesina y su escuela agroecológica, que trabaja de campesinx a campesinx y tiene en el convite su lugar de encuentro."
         }
       ],
@@ -89,16 +98,143 @@
       "type": "methodology",
       "id": "metodologia",
       "align": "right",
-      "eyebrow": "Cómo llegué aquí",
+      "eyebrow": "Metodología",
       "title": "Del taller que no fue, al acompañamiento",
       "paragraphs": [
-        "La investigación nació como talleres de bordado y cartografía textil con mujeres. El territorio la reorientó: dejé la agenda y aprendí a estar, a escuchar, a embarrarme. Una etnografía situada, hecha en el estar.",
-        "La llamo una *poética de la atención*: hacerse disponible. Cada relatoría de las jornadas volvió a la ACA — el registro no salía solo hacia la tesis, regresaba al proceso. Ahí vive lo ético: reciprocidad y consentimiento."
+        "Al llegar a la Escuela Agroecológica de la ACA acompañé a los campesinos y campesinas como relatora del proceso, y como mediadora de la polifonía de voces que quedó plasmada en el texto.",
+        "Fueron cuatro jornadas en la finca El Algarrobo, en El Pajuí, y una en el Festival del Agua en San Luis. En cada una observé, conversé, fotografié y llevé el diario de campo con mis apreciaciones, pero sobre todo participé.",
+        "Sistematicé lo vivido desde una mirada situada y feminista, con la *poética de la atención* como forma de estar y de hacerme disponible."
       ],
-      "pullQuote": {
-        "text": "Leer el agua entre escalas: la finca, la vereda y la cuenca.",
-        "cite": "el hilo que estructura el recorrido"
-      }
+      "fieldwork": {
+        "heading": "Jornadas de la ESAGRO (El Algarrobo, El Pajuí):",
+        "items": [
+          "26 de mayo de 2025",
+          "08 de octubre de 2025",
+          "10 y 11 de marzo de 2026",
+          "20 de abril de 2026"
+        ],
+        "extra": "Festival del Agua · 29 y 30 de noviembre de 2025"
+      },
+      "cards": [
+        {
+          "title": "Sistematización de experiencias",
+          "body": "Tomar la práctica como lugar de conocimiento, con Oscar Jara Holliday."
+        },
+        {
+          "title": "Situada y feminista",
+          "body": "Todo conocimiento habla desde una posición, con Sandra Harding y Donna Haraway."
+        },
+        {
+          "title": "La poética de la atención",
+          "body": "Hacerse disponible y escuchar con atención, con Vinciane Despret, Stéphane Durand y bell hooks."
+        }
+      ]
+    },
+    {
+      "type": "photo-steps",
+      "id": "sistematizacion",
+      "eyebrow": "Sistematización",
+      "title": "Volver sobre lo vivido",
+      "photos": [
+        { "caption": "Jornada en El Algarrobo" },
+        { "caption": "Festival del Agua · San Luis" }
+      ],
+      "stepsHeading": "Los cinco tiempos de la sistematización, según Oscar Jara Holliday:",
+      "steps": [
+        "El punto de partida: la experiencia",
+        "Formular un plan de sistematización",
+        "La recuperación del proceso vivido",
+        "Las reflexiones de fondo",
+        "Los puntos de llegada"
+      ],
+      "closing": "Las escalas salieron del trabajo de campo."
+    },
+    {
+      "type": "plate",
+      "id": "lamina",
+      "placeholder": "lámina por incluir",
+      "caption": "El agua aflora en la finca, desciende por la vertiente, atraviesa la vereda, se reúne con la cuenca y continúa hasta la desembocadura."
+    },
+    {
+      "type": "epigraph",
+      "id": "voz-finca",
+      "text": "“El agua no nace, el agua aflora”.",
+      "cite": "Santiago Gómez, “Machaca”"
+    },
+    {
+      "type": "concepts",
+      "id": "finca",
+      "eyebrow": "Afloramiento · la finca",
+      "title": "El cuerpo conoce y ordena el agua",
+      "lead": "Comprender las prácticas de cuidado del agua y el suelo como estrategias del cuerpo-territorio.",
+      "cards": [
+        {
+          "title": "Cuerpo-territorio",
+          "body": "El cuerpo es el primer territorio, donde el agua se bebe, se riega y se trabaja con las manos.",
+          "authors": "Lorena Cabnal, Delmy Cruz"
+        },
+        {
+          "title": "Soberanía diagnóstica",
+          "body": "El campesinado lee su propio suelo y lo prueba con la cromatografía, un saber que coexiste con el técnico sin quedar por debajo.",
+          "authors": "Lo ch'ixi, Silvia Rivera Cusicanqui",
+          "detail": {
+            "cta": "Ver las tecnologías del cuidado",
+            "lead": "Conocer, intervenir y cuidar son también formas de producir autonomía.",
+            "groups": [
+              {
+                "title": "Interpretar la vida del suelo",
+                "subtitle": "leer",
+                "techniques": [
+                  "La lectura del suelo con el cuerpo (color, olor, textura, lombrices)",
+                  "Cromatografía de suelos",
+                  "Prueba de actividad microbiológica"
+                ],
+                "photos": [
+                  { "caption": "Lectura del suelo" },
+                  { "caption": "Cromatografía" },
+                  { "caption": "Prueba microbiológica" }
+                ]
+              },
+              {
+                "title": "Inge-niar con el agua",
+                "subtitle": "intervenir sus recorridos",
+                "techniques": [
+                  "Sistema Keyline o línea clave",
+                  "Biofiltros",
+                  "Monitoreo autónomo de pH"
+                ],
+                "photos": [{ "caption": "Keyline" }]
+              },
+              {
+                "title": "Alimentar la tierra",
+                "subtitle": "hacer circular los nutrientes",
+                "techniques": ["Biofábrica y biofermentos"],
+                "photos": [{ "caption": "Biofábrica" }]
+              }
+            ]
+          }
+        },
+        {
+          "title": "Plan de Finca",
+          "body": "Pone ese diagnóstico en un plan, como memoria, como deseo y como título del habitar.",
+          "authors": "Doreen Massey",
+          "detail": {
+            "cta": "Ver el plan de finca",
+            "lead": "El plan de finca es un mapa que cada familia dibuja de su finca, con el agua, los cultivos, los animales y las construcciones.",
+            "points": [
+              {
+                "title": "Memoria y deseos",
+                "body": "Dibuja tres tiempos, cómo era, cómo está y cómo se la quiere, y reúne esas temporalidades del espacio abierto (Doreen Massey)."
+              },
+              {
+                "title": "Título del habitar",
+                "body": "Muchas familias no tienen título de propiedad, habitan por comodato o por posesión de hecho. Dibujar la finca deja una huella de lo habitado, trabajado y cuidado, una memoria que da constancia de una relación con la tierra más allá de lo jurídico."
+              }
+            ],
+            "note": "En la ESAGRO ese mapa se pone en el tablero y se conversa; en una de esas apareció escrita la palabra “coevolución”."
+          }
+        }
+      ]
     },
     {
       "type": "cluster",
@@ -109,10 +245,6 @@
         "En la finca, el campesinado hace la primera lectura de su propia condición: la humedad, el olor, la textura, la lombriz. Conocer el suelo es una forma de autonomía — la *soberanía diagnóstica*.",
         "El saber campesino y el saber técnico trabajan juntos sin anularse. Lo ch'ixi, aquí, se toca con las manos."
       ],
-      "pullQuote": {
-        "text": "\"No nace, el agua aflora.\"",
-        "cite": "Santiago Gómez, \"Machaca\" · promotor de la ACA"
-      },
       "stamps": [
         {
           "src": "/images/storymap/foto-suelo-maiz-aca.jpg",
@@ -242,7 +374,11 @@
         "**En términos metodológicos.** Investigar con el cuerpo puesto; reconocer los bordes de los propios alcances; la reciprocidad frente al ejercicio extractivo.",
         "**Lo pedagógico de la ACA y la ESAGRO.** Una praxis autogestionada que enseña el territorio; la cebolla de huevo hace visible una relación que ya existe.",
         "**La pregunta por la escuela.** El vínculo campo–ciudad, unido por el agua y la comida; llevar lo socioespacial al aula."
-      ],
+      ]
+    },
+    {
+      "type": "closing",
+      "id": "desembocadura-cierre",
       "closingParagraph": "Y de ahí, aportes a debates abiertos: la Ley de Acueductos Comunitarios, el lugar del sujeto campesino en el ordenamiento y el acueducto con agencia. La deuda que se honra: la devolución a la ACA — el fanzine, la radio, volver al territorio.",
       "pullQuote": {
         "text": "El agua unió lo íntimo con lo político y el conocimiento con la vida. Suelto aquí la mano, sin dejar de hacer parte del juego de cuerdas.",

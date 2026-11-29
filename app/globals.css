@@ -101,6 +101,33 @@ body {
   mask-composite: intersect;
 }
 
+/* A photo held to the page by a strip of translucent tape across its top. */
+.photo-tape {
+  position: relative;
+  display: block;
+  background: var(--stamp);
+  padding: 8px 8px 0;
+  box-shadow: 0 14px 28px -18px rgba(0, 0, 0, 0.65);
+}
+
+.photo-tape::before {
+  content: "";
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  width: 84px;
+  height: 24px;
+  transform: translateX(-50%) rotate(-3deg);
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(1px);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+  /* Torn ends: zig-zag the left and right edges. */
+  clip-path: polygon(
+    0 0, 4% 18%, 0 36%, 4% 54%, 0 72%, 4% 90%, 0 100%,
+    100% 100%, 96% 82%, 100% 64%, 96% 46%, 100% 28%, 96% 10%, 100% 0
+  );
+}
+
 @keyframes pour {
   0%,
   100% {
@@ -111,4 +138,14 @@ body {
     opacity: 1;
     transform: scaleY(1);
   }
+}
+
+/* Scroll snapping between sections, set by meta.scrollSnap in
+   content/storymap.json (rendered as <html data-snap>). Sections taller
+   than the screen still scroll freely inside. */
+html[data-snap="mandatory"] {
+  scroll-snap-type: y mandatory;
+}
+html[data-snap="proximity"] {
+  scroll-snap-type: y proximity;
 }

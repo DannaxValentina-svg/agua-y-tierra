@@ -1,0 +1,171 @@
+"use client";
+
+import { useId, useRef, useState } from "react";
+import type { ConceptCard, ConceptDetail } from "@/lib/storymap/types";
+import { InlineText } from "./InlineText";
+import { TapedPhotoFigure } from "./TapedPhotoFigure";
+
+const CARD =
+  "flex min-w-0 flex-col rounded-[11px] border bg-panel px-4 py-[0.95rem] text-left";
+
+function CardBody({ card }: { card: ConceptCard }) {
+  return (
+    <>
+      {/* Spans, not <p>: inside a <button> only phrasing content is valid. */}
+      <b className="mb-[0.35rem] block font-body text-[0.95rem] font-bold text-ink">
+        {card.title}
+      </b>
+      <span className="block text-[0.88rem] leading-[1.5] text-ink">
+        <InlineText text={card.body} />
+      </span>
+      {card.authors && (
+        <span className="mt-auto block pt-3 font-display text-[0.86rem] italic text-muted">
+          {card.authors}
+        </span>
+      )}
+    </>
+  );
+}
+
+function DetailPanel({ id, detail }: { id: string; detail: ConceptDetail }) {
+  return (
+    <div
+      id={id}
+      className="mt-5 rounded-[11px] border border-panel-brd bg-panel px-5 py-5 text-left"
+    >
+      <p className="mb-5 font-display text-[clamp(1.1rem,2.2vw,1.35rem)] italic leading-[1.3] text-accent">
+        <InlineText text={detail.lead} />
+      </p>
+      {detail.points && (
+        <div className="grid gap-4 sm:grid-cols-2">
+          {detail.points.map((point) => (
+            <div
+              key={point.title}
+              className="border-l-[3px] border-accent pl-3"
+            >
+              <b className="block font-body text-[0.95rem] font-bold text-ink">
+                {point.title}
+              </b>
+              <p className="mt-1 text-[0.88rem] leading-[1.5] text-ink">
+                <InlineText text={point.body} />
+              </p>
+            </div>
+          ))}
+        </div>
+      )}
+      {detail.groups && (
+        <div className="grid gap-6 sm:grid-cols-3">
+          {detail.groups.map((group) => (
+            <section key={group.title} className="min-w-0">
+              <h3 className="font-body text-[0.95rem] font-bold text-ink">
+                {group.title}
+                {group.subtitle && (
+                  <span className="font-display font-normal italic text-muted">
+                    {" "}
+                    ({group.subtitle})
+                  </span>
+                )}
+              </h3>
+              <ul className="mt-2 flex flex-col gap-1.5">
+                {group.techniques.map((technique) => (
+                  <li
+                    key={technique}
+                    className="relative pl-[1.1rem] text-[0.86rem] leading-[1.45] text-ink"
+                  >
+                    <span
+                      aria-hidden
+                      className="absolute left-0 top-[0.6em] h-1.5 w-1.5 rounded-full bg-accent"
+                    />
+                    <InlineText text={technique} />
+                  </li>
+                ))}
+              </ul>
+              {/* Photos overlap a little, like a collage, so three fit in a row. */}
+              <div className="mt-5 flex pt-1 [&>*:not(:first-child)]:-ml-2">
+                {group.photos.map((photo, index) => (
+                  <TapedPhotoFigure
+                    key={index}
+                    photo={photo}
+                    index={index}
+                    peel
+                    compact
+                    className="min-w-0 max-w-[6.4rem] flex-1 hover:z-10 focus:z-10"
+                    sizes="104px"
+                  />
+                ))}
+              </div>
+            </section>
+          ))}
+        </div>
+      )}
+      {detail.note && (
+        <p className="mt-5 border-t border-panel-brd pt-3 text-[0.88rem] leading-[1.5] text-muted">
+          <InlineText text={detail.note} />
+        </p>
+      )}
+    </div>
+  );
+}
+
+/**
+ * The row of concept cards. A card with `detail` is a toggle button: the
+ * first click opens its panel under the row, a second click closes it.
+ */
+export function ConceptCards({ cards }: { cards: ConceptCard[] }) {
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
+  const baseId = useId();
+  const panelRef = useRef<HTMLDivElement>(null);
+  const openCard = openIndex === null ? null : cards[openIndex];
+
+  function toggle(index: number) {
+    const opening = openIndex !== index;
+    setOpenIndex(opening ? index : null);
+    if (opening) {
+      // Bring the newly opened panel into view once it has rendered.
+      requestAnimationFrame(() =>
+        panelRef.current?.scrollIntoView({
+          behavior: "smooth",
+          block: "nearest",
+        }),
+      );
+    }
+  }
+
+  return (
+    <>
+      <div className="mt-6 grid gap-4 sm:grid-cols-3">
+        {cards.map((card, index) =>
+          card.detail ? (
+            <button
+              key={card.title}
+              type="button"
+              aria-expanded={openIndex === index}
+              aria-controls={`${baseId}-${index}`}
+              onClick={() => toggle(index)}
+              className={`${CARD} cursor-pointer transition-colors hover:border-accent focus-visible:outline-2 focus-visible:outline-accent ${
+                openIndex === index ? "border-accent" : "border-panel-brd"
+              }`}
+            >
+              <CardBody card={card} />
+              <span
+                className="mt-2 text-[0.78rem] font-semibold text-accent"
+                aria-hidden
+              >
+                {openIndex === index ? "Cerrar ↑" : `${card.detail.cta} ↓`}
+              </span>
+            </button>
+          ) : (
+            <div key={card.title} className={`${CARD} border-panel-brd`}>
+              <CardBody card={card} />
+            </div>
+          ),
+        )}
+      </div>
+      <div ref={panelRef}>
+        {openCard?.detail && (
+          <DetailPanel id={`${baseId}-${openIndex}`} detail={openCard.detail} />
+        )}
+      </div>
+    </>
+  );
+}
