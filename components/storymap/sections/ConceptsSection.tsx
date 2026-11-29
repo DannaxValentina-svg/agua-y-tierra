@@ -18,13 +18,18 @@ export function ConceptsSection({ content }: { content: ConceptsSectionContent }
         style={{ boxShadow: "0 0 0 6px color-mix(in srgb, var(--accent) 22%, transparent)" }}
       />
       <Panel className="mx-auto w-full" maxWidthClassName="max-w-[62rem]">
-        <Eyebrow>{content.eyebrow}</Eyebrow>
+        <Eyebrow line={false}>{content.eyebrow}</Eyebrow>
         <h2 className="font-display text-[clamp(1.9rem,4.8vw,3.3rem)] font-semibold leading-[1.06] text-balance">
           {content.title}
         </h2>
         <p className="mt-4 border-t border-panel-brd pt-3 text-[0.98rem] text-muted">
           <InlineText text={content.lead} />
         </p>
+        {content.leadNote && (
+          <p className="mt-2 text-[0.98rem] text-ink">
+            <InlineText text={content.leadNote} />
+          </p>
+        )}
         <ConceptCards cards={content.cards} />
       </Panel>
     </Section>

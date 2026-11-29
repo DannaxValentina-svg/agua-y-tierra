@@ -164,14 +164,52 @@
     {
       "type": "concepts",
       "id": "finca",
-      "eyebrow": "Afloramiento · la finca",
+      "eyebrow": "Afloramiento, la finca",
       "title": "El cuerpo conoce y ordena el agua",
-      "lead": "Comprender las prácticas de cuidado del agua y el suelo como estrategias del cuerpo-territorio.",
+      "lead": "Comprender las prácticas cotidianas de cuidado y conservación del agua y el suelo en la escala de la finca, reconociéndolas como estrategias que configuran la dimensión íntima del cuerpo-territorio.",
       "cards": [
         {
           "title": "Cuerpo-territorio",
           "body": "El cuerpo es el primer territorio, donde el agua se bebe, se riega y se trabaja con las manos.",
-          "authors": "Lorena Cabnal, Delmy Cruz"
+          "authors": "Lorena Cabnal, Delmy Cruz",
+          "detail": {
+            "cta": "Ver más del cuerpo-territorio",
+            "points": [
+              {
+                "title": "Somos agua",
+                "body": "“Nuestro cuerpo es 70% agua”; lo que envenena la tierra entra al cuerpo por lo que se come y se bebe."
+              },
+              {
+                "title": "El cercamiento del cuerpo",
+                "body": "El capitalismo lo separó de lo que lo reproduce, igual que cercó las tierras comunes (Silvia Federici)."
+              },
+              {
+                "title": "Sin romantizar",
+                "body": "A veces el propio campesinado carga “el veneno y la fumigadora a la espalda”."
+              }
+            ],
+            "photos": [
+              {
+                "caption": "Tejedoras y defensoras de la vida",
+                "image": {
+                  "src": "/images/storymap/foto-camiseta-mujeres-campesinas.jpg",
+                  "alt": "Camiseta con la ilustración Mujeres campesinas, tejedoras, defensoras de la vida: una figura-cuerpo hecha de plantas",
+                  "width": 640,
+                  "height": 535
+                }
+              },
+              {
+                "caption": "Las manos en la tierra",
+                "image": {
+                  "src": "/images/storymap/foto-suelo-maiz-aca.jpg",
+                  "alt": "Mano con la manilla de la ACA sobre el suelo sembrado de maíz y la cosecha de la finca",
+                  "width": 640,
+                  "height": 480
+                }
+              }
+            ],
+            "quote": "El agua es de la tierra y del universo, y nosotros, como parte de ellos, apenas le damos un uso."
+          }
         },
         {
           "title": "Soberanía diagnóstica",
@@ -217,104 +255,112 @@
         {
           "title": "Plan de Finca",
           "body": "Pone ese diagnóstico en un plan, como memoria, como deseo y como título del habitar.",
-          "authors": "Doreen Massey",
+          "authors": "Henri Lefebvre",
           "detail": {
             "cta": "Ver el plan de finca",
-            "lead": "El plan de finca es un mapa que cada familia dibuja de su finca, con el agua, los cultivos, los animales y las construcciones.",
+            "lead": "El plan de finca es un mapa que cada familia dibuja de su finca, y al dibujarlo la produce como espacio propio.",
             "points": [
               {
                 "title": "Memoria y deseos",
-                "body": "Dibuja tres tiempos, cómo era, cómo está y cómo se la quiere, y reúne esas temporalidades del espacio abierto (Doreen Massey)."
+                "body": "Dibuja tres tiempos, cómo era, cómo está y cómo se la quiere."
               },
               {
                 "title": "Título del habitar",
                 "body": "Muchas familias no tienen título de propiedad, habitan por comodato o por posesión de hecho. Dibujar la finca deja una huella de lo habitado, trabajado y cuidado, una memoria que da constancia de una relación con la tierra más allá de lo jurídico."
               }
             ],
-            "note": "En la ESAGRO ese mapa se pone en el tablero y se conversa; en una de esas apareció escrita la palabra “coevolución”."
+            "photos": [
+              { "caption": "El plan de finca de una familia" },
+              { "caption": "La socialización" }
+            ],
+            "note": "En la ESAGRO el mapa se socializa, y ahí apareció la palabra “coevolución”."
           }
         }
       ]
     },
     {
-      "type": "cluster",
-      "id": "afloramiento",
-      "eyebrow": "Afloramiento · la finca",
-      "title": "El cuerpo lee el agua",
-      "paragraphs": [
-        "En la finca, el campesinado hace la primera lectura de su propia condición: la humedad, el olor, la textura, la lombriz. Conocer el suelo es una forma de autonomía — la *soberanía diagnóstica*.",
-        "El saber campesino y el saber técnico trabajan juntos sin anularse. Lo ch'ixi, aquí, se toca con las manos."
-      ],
-      "stamps": [
-        {
-          "src": "/images/storymap/foto-suelo-maiz-aca.jpg",
-          "alt": "Mano con la manilla de la ACA sobre el suelo sembrado de maíz y la cosecha de la finca",
-          "caption": "El suelo y la abundancia de la finca — la vida que el agua sostiene.",
-          "width": 640,
-          "height": 480
-        },
-        {
-          "src": "/images/storymap/foto-camiseta-mujeres-campesinas.jpg",
-          "alt": "Camiseta con la ilustración Mujeres campesinas, tejedoras, defensoras de la vida: una figura-cuerpo hecha de plantas",
-          "caption": "Mujeres campesinas, tejedoras y defensoras de la vida — el cuerpo-territorio y la trama que el agua teje.",
-          "width": 640,
-          "height": 535
-        }
-      ],
-      "cards": [
-        {
-          "title": "Soberanía diagnóstica",
-          "body": "Leer el suelo y el agua con el cuerpo: las tecnologías del cuidado."
-        },
-        {
-          "title": "El Plan de Finca",
-          "body": "Mapear la permanencia: memoria y deseos sobre el territorio."
-        },
-        {
-          "title": "Lo ch'ixi",
-          "body": "Saber campesino y saber técnico, juntos sin fundirse."
-        },
-        {
-          "title": "El fanzine",
-          "body": "Los saberes del suelo y el agua, devueltos al territorio."
-        }
-      ]
+      "type": "epigraph",
+      "id": "voz-vereda",
+      "text": "“Antes la comunidad se reunió más alrededor del agua que alrededor de la junta”.",
+      "cite": "César Daza, Acueducto Comunitario Manantial de Vida (2025)"
     },
     {
-      "type": "cluster",
-      "id": "vertiente",
-      "align": "right",
-      "eyebrow": "Vertiente · la vereda",
+      "type": "concepts",
+      "id": "vereda",
+      "eyebrow": "Vertiente, la vereda",
       "title": "El agua se hace común",
-      "paragraphs": [
-        "La comunidad compró dos hectáreas para proteger el acueducto Manantial de Vida: rifas, aportes, trabajo compartido. Potreros que vuelven a ser bosque de recarga; tierra que sale del mercado.",
-        "Son relaciones hidrosociales leídas desde la comunalidad: otro ordenamiento, hecho desde abajo."
-      ],
-      "pullQuote": {
-        "text": "\"Para nosotros primero está el agua; si tenemos el agua, podemos desarrollar lo demás.\"",
-        "cite": "César Daza · Acueducto Comunitario Manantial de Vida"
-      },
-      "photoPlaceholder": "tu foto — el acueducto, el bosque de recarga, un convite",
+      "lead": "Identificar las formas de gestión comunitaria y las relaciones hidrosociales en la escala de la vereda, como procesos de construcción de lo común y fortalecimiento del tejido social.",
+      "leadNote": "En la vereda El Pajuí, la autonomía y la soberanía diagnóstica se vuelven colectivas, en las relaciones alrededor del agua.",
       "cards": [
         {
-          "title": "Acuerdos hidrosociales",
-          "body": "Los pactos alrededor del agua, antes que la norma."
-        },
-        {
-          "title": "La compra de las 2 ha",
-          "body": "Tierra fuera del mercado para cuidar el acueducto: convite, rifas, aportes."
-        },
-        {
           "title": "El agua como archivo",
-          "body": "En el cuidado del acueducto quedan las historias y la memoria del Pajuí."
+          "body": "En El Pajuí, la comunidad se reunió alrededor del agua antes que alrededor de la norma.",
+          "detail": {
+            "cta": "Abrir el archivo",
+            "lead": "“La comunidad es el archivo vivo de su relación con el agua.”",
+            "points": [
+              {
+                "title": "La semilla de lo común",
+                "body": "La organización empezó antes de la norma. En 1986 el primer acuerdo fue un trueque, el tanque de agua a cambio de un baño para Carmen Valencia, dueña del afloramiento."
+              },
+              {
+                "title": "El cercamiento de la guerra",
+                "body": "En 2003, la Operación Marcial trajo desplazamiento y estigmatización, y quemó los documentos comunitarios que guardaban la historia del acueducto y los acuerdos."
+              },
+              {
+                "title": "El archivo vivo",
+                "body": "La memoria no se quemó. Siguió en las voces, los lugares y las prácticas. Leer ese archivo es preguntar quién tiene el poder de guardarlo (Jacques Derrida, Ann Laura Stoler)."
+              }
+            ],
+            "photos": [
+              { "caption": "La cartilla “Manantial de Vida”" },
+              { "caption": "El acueducto" }
+            ]
+          }
         },
         {
-          "title": "El cercamiento de la guerra",
-          "body": "La historia de El Pajuí: despojo, desplazamiento y retorno con dignidad."
+          "title": "La producción de lo común",
+          "body": "El acueducto Manantial de Vida se cuida entre todos, con convites y acuerdos.",
+          "authors": "Denisse Roca-Servat",
+          "detail": {
+            "cta": "Ver los acuerdos y las fricciones",
+            "parts": [
+              {
+                "title": "Los acuerdos",
+                "subtitle": "lo común se produce",
+                "quote": { "text": "Antes fue que cultivamos el agua.", "cite": "César Daza" },
+                "paragraphs": [
+                  "Dos hectáreas fuera del mercado, compradas en colectivo para proteger el acueducto. El potrero de ganado hoy es bosque de recarga, y abastece a 44 hogares.",
+                  "El convite sostiene la red, repara la manguera, limpia la bocatoma.",
+                  "Ese potrero que vuelve a bosque es el territorio como expresión de Vinciane Despret."
+                ]
+              },
+              {
+                "title": "Las fricciones",
+                "subtitle": "lo común no es armonía",
+                "paragraphs": [
+                  "El papá de Machaca le entregó la tierra con la fumigadora al hombro y le dijo “donde se ponga amarillo, ese es el pedazo suyo”.",
+                  "El agua cruza los linderos, y lo que se echa arriba baja a las parcelas de abajo.",
+                  "En esa escena que pasa de padre a hijo se asoma una tensión generacional, una entre las diferencias de clase, género y edad que lo común no borra y que la tesis contempla sin profundizar."
+                ]
+              }
+            ]
+          }
         },
         {
-          "title": "Cosmopolítica",
-          "body": "Un mundo donde caben muchos mundos."
+          "title": "Lo más que humano",
+          "body": "El cuidado del agua se extiende al mico tití gris, el guaco, la arriera y el bosque.",
+          "authors": "Donna Haraway",
+          "detail": {
+            "cta": "Ver a los seres del agua",
+            "items": [
+              "El guaco canta cuando se acerca la lluvia, y la comunidad conoce el agua aprendiendo a escucharlo (seres-tierra, Marisol de la Cadena).",
+              "En vez de eliminar la hormiga arriera, una familia le sembró un limón aparte para alejarla del cultivo.",
+              "Al mico tití gris, que baja al cacao cuando pierde el monte, le siembran guama de bejuco y anón para que se quede.",
+              "En el bosque de las dos hectáreas las tres se encuentran, con alimento, refugio y agua."
+            ],
+            "note": "El territorio se teje entre humanos y otras especies, lo que Donna Haraway llama una trama multiespecie. La leo desde lo ch'ixi de Silvia Rivera Cusicanqui, donde esos mundos conviven sin fundirse."
+          }
         }
       ]
     },

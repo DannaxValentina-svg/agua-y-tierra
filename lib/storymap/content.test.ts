@@ -47,9 +47,11 @@ describe("getStorymapContent", () => {
       }
       if (section.type === "plate" && section.image) images.push(section.image);
       if (section.type === "concepts") {
-        for (const card of section.cards)
+        for (const card of section.cards) {
+          for (const photo of card.detail?.photos ?? []) if (photo.image) images.push(photo.image);
           for (const group of card.detail?.groups ?? [])
             for (const photo of group.photos) if (photo.image) images.push(photo.image);
+        }
       }
       if (section.type === "photo-steps") {
         for (const photo of section.photos) if (photo.image) images.push(photo.image);

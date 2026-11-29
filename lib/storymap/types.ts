@@ -178,14 +178,31 @@ export interface TechniqueGroup {
   photos: TapedPhoto[];
 }
 
+/** A titled part of a detail panel: optional quote, then paragraphs. */
+export interface DetailPart {
+  title: string;
+  /** Short gloss after the title, e.g. "lo común se produce". */
+  subtitle?: string;
+  quote?: PullQuote;
+  paragraphs: string[];
+}
+
 /** Extra content a concept card reveals when clicked. */
 export interface ConceptDetail {
   /** Label of the card's open button, e.g. "Ver las tecnologías del cuidado". */
   cta: string;
   /** Phrase heading the panel. */
-  lead: string;
+  lead?: string;
   /** Short titled points (title — body), shown side by side. */
   points?: CardItem[];
+  /** Taped photos under the points, peeled with the "tirita" gesture. */
+  photos?: TapedPhoto[];
+  /** A highlighted quote. */
+  quote?: string;
+  /** Short untitled statements, shown as a grid with a side rule. */
+  items?: string[];
+  /** Titled parts shown side by side (e.g. the agreements / the frictions). */
+  parts?: DetailPart[];
   /** Groups of techniques, each with its photos. */
   groups?: TechniqueGroup[];
   /** Closing line at the foot of the panel. */
@@ -212,6 +229,8 @@ export interface ConceptsSectionContent {
   eyebrow: string;
   title: string;
   lead: string;
+  /** Optional second line under the lead. */
+  leadNote?: string;
   cards: ConceptCard[];
 }
 

@@ -1,9 +1,12 @@
 "use client";
 
-import { useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import type { ConceptCard, ConceptDetail } from "@/lib/storymap/types";
 import { InlineText } from "./InlineText";
 import { TapedPhotoFigure } from "./TapedPhotoFigure";
+
+// Fades elements in when they (re)appear, via @starting-style.
+const FADE_IN = "transition-[opacity,border-color] duration-300 starting:opacity-0";
 
 const CARD =
   "flex min-w-0 flex-col rounded-[11px] border bg-panel px-4 py-[0.95rem] text-left";
@@ -31,13 +34,17 @@ function DetailPanel({ id, detail }: { id: string; detail: ConceptDetail }) {
   return (
     <div
       id={id}
-      className="mt-5 rounded-[11px] border border-panel-brd bg-panel px-5 py-5 text-left"
+      className="mt-5 transition-opacity duration-300 starting:opacity-0 rounded-[11px] border border-panel-brd bg-panel px-5 py-5 text-left"
     >
-      <p className="mb-5 font-display text-[clamp(1.1rem,2.2vw,1.35rem)] italic leading-[1.3] text-accent">
-        <InlineText text={detail.lead} />
-      </p>
+      {detail.lead && (
+        <p className="mb-5 font-display text-[clamp(1.1rem,2.2vw,1.35rem)] italic leading-[1.3] text-accent">
+          <InlineText text={detail.lead} />
+        </p>
+      )}
       {detail.points && (
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div
+          className={`grid gap-4 ${detail.points.length >= 3 ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}
+        >
           {detail.points.map((point) => (
             <div
               key={point.title}
@@ -50,6 +57,48 @@ function DetailPanel({ id, detail }: { id: string; detail: ConceptDetail }) {
                 <InlineText text={point.body} />
               </p>
             </div>
+          ))}
+        </div>
+      )}
+      {detail.items && (
+        <ul className="grid gap-4 sm:grid-cols-2">
+          {detail.items.map((item) => (
+            <li
+              key={item}
+              className="border-l-[3px] border-accent pl-3 text-[0.9rem] leading-[1.5] text-ink"
+            >
+              <InlineText text={item} />
+            </li>
+          ))}
+        </ul>
+      )}
+      {detail.parts && (
+        <div className="grid gap-6 sm:grid-cols-2 sm:gap-8">
+          {detail.parts.map((part) => (
+            <section key={part.title} className="min-w-0 border-t-[3px] border-accent pt-3">
+              <h3 className="font-body text-[0.95rem] font-bold text-ink">
+                {part.title}
+                {part.subtitle && (
+                  <span className="font-display font-normal italic text-muted">
+                    {" — "}
+                    {part.subtitle}
+                  </span>
+                )}
+              </h3>
+              {part.quote && (
+                <blockquote className="mt-3 font-display text-[clamp(1.05rem,2vw,1.25rem)] italic leading-[1.3] text-accent">
+                  <InlineText text={`“${part.quote.text}”`} />
+                  <cite className="mt-1 block font-body text-[0.8rem] not-italic text-muted">
+                    {part.quote.cite}
+                  </cite>
+                </blockquote>
+              )}
+              {part.paragraphs.map((paragraph, index) => (
+                <p key={index} className="mt-3 text-[0.88rem] leading-[1.5] text-ink">
+                  <InlineText text={paragraph} />
+                </p>
+              ))}
+            </section>
           ))}
         </div>
       )}
@@ -98,6 +147,30 @@ function DetailPanel({ id, detail }: { id: string; detail: ConceptDetail }) {
           ))}
         </div>
       )}
+      {(detail.photos || detail.quote) && (
+        <div className="mt-6 flex flex-col gap-6 sm:flex-row sm:items-center">
+          {detail.photos && (
+            <div className="flex flex-none gap-4 pt-2">
+              {detail.photos.map((photo, index) => (
+                <TapedPhotoFigure
+                  key={index}
+                  photo={photo}
+                  index={index}
+                  peel
+                  compact
+                  className="w-[min(44vw,9.5rem)] hover:z-10 focus:z-10"
+                  sizes="152px"
+                />
+              ))}
+            </div>
+          )}
+          {detail.quote && (
+            <blockquote className="border-l-[3px] border-accent pl-4 font-display text-[clamp(1.05rem,2vw,1.3rem)] italic leading-[1.35] text-accent">
+              <InlineText text={`“${detail.quote}”`} />
+            </blockquote>
+          )}
+        </div>
+      )}
       {detail.note && (
         <p className="mt-5 border-t border-panel-brd pt-3 text-[0.88rem] leading-[1.5] text-muted">
           <InlineText text={detail.note} />
@@ -109,13 +182,25 @@ function DetailPanel({ id, detail }: { id: string; detail: ConceptDetail }) {
 
 /**
  * The row of concept cards. A card with `detail` is a toggle button: the
- * first click opens its panel under the row, a second click closes it.
+ * first click opens its panel under the row; a second click on it, or a
+ * click anywhere outside the cards and panel, closes it.
  */
 export function ConceptCards({ cards }: { cards: ConceptCard[] }) {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   const baseId = useId();
   const panelRef = useRef<HTMLDivElement>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
   const openCard = openIndex === null ? null : cards[openIndex];
+
+  // While a panel is open, a click outside this component closes it.
+  useEffect(() => {
+    if (openIndex === null) return;
+    function onClick(event: MouseEvent) {
+      if (!rootRef.current?.contains(event.target as Node)) setOpenIndex(null);
+    }
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, [openIndex]);
 
   function toggle(index: number) {
     const opening = openIndex !== index;
@@ -132,18 +217,21 @@ export function ConceptCards({ cards }: { cards: ConceptCard[] }) {
   }
 
   return (
-    <>
+    <div ref={rootRef}>
       <div className="mt-6 grid gap-4 sm:grid-cols-3">
-        {cards.map((card, index) =>
-          card.detail ? (
+        {cards.map((card, index) => {
+          // While a panel is open, the other cards step aside; they come
+          // back when it closes.
+          if (openIndex !== null && index !== openIndex) return null;
+          return card.detail ? (
             <button
               key={card.title}
               type="button"
               aria-expanded={openIndex === index}
               aria-controls={`${baseId}-${index}`}
               onClick={() => toggle(index)}
-              className={`${CARD} cursor-pointer transition-colors hover:border-accent focus-visible:outline-2 focus-visible:outline-accent ${
-                openIndex === index ? "border-accent" : "border-panel-brd"
+              className={`${CARD} ${FADE_IN} cursor-pointer hover:border-accent focus-visible:outline-2 focus-visible:outline-accent ${
+                openIndex === index ? "border-accent sm:col-span-3" : "border-panel-brd"
               }`}
             >
               <CardBody card={card} />
@@ -155,17 +243,17 @@ export function ConceptCards({ cards }: { cards: ConceptCard[] }) {
               </span>
             </button>
           ) : (
-            <div key={card.title} className={`${CARD} border-panel-brd`}>
+            <div key={card.title} className={`${CARD} ${FADE_IN} border-panel-brd`}>
               <CardBody card={card} />
             </div>
-          ),
-        )}
+          );
+        })}
       </div>
       <div ref={panelRef}>
         {openCard?.detail && (
           <DetailPanel id={`${baseId}-${openIndex}`} detail={openCard.detail} />
         )}
       </div>
-    </>
+    </div>
   );
 }
