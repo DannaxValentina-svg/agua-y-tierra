@@ -365,46 +365,75 @@
       ]
     },
     {
-      "type": "cluster",
+      "type": "epigraph",
+      "id": "voz-cuenca",
+      "text": "“EPM tiene una licencia en el río Santo Domingo y el Melcocho”.",
+      "cite": "ESAGRO (2026)"
+    },
+    {
+      "type": "two-maps",
       "id": "cuenca",
-      "eyebrow": "Cuenca · la colisión",
-      "title": "Dos mapas sobre el mismo río",
-      "paragraphs": [
-        "En el río Santo Domingo chocan dos ordenamientos: el mapa del capital y el mapa de la vida. La incertidumbre misma del proyecto hidroeléctrico ya produce efectos sobre el territorio."
-      ],
-      "timeline": [
-        "1996 · primera solicitud",
-        "2013 · licencia CORNARE",
-        "+490 ha (EPM)",
-        "\"secreto empresarial\""
-      ],
-      "stamps": [
+      "eyebrow": "Cuenca, la defensa",
+      "title": "Dos formas de ordenar un mismo río",
+      "columns": [
         {
-          "src": "/images/storymap/dibujo-cuerpo-territorio-rio.jpg",
-          "alt": "Dibujo del cuerpo-territorio: una persona se dibuja y marca el cauce del río Santo Domingo, que cambió en 20 años",
-          "caption": "Cartografía del cuerpo-territorio: el cauce del río Santo Domingo, \"que ya no es como hace 20 años\".",
-          "width": 640,
-          "height": 480
-        }
-      ],
-      "cards": [
-        {
+          "tag": "agua-recurso",
           "title": "El agua institucional",
-          "body": "Concesión, licencia, oferta y demanda: el mapa del capital."
+          "authors": "Mauricio Arzeno",
+          "items": [
+            "El **EOT** le pone al agua una vocación hidroenergética, la vuelve horizonte de aprovechamiento antes de medirla.",
+            "El **POMCA** la mide con un Índice de Uso y desde ahí decide qué usos del suelo caben y cuáles no.",
+            "La **licencia** la parte en caudales y coordenadas, y nombra el río “cuerpo receptor”."
+          ]
         },
         {
+          "tag": "agua-vida",
           "title": "El agua campesina",
-          "body": "Vida, cuidado, permanencia: el mapa de la vida."
-        },
-        {
-          "title": "Ontologías relacionales",
-          "body": "Nada existe antes de las relaciones que lo constituyen (Escobar)."
-        },
-        {
-          "title": "La re-existencia",
-          "body": "Crear vida frente a la imposición de una sola forma de existir."
+          "authors": "Fiona Devine, Diana Ojeda y Soraya Yie",
+          "items": [
+            "El **Plan de Finca** recoge lo que cada familia dibuja de su parcela, el agua y lo que necesita para quedarse.",
+            "El **Plan de Vida Digna** junta esos mapas de las fincas y acuerda lo que la vereda quiere para su territorio.",
+            "El **TECAM** “Agua, Monte y Páramo” lleva ese orden a la cuenca, donde se juntan Calderas, Santo Domingo y La Paloma."
+          ]
         }
-      ]
+      ],
+      "closing": "El mismo río Santo Domingo es sostén de vida y lugar del cuidado, y a la vez agua sobre la que pesan las decisiones de la institucionalidad."
+    },
+    {
+      "type": "clash",
+      "id": "cuenca-choque",
+      "eyebrow": "Cuenca, el choque",
+      "title": "Dos mundos de agua",
+      "titleAuthors": "Arturo Escobar",
+      "worlds": [
+        {
+          "tag": "agua-recurso",
+          "text": "Para la institución, el río es una corriente que se mide y se regula."
+        },
+        {
+          "tag": "agua-vida",
+          "text": "Para la comunidad, el río está ligado a la finca, a quienes lo caminan, a los cultivos, a otras aguas y a las generaciones que vendrán."
+        }
+      ],
+      "synthesis": {
+        "text": "La institución lo traza como polígono y faja, desde afuera; la comunidad conoce sus límites en el andar cotidiano, y “los límites reales casi nunca coinciden con los administrativos”.",
+        "authors": "Orlando Fals Borda"
+      },
+      "weight": {
+        "title": "Y no pesan igual",
+        "text": "Las decisiones sobre el río se toman en espacios de los que el campesinado carece de incidencia.",
+        "authors": "Doreen Massey"
+      },
+      "band": {
+        "lead": "La obra no se ha construido pero el territorio ya está intervenido.",
+        "facts": [
+          "licencia CORNARE 2013",
+          "primera solicitud 1996",
+          "+490 ha compradas por EPM",
+          "bajo secreto empresarial"
+        ],
+        "closing": "La sola incertidumbre ya ordena el territorio."
+      }
     },
     {
       "type": "closing",

@@ -234,6 +234,69 @@ export interface ConceptsSectionContent {
   cards: ConceptCard[];
 }
 
+/** One of the two orders in a two-maps section: a title and its items. */
+export interface MapColumn {
+  /** Short tag over the title, e.g. "agua-recurso". */
+  tag?: string;
+  title: string;
+  /** Shown in italics at the foot of the column. */
+  authors?: string;
+  /** Each item supports the inline `**bold**`/`*italic*` markup. */
+  items: string[];
+}
+
+/**
+ * Two orders facing each other across the river: a header, two columns
+ * (left and right of the river, which runs between them) and an optional
+ * closing line with its source.
+ */
+export interface TwoMapsSectionContent {
+  type: "two-maps";
+  id: string;
+  eyebrow: string;
+  title: string;
+  columns: [MapColumn, MapColumn];
+  closing?: string;
+  closingCite?: string;
+}
+
+/** One side of a clash: what the river is for one world. */
+export interface ClashWorld {
+  /** Short tag over the text, e.g. "agua-recurso". */
+  tag?: string;
+  text: string;
+}
+
+/** A statement with an optional heading and the authors it leans on. */
+export interface ClashNote {
+  title?: string;
+  text: string;
+  authors?: string;
+}
+
+/**
+ * Two worlds of water split by an open fault, where the background river
+ * shows through. Under them, an optional synthesis line, an optional note
+ * on their unequal weight and an optional band of facts.
+ */
+export interface ClashSectionContent {
+  type: "clash";
+  id: string;
+  eyebrow: string;
+  title: string;
+  /** Shown in italics under the title, e.g. whose idea it names. */
+  titleAuthors?: string;
+  /** Left world first; the first is styled as tierra, the second as agua. */
+  worlds: [ClashWorld, ClashWorld];
+  synthesis?: ClashNote;
+  weight?: ClashNote;
+  band?: {
+    lead: string;
+    facts: string[];
+    closing?: string;
+  };
+}
+
 export interface ClusterSectionContent {
   type: "cluster";
   id: string;
@@ -284,6 +347,8 @@ export type StorymapSection =
   | PhotoStepsSectionContent
   | PlateSectionContent
   | ConceptsSectionContent
+  | TwoMapsSectionContent
+  | ClashSectionContent
   | ClusterSectionContent
   | ClosingSectionContent
   | ThanksSectionContent;

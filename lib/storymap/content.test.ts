@@ -30,7 +30,8 @@ describe("getStorymapContent", () => {
         "photo-steps",
         "plate",
         "concepts",
-        "cluster",
+        "two-maps",
+        "clash",
         "closing",
         "thanks",
       ])
@@ -56,9 +57,6 @@ describe("getStorymapContent", () => {
       if (section.type === "photo-steps") {
         for (const photo of section.photos) if (photo.image) images.push(photo.image);
       }
-      if (section.type === "cluster" && section.stamps) {
-        images.push(...section.stamps);
-      }
     }
 
     expect(images.length).toBeGreaterThan(0);
@@ -79,11 +77,11 @@ describe("getStorymapContent", () => {
     expect(kinds).toEqual(new Set(map.fields.map((field) => field.kind)));
   });
 
-  it("gives each cluster section at least one card", () => {
+  it("gives each two-maps section two columns with items", () => {
     for (const section of content.sections) {
-      if (section.type === "cluster") {
-        expect(section.cards.length).toBeGreaterThan(0);
-      }
+      if (section.type !== "two-maps") continue;
+      expect(section.columns).toHaveLength(2);
+      for (const column of section.columns) expect(column.items.length).toBeGreaterThan(0);
     }
   });
 
