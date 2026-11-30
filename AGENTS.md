@@ -91,6 +91,26 @@ Before calling a UI change done, start the app (`npm run build && npm run
 start`, or `npm run dev`) and check it in a real browser — don't rely on
 the test suite alone for visual correctness.
 
+### Offline copy (one HTML file)
+
+The presentation is also delivered as a single self-contained HTML file
+that opens with a double click and needs no internet or server:
+
+```bash
+npm run build:offline   # → dist-offline/El_agua_rio_abajo.html
+```
+
+`STATIC_EXPORT=1` switches `next.config.ts` to a static export in
+`dist-export/` (with `cacheComponents` and `partialPrefetching` off, since
+both imply PPR, which export mode rejects). `scripts/build-offline.mjs`
+then inlines every script, stylesheet, font and image into `index.html`.
+Turbopack and React identify chunks and stylesheets by their original
+paths, so the script keeps those paths visible (a stand-in
+`document.currentScript`, disabled `<link>`s, non-JS marker `<script>`s)
+while serving the content inline. Both output folders are gitignored.
+Regenerate it after any content change, then open it with networking off
+to confirm nothing is fetched.
+
 <!-- BEGIN:nextjs-agent-feedback -->
 
 ## Report Next.js feedback

@@ -2,3 +2,9 @@ node_modules/
 dist/
 .env
 .next/
+# Static export and the single-file offline copy (npm run build:offline)
+/dist-export/
+/dist-offline/
+
+# TypeScript incremental build info
+tsconfig.tsbuildinfo
