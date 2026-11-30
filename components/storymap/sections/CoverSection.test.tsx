@@ -22,6 +22,11 @@ describe("CoverSection", () => {
   it("renders the byline name and the scroll cue", () => {
     render(<CoverSection content={content} />);
     expect(screen.getByText(content.byline.name)).toBeInTheDocument();
-    expect(screen.getByText(content.scrollCue)).toBeInTheDocument();
+    expect(screen.getByText("baja por el río")).toBeInTheDocument();
+  });
+
+  it("leaves the scroll cue without words when the content has none", () => {
+    render(<CoverSection content={{ ...content, scrollCue: undefined }} />);
+    expect(screen.queryByText("baja por el río")).not.toBeInTheDocument();
   });
 });

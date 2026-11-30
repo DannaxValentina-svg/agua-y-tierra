@@ -41,7 +41,8 @@ export interface CoverSectionContent {
     name: string;
     role: string;
   };
-  scrollCue: string;
+  /** Optional line above the animated cue at the foot of the cover. */
+  scrollCue?: string;
   /** Labels for the optional "fullscreen" toggle on the cover. */
   fullscreen?: {
     enter: string;
@@ -286,7 +287,8 @@ export interface FigureDialogContent {
 /** A boxed band of facts (chips) with a lead, a closing line and a figure. */
 export interface FactBand {
   lead: string;
-  facts: string[];
+  /** Shown as chips under the lead; a band can also be the lead alone. */
+  facts?: string[];
   /** Index of the fact that carries the station's thread, marked out. */
   highlight?: number;
   closing?: string;

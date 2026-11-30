@@ -26,7 +26,7 @@ export function MethodologySection({
       ))}
       {content.table && <Table table={content.table} className="sm:ml-auto" />}
       {content.fieldwork && (
-        <div className="mt-[1.2rem] max-w-[34rem] text-left sm:ml-auto sm:w-fit">
+        <div className="mt-[1.2rem] max-w-[34rem] text-left">
           <p className="font-label text-[0.7rem] font-bold uppercase tracking-[0.14em] text-accent">
             <InlineText text={content.fieldwork.heading} />
           </p>

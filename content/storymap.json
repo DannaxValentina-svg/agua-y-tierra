@@ -15,7 +15,6 @@
         "name": "Danna Valentina Castiblanco Castellanos",
         "role": "Directora: Denisse Roca-Servat"
       },
-      "scrollCue": "sigamos el agua",
       "fullscreen": {
         "enter": "Pantalla completa",
         "exit": "Salir de pantalla completa"
@@ -30,7 +29,7 @@
     {
       "type": "context",
       "id": "contexto",
-      "eyebrow": "El territorio",
+      "eyebrow": "Cap. I · El territorio",
       "title": "De San Francisco a El Algarrobo",
       "zoomIn": "Acercarse",
       "zoomOut": "Volver a San Francisco",
@@ -123,7 +122,7 @@
     {
       "type": "problem",
       "id": "problematizacion",
-      "eyebrow": "El territorio · el problema",
+      "eyebrow": "Cap. I · El territorio, el problema",
       "title": "El agua en disputa",
       "items": [
         {
@@ -164,9 +163,9 @@
     {
       "type": "roadmap",
       "id": "mapa-conceptual",
-      "tag": "Hoja de ruta",
+      "tag": "Para navegar sin perderse",
       "title": "El mapa conceptual",
-      "body": "La finca, la vereda y la cuenca no son peldaños: son momentos de una misma trama que el agua teje (Massey). Este es el mapa de esas tres escalas.",
+      "body": "La finca, la vereda y la cuenca son momentos de una misma trama que el agua teje (Massey). Este es el mapa de esas tres escalas.",
       "navigationMap": {
         "title": "Mapa de navegación",
         "cta": "Abrir el mapa"
@@ -266,7 +265,7 @@
     {
       "type": "concepts",
       "id": "finca",
-      "eyebrow": "Afloramiento, la finca",
+      "eyebrow": "Cap. II · Afloramiento, la finca",
       "title": "El cuerpo conoce y ordena el agua",
       "lead": "Comprender las prácticas cotidianas de cuidado y conservación del agua y el suelo en la escala de la finca, reconociéndolas como estrategias que configuran la dimensión íntima del cuerpo-territorio.",
       "cards": [
@@ -377,14 +376,7 @@
               }
             ],
             "band": {
-              "lead": "Ese diagnóstico también es un acto de lenguaje. Santiago Gómez, “Machaca”, señala los nombres del mercado, que nombran lo que crece como algo que hay que eliminar:",
-              "facts": [
-                "Deshierbe",
-                "Estocada",
-                "Fulminator",
-                "Corrosivo",
-                "Salvaje"
-              ]
+              "lead": "Ese diagnóstico también es un acto de lenguaje. Santiago Gómez, “Machaca”, señala los nombres del mercado, que nombran lo que crece como algo que hay que eliminar: Deshierbe, Estocada, Fulminator, Corrosivo y Salvaje."
             }
           }
         },
@@ -424,7 +416,7 @@
     {
       "type": "concepts",
       "id": "vereda",
-      "eyebrow": "Vertiente, la vereda",
+      "eyebrow": "Cap. III · Vertiente, la vereda",
       "title": "El agua se hace común",
       "lead": "Identificar las formas de gestión comunitaria y las relaciones hidrosociales en la escala de la vereda, como procesos de construcción de lo común y fortalecimiento del tejido social.",
       "leadNote": "En la vereda El Pajuí, la autonomía y la soberanía diagnóstica se vuelven colectivas, en las relaciones alrededor del agua.",
@@ -448,10 +440,6 @@
                 "title": "El archivo vivo",
                 "body": "La memoria no se quemó. Siguió en las voces, los lugares y las prácticas. Leer ese archivo es preguntar quién tiene el poder de guardarlo (Jacques Derrida, Ann Laura Stoler)."
               }
-            ],
-            "photos": [
-              { "caption": "La cartilla “Manantial de Vida”" },
-              { "caption": "El acueducto" }
             ]
           }
         },
@@ -513,7 +501,7 @@
     {
       "type": "concepts",
       "id": "cuenca",
-      "eyebrow": "Cuenca, la defensa",
+      "eyebrow": "Cap. IV · Cuenca, la defensa",
       "title": "El agua se defiende",
       "lead": "Comprender las formas de articulación que se producen alrededor del agua en la escala de la cuenca del río Santo Domingo, relacionadas con la defensa colectiva del territorio y la re-existencia campesina frente al modelo de desarrollo impuesto.",
       "cards": [
@@ -609,6 +597,12 @@
                 "cta": "Ver la línea de tiempo de la licencia",
                 "title": "La licencia, en el tiempo",
                 "placeholder": "Imagen 16 por incluir · la licencia y el POMCA sobre la onda del río",
+                "image": {
+                  "src": "/images/storymap/cuenca-linea-tiempo-licencia.jpg",
+                  "alt": "Línea de tiempo sobre una onda punteada de agua: 2013, Res. 112-5891, CORNARE otorga a EPM la licencia ambiental del proyecto hidroeléctrico Santo Domingo (San Francisco y Cocorná); 2015, Res. 112-5313, primera modificación de permisos, concesiones y autorizaciones; 2017, Res. 112-7293, se adopta el POMCA del río Samaná Norte; 2018, Res. 112-2163, EPM amplía la demanda de recursos como agua, ocupación de cauce, bosque y vertimientos; 2019, Res. 112-0395, el régimen de usos del POMCA define la ronda hídrica y reclasifica los proyectos ya licenciados como uso múltiple; 2020, Res. 112-0494, el río es denominado cuerpo receptor del vertimiento y se establece la concesión de aguas; 2023, RE-02420-2023, EPM renuncia a algunos permisos sin explicitar cuáles. Nota: el proyecto se licenció en 2013, antes del POMCA de 2017, por eso el plan de la cuenca lo acomoda en uso múltiple en vez de restringirlo.",
+                  "width": 1280,
+                  "height": 720
+                },
                 "caption": "Una obra licenciada en 2013 y modificada una y otra vez, sin construirse. La licencia llegó antes que el POMCA, que terminó integrándola como “uso múltiple”."
               }
             }
@@ -619,7 +613,7 @@
     {
       "type": "concepts",
       "id": "configuracion",
-      "eyebrow": "Cuenca, la defensa",
+      "eyebrow": "Cap. IV · Cuenca, la defensa",
       "title": "La configuración hidrocomunitaria",
       "lead": "La configuración hidrocomunitaria es la trama territorial que se teje alrededor del agua, que pone en relación prácticas, personas, seres más que humanos y las escalas que el agua enhebra, en medio de acuerdos y diferencias.",
       "leadAsDefinition": true,
@@ -658,12 +652,12 @@
     {
       "type": "closing",
       "id": "desembocadura",
-      "eyebrow": "Desembocadura · lo que el agua dejó",
+      "eyebrow": "Cap. V · Desembocadura, lo que el agua dejó",
       "title": "Lo que el agua dejó",
       "intro": "Esa manera en que el agua articula y mantiene unido el espacio es la pregunta que abrió esta investigación, y su respuesta es la configuración hidrocomunitaria, la forma concreta que toma esa articulación cuando quien la teje es el campesinado de la ACA en El Pajuí.",
       "findings": [
         "**El agua como articuladora socioespacial.** La finca, la vereda y la cuenca no son escalas separadas: son una trama que el agua mantiene unida. En El Pajuí, cuidar el agua más cercana es cuidar el río grande.",
-        "**La configuración hidrocomunitaria.** El cuidado de una fuente, los convites, el TECAM y la movilización son la misma trama — una forma de ordenar donde caben los desacuerdos. Se muestra multiespecie, cosmopolítica y comunal.",
+        "**La configuración hidrocomunitaria.** El cuidado de una fuente, los convites, el TECAM y la movilización son la misma trama, una forma de ordenar donde caben los desacuerdos. Se muestra multiespecie, cosmopolítica y comunal.",
         "**El campesinado ordena el territorio.** A su manera y en sus ritmos (Plan de Finca, Plan de Vida Digna, TECAM). Su legitimidad nace del conocimiento de la comunidad, antes que del reconocimiento jurídico.",
         "**Lo común como un campo de fricciones.** No se idealiza: se hace y se rehace conversando los desacuerdos, sobre todo cuando lo común está en riesgo.",
         "**En términos metodológicos.** Investigar con el cuerpo puesto; reconocer los bordes de los propios alcances; la reciprocidad frente al ejercicio extractivo.",
@@ -674,7 +668,7 @@
     {
       "type": "claim",
       "id": "aporte",
-      "eyebrow": "Desembocadura · el aporte",
+      "eyebrow": "Cap. V · Desembocadura, el aporte",
       "title": "Lo que esta tesis aporta",
       "premise": "El Estado ordena el territorio con polígonos, cifras y licencias, por encima de la memoria de quienes lo habitan, y es apenas uno de los actores que ordenan.",
       "lead": "Esta investigación le aporta a los estudios socioespaciales una manera de comprender el ordenamiento del territorio que el orden institucional ignora, una en la que ordenar",
@@ -688,7 +682,7 @@
     {
       "type": "string-figure",
       "id": "desembocadura-cierre",
-      "eyebrow": "Desembocadura · el juego de cuerdas",
+      "eyebrow": "Cap. V · Desembocadura, el juego de cuerdas",
       "figure": {
         "text": "El ordenamiento del territorio se parece al juego de cuerdas de Donna Haraway, donde nadie arma la figura solo, el hilo pasa de una mano a otra, y las manos que juegan son muchas, porque también el agua, el suelo, el bosque y los animales reciben y pasan el hilo."
       },

@@ -6,24 +6,26 @@ import { BulletList } from "../BulletList";
 import { ZoomableMap } from "../ZoomableMap";
 
 /**
- * Centered, wide card like the territory's: heading centered, then the map
- * (which opens in large) beside the lines that state the problem.
+ * A card set to the left of the page, so it reads apart from the wide
+ * territory card before it: the lines that state the problem, and the map
+ * (which opens in large) beside them.
  */
 export function ProblemSection({ content }: { content: ProblemSectionContent }) {
   return (
-    <Section center>
-      <Panel className="mx-auto w-full" maxWidthClassName="max-w-[62rem]">
-        <Eyebrow justify="center">{content.eyebrow}</Eyebrow>
+    <Section>
+      <Panel className="w-full" maxWidthClassName="max-w-[54rem]">
+        <Eyebrow>{content.eyebrow}</Eyebrow>
         <h2 className="mb-6 font-display text-[clamp(1.7rem,4.4vw,2.8rem)] font-semibold leading-[1.08] text-balance">
           {content.title}
         </h2>
-        <div className="grid items-center gap-5 text-left sm:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] sm:gap-7">
-          <figure className="min-w-0">
-            <ZoomableMap map={content.map} title={content.mapTitle} />
-          </figure>
+        {/* Mirrors the territory card before it: lines first, map on the right. */}
+        <div className="grid items-center gap-5 text-left sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] sm:gap-7">
           <div className="min-w-0 [&>ul]:mt-0">
             <BulletList items={content.items} />
           </div>
+          <figure className="min-w-0">
+            <ZoomableMap map={content.map} title={content.mapTitle} />
+          </figure>
         </div>
       </Panel>
     </Section>

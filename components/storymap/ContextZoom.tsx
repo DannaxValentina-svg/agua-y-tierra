@@ -22,7 +22,7 @@ export function ContextZoom({
 
   return (
     <div className="mt-2 text-left">
-      <ol className="mb-5 flex flex-wrap items-center justify-center gap-x-2 gap-y-2">
+      <ol className="mb-5 flex flex-wrap items-center gap-x-2 gap-y-2">
         {steps.map((s, index) => (
           <li key={s.label} className="flex items-center gap-2">
             {index > 0 && (
@@ -38,7 +38,7 @@ export function ContextZoom({
                   : "border-panel-brd text-muted hover:border-accent hover:text-accent"
               }`}
             >
-              <span className="font-semibold">{index + 1}</span> {s.label}
+              {s.label}
             </button>
           </li>
         ))}
@@ -99,7 +99,7 @@ export function ContextZoom({
         </div>
       </div>
 
-      <div className="mt-5 flex justify-center">
+      <div className="mt-5 flex">
         <button
           type="button"
           onClick={() => setCurrent(isLast ? 0 : current + 1)}

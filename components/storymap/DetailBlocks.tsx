@@ -12,7 +12,7 @@ export function WaterTag({ text, side }: { text: string; side: "left" | "right" 
   return (
     <p
       className={`mb-2 flex items-center gap-2 font-label text-[0.72rem] font-bold uppercase tracking-[0.16em] ${
-        resource ? "text-tierra sm:flex-row-reverse" : "text-accent"
+        resource ? "text-tierra" : "text-accent"
       }`}
     >
       <span
@@ -32,7 +32,7 @@ function Column({ column, side }: { column: MapColumn; side: "left" | "right" })
   // no side rule, slightly larger.
   const statement = !column.title && column.items.length === 1;
   return (
-    <div className={`min-w-0 ${resource ? "sm:pr-6 sm:text-right" : "sm:pl-6"}`}>
+    <div className={`min-w-0 ${resource ? "sm:pr-6" : "sm:pl-6"}`}>
       {column.tag && <WaterTag text={column.tag} side={side} />}
       {column.title && (
         <h3 className="font-display text-[clamp(1.15rem,2.2vw,1.35rem)] font-semibold leading-[1.15]">
@@ -51,9 +51,9 @@ function Column({ column, side }: { column: MapColumn; side: "left" | "right" })
                   ? "text-[0.95rem] leading-[1.5] text-ink"
                   : `text-[0.88rem] leading-[1.5] text-ink ${
                       resource
-                        ? "border-l-[3px] border-tierra pl-3 sm:border-l-0 sm:border-r-[3px] sm:pl-0 sm:pr-3"
+                        ? "border-l-[3px] border-tierra pl-3"
                         : "border-l-[3px] border-accent pl-3"
-                    } ${thread ? "bg-tierra/15 py-1 sm:pl-2" : ""}`
+                    } ${thread ? "bg-tierra/15 py-1 pr-2" : ""}`
               }
             >
               <InlineText text={item} />
@@ -89,15 +89,11 @@ export function MapColumnsBlock({ content }: { content: MapColumns }) {
   );
 }
 
-/** A centered statement under a short bar in its tone's color. */
+/** A statement aligned left, beside a bar in its tone's color. */
 export function DetailNoteBlock({ note }: { note: DetailNote }) {
   const agua = note.tone === "agua";
   return (
-    <div className="text-center">
-      <span
-        aria-hidden
-        className={`mx-auto mb-2 block w-10 border-t-[3px] ${agua ? "border-accent" : "border-tierra"}`}
-      />
+    <div className={`border-l-[3px] pl-4 text-left ${agua ? "border-accent" : "border-tierra"}`}>
       {note.title && (
         <b className="block font-display text-[1.02rem] font-semibold leading-[1.25] text-ink">
           {note.title}
@@ -106,8 +102,8 @@ export function DetailNoteBlock({ note }: { note: DetailNote }) {
       <p
         className={
           agua && !note.title
-            ? "font-display text-[clamp(1rem,1.9vw,1.15rem)] leading-[1.4] text-accent text-balance"
-            : "mt-1 text-[0.92rem] leading-[1.5] text-ink text-balance"
+            ? "font-display text-[clamp(1rem,1.9vw,1.15rem)] leading-[1.4] text-accent"
+            : "mt-1 text-[0.92rem] leading-[1.5] text-ink"
         }
       >
         <InlineText text={note.text} />
@@ -126,30 +122,34 @@ export function FactBandBlock({ band }: { band: FactBand }) {
       <b className="block font-body text-[0.95rem] font-bold text-ink">
         <InlineText text={band.lead} />
       </b>
-      <ul className="mt-2 flex flex-wrap gap-2">
-        {band.facts.map((fact, index) => (
-          <li
-            key={fact}
-            data-thread={index === band.highlight || undefined}
-            className={`rounded-full border px-[0.8em] py-[0.25em] text-[0.8rem] text-ink ${
-              index === band.highlight
-                ? "border-tierra bg-tierra/15 font-semibold"
-                : "border-panel-brd bg-agua-2/10"
-            }`}
-          >
-            {fact}
-          </li>
-        ))}
-      </ul>
+      {band.facts && (
+        <ul className="mt-2 flex flex-wrap gap-2">
+          {band.facts.map((fact, index) => (
+            <li
+              key={fact}
+              data-thread={index === band.highlight || undefined}
+              className={`rounded-full border px-[0.8em] py-[0.25em] text-[0.8rem] text-ink ${
+                index === band.highlight
+                  ? "border-tierra bg-tierra/15 font-semibold"
+                  : "border-panel-brd bg-agua-2/10"
+              }`}
+            >
+              {fact}
+            </li>
+          ))}
+        </ul>
+      )}
       {/* The closing line and the figure link share a row when they fit. */}
-      <div className="mt-2 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 [&>button]:mt-0">
-        {band.closing && (
-          <p className="font-display text-[1rem] text-accent">
-            <InlineText text={band.closing} />
-          </p>
-        )}
-        {band.figure && <FigureDialog content={band.figure} />}
-      </div>
+      {(band.closing || band.figure) && (
+        <div className="mt-2 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 [&>button]:mt-0">
+          {band.closing && (
+            <p className="font-display text-[1rem] text-accent">
+              <InlineText text={band.closing} />
+            </p>
+          )}
+          {band.figure && <FigureDialog content={band.figure} />}
+        </div>
+      )}
     </div>
   );
 }
