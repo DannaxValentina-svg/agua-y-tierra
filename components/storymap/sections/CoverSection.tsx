@@ -8,7 +8,6 @@ export function CoverSection({ content }: { content: CoverSectionContent }) {
   return (
     <Section center>
       <Panel className="mx-auto max-w-[40rem] text-center" maxWidthClassName="max-w-[40rem]">
-        <Eyebrow justify="center">{content.eyebrow}</Eyebrow>
         <h1 className="font-display text-[clamp(2.3rem,6.6vw,4.4rem)] font-semibold leading-[1.02] tracking-[-0.01em] text-balance">
           {content.title}
         </h1>
@@ -18,8 +17,12 @@ export function CoverSection({ content }: { content: CoverSectionContent }) {
         <p className="mt-8 text-[0.92rem] tracking-[0.02em] text-muted">
           <strong className="font-bold text-ink">{content.byline.name}</strong>
           <br />
-          {content.byline.role}
+          <strong className="font-bold text-ink">{content.byline.role}</strong>
         </p>
+        {/* The program line closes the card, under the names. */}
+        <div className="mt-6 [&>p]:mb-0">
+          <Eyebrow justify="center">{content.eyebrow}</Eyebrow>
+        </div>
       </Panel>
       <ScrollCue>{content.scrollCue}</ScrollCue>
     </Section>

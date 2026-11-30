@@ -2,13 +2,11 @@ import type { ContextSectionContent } from "@/lib/storymap/types";
 import { Section } from "../Section";
 import { Panel } from "../Panel";
 import { Eyebrow } from "../Eyebrow";
-import { BulletList } from "../BulletList";
-import { MapGallery } from "../FigureMap";
+import { ContextZoom } from "../ContextZoom";
 
 /**
- * Centered, wider card: heading centered, the list as a left-aligned block
- * in the middle (easier to read than centered lines), and the maps in a
- * row underneath.
+ * Centered, wider card: heading centered, then the territory as a zoom
+ * that goes down, one map at a time with its lines beside it.
  */
 export function ContextSection({ content }: { content: ContextSectionContent }) {
   return (
@@ -18,12 +16,7 @@ export function ContextSection({ content }: { content: ContextSectionContent }) 
         <h2 className="mb-4 font-display text-[clamp(1.7rem,4.4vw,2.8rem)] font-semibold leading-[1.08] text-balance">
           {content.title}
         </h2>
-        <div className="mx-auto max-w-[40rem] text-left">
-          <BulletList items={content.items} />
-        </div>
-        <div className="text-left">
-          <MapGallery maps={content.maps} />
-        </div>
+        <ContextZoom steps={content.steps} zoomIn={content.zoomIn} zoomOut={content.zoomOut} />
       </Panel>
     </Section>
   );

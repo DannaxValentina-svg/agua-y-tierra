@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, type ReactNode } from "react";
 import Image from "next/image";
 import type { FigureDialogContent } from "@/lib/storymap/types";
 import { InlineText } from "./InlineText";
@@ -12,22 +12,42 @@ const PAPER_INK = "text-[#2e2a22]";
 /**
  * A discreet link that opens a figure in a centered, paper-like modal over
  * a dimmed backdrop. It closes with the X, Escape, or a click outside the
- * paper.
+ * paper. With `children`, those become the trigger instead of the link
+ * (e.g. a thumbnail that opens itself in large).
  */
-export function FigureDialog({ content }: { content: FigureDialogContent }) {
+export function FigureDialog({
+  content,
+  children,
+}: {
+  content: FigureDialogContent;
+  children?: ReactNode;
+}) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const close = () => dialogRef.current?.close();
 
   return (
     <>
-      <button
-        type="button"
-        aria-haspopup="dialog"
-        onClick={() => dialogRef.current?.showModal()}
-        className="mt-3 cursor-pointer font-label text-[0.85rem] font-semibold text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent focus-visible:outline-2 focus-visible:outline-accent"
-      >
-        {content.cta} <span aria-hidden>→</span>
-      </button>
+      {children ? (
+        <button
+          type="button"
+          aria-haspopup="dialog"
+          aria-label={content.cta}
+          title={content.cta}
+          onClick={() => dialogRef.current?.showModal()}
+          className="block w-full cursor-zoom-in rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+        >
+          {children}
+        </button>
+      ) : (
+        <button
+          type="button"
+          aria-haspopup="dialog"
+          onClick={() => dialogRef.current?.showModal()}
+          className="mt-3 cursor-pointer font-label text-[0.85rem] font-semibold text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent focus-visible:outline-2 focus-visible:outline-accent"
+        >
+          {content.cta} <span aria-hidden>→</span>
+        </button>
+      )}
 
       <dialog
         ref={dialogRef}
@@ -73,7 +93,7 @@ export function FigureDialog({ content }: { content: FigureDialogContent }) {
               </div>
             )}
             {content.caption && (
-              <figcaption className="mt-4 border-t border-[rgba(46,42,34,0.14)] pt-3 font-display text-[clamp(0.98rem,1.8vw,1.1rem)] italic leading-[1.45]">
+              <figcaption className="mt-4 border-t border-[rgba(46,42,34,0.14)] pt-3 font-display text-[clamp(0.98rem,1.8vw,1.1rem)] leading-[1.45]">
                 <InlineText text={content.caption} />
               </figcaption>
             )}

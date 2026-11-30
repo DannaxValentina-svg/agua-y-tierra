@@ -19,7 +19,7 @@ export function ClaimSection({ content }: { content: ClaimSectionContent }) {
         style={{ boxShadow: "0 0 0 6px color-mix(in srgb, var(--accent) 22%, transparent)" }}
       />
       <Panel className="w-full sm:ml-auto" maxWidthClassName="max-w-[50rem]">
-        <Eyebrow align="right" line={false}>
+        <Eyebrow align="right">
           {content.eyebrow}
         </Eyebrow>
         <h2 className="font-display text-[clamp(1.5rem,3.2vw,2.2rem)] font-semibold leading-[1.1] text-balance">
@@ -37,13 +37,13 @@ export function ClaimSection({ content }: { content: ClaimSectionContent }) {
           {content.points.map((point) => (
             <li
               key={point}
-              className="border-l-[3px] border-accent pl-3 sm:border-l-0 sm:border-r-[3px] sm:pl-0 sm:pr-3 font-display text-[clamp(1rem,1.8vw,1.15rem)] italic leading-[1.35] text-ink"
+              className="border-l-[3px] border-accent pl-3 sm:border-l-0 sm:border-r-[3px] sm:pl-0 sm:pr-3 font-display text-[clamp(1rem,1.8vw,1.15rem)] leading-[1.35] text-ink"
             >
               <InlineText text={point} />
             </li>
           ))}
         </ol>
-        <p className="mt-7 border-t border-panel-brd pt-6 font-display text-[clamp(1.55rem,3.3vw,2.45rem)] font-semibold leading-[1.18] text-balance text-accent">
+        <p className="mt-7 border-t border-panel-brd pt-6 font-display text-[clamp(1.1rem,2.2vw,1.35rem)] font-semibold leading-[1.3] text-balance text-accent">
           <InlineText text={content.statement} />
         </p>
       </Panel>

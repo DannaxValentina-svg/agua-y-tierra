@@ -14,7 +14,7 @@ export function StringFigureSection({ content }: { content: StringFigureSectionC
   return (
     <Section>
       <Panel className="mx-auto w-full" maxWidthClassName="max-w-[58rem]">
-        <Eyebrow line={false} justify="center">
+        <Eyebrow justify="center">
           {content.eyebrow}
         </Eyebrow>
         <div className="mt-2 flex flex-col items-center gap-6 sm:flex-row sm:items-start">
@@ -23,7 +23,6 @@ export function StringFigureSection({ content }: { content: StringFigureSectionC
               photo={content.photo}
               index={1}
               peel
-              compact
               className="w-[min(50vw,10rem)] flex-none hover:z-10 focus:z-10"
               sizes="160px"
             />
@@ -33,7 +32,7 @@ export function StringFigureSection({ content }: { content: StringFigureSectionC
               <InlineText text={content.figure.text} />
             </p>
             {content.figure.authors && (
-              <p className="mt-1 font-display text-[0.86rem] italic text-muted">
+              <p className="mt-1 font-display text-[0.86rem] text-muted">
                 {content.figure.authors}
               </p>
             )}
@@ -42,7 +41,7 @@ export function StringFigureSection({ content }: { content: StringFigureSectionC
             </p>
           </div>
         </div>
-        <p className="mt-6 border-t border-panel-brd pt-5 text-center font-display text-[clamp(1.3rem,2.6vw,1.85rem)] italic leading-[1.3] text-balance text-accent">
+        <p className="mt-6 border-t border-panel-brd pt-5 text-center font-display text-[clamp(1.1rem,2.2vw,1.35rem)] leading-[1.35] text-balance text-accent">
           <InlineText text={content.farewell} />
         </p>
       </Panel>

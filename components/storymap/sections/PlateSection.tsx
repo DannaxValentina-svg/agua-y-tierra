@@ -28,7 +28,7 @@ export function PlateSection({ content }: { content: PlateSectionContent }) {
           </div>
         )}
         {content.caption && (
-          <figcaption className="mx-auto mt-[1.2rem] w-fit max-w-[44rem] rounded-xl bg-panel px-5 py-3 backdrop-blur-[7px] text-balance font-display text-[clamp(1.1rem,2.4vw,1.4rem)] italic leading-[1.35] text-ink">
+          <figcaption className="mx-auto mt-[1.2rem] w-fit max-w-[44rem] rounded-xl bg-panel px-5 py-3 backdrop-blur-[7px] text-balance font-display text-[clamp(1.1rem,2.4vw,1.4rem)] leading-[1.35] text-ink">
             {content.caption}
           </figcaption>
         )}

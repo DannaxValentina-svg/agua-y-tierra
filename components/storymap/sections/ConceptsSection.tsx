@@ -18,7 +18,7 @@ export function ConceptsSection({ content }: { content: ConceptsSectionContent }
         style={{ boxShadow: "0 0 0 6px color-mix(in srgb, var(--accent) 22%, transparent)" }}
       />
       <Panel className="mx-auto w-full" maxWidthClassName="max-w-[62rem]">
-        <Eyebrow line={false}>{content.eyebrow}</Eyebrow>
+        <Eyebrow>{content.eyebrow}</Eyebrow>
         <h2 className="font-display text-[clamp(1.9rem,4.8vw,3.3rem)] font-semibold leading-[1.06] text-balance">
           {content.title}
         </h2>
@@ -39,11 +39,11 @@ export function ConceptsSection({ content }: { content: ConceptsSectionContent }
         <ConceptCards cards={content.cards} />
         {content.lens && (
           <div className="mt-4">
-            <p className="font-display text-[1rem] italic text-accent">
+            <p className="font-display text-[1rem] text-accent">
               <InlineText text={content.lens.text} />
             </p>
             {content.lens.authors && (
-              <p className="font-display text-[0.86rem] italic text-muted">{content.lens.authors}</p>
+              <p className="font-display text-[0.86rem] text-muted">{content.lens.authors}</p>
             )}
           </div>
         )}

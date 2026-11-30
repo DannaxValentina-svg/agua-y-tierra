@@ -29,7 +29,7 @@ export function ClosingSection({ content }: { content: ClosingSectionContent }) 
         )}
         {content.intro && (
           // The question and its answer: the frame the findings hang from.
-          <p className="mb-5 border-l-[3px] border-accent pl-4 font-display text-[clamp(1.05rem,1.9vw,1.25rem)] italic leading-[1.4] text-accent">
+          <p className="mb-5 border-l-[3px] border-accent pl-4 font-display text-[clamp(1.05rem,1.9vw,1.25rem)] leading-[1.4] text-accent">
             <InlineText text={content.intro} />
           </p>
         )}

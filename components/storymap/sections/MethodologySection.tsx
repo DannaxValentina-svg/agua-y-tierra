@@ -15,7 +15,7 @@ export function MethodologySection({
 }) {
   const panel = (
     <Panel className={content.cards ? "flex-1 basis-[20rem]" : ""}>
-      <Eyebrow align="right" line={false}>{content.eyebrow}</Eyebrow>
+      <Eyebrow align="right">{content.eyebrow}</Eyebrow>
       <h2 className="mb-4 sm:ml-auto max-w-[34rem] font-display text-[clamp(1.7rem,4.4vw,2.8rem)] font-semibold leading-[1.08] text-balance">
         {content.title}
       </h2>
@@ -57,7 +57,7 @@ export function MethodologySection({
   return (
     <Section align="right">
       {content.cards ? (
-        <div className="ml-auto flex max-w-[55rem] flex-col flex-wrap items-start gap-4 sm:flex-row-reverse">
+        <div className="ml-auto flex max-w-[55rem] flex-col flex-wrap items-start gap-4 sm:flex-row-reverse sm:items-center">
           {panel}
           <CardList cards={content.cards} />
         </div>

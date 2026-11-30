@@ -6,6 +6,7 @@ import { EpigraphSection } from "./sections/EpigraphSection";
 import { QuestionSection } from "./sections/QuestionSection";
 import { ObjectivesSection } from "./sections/ObjectivesSection";
 import { ContextSection } from "./sections/ContextSection";
+import { ProblemSection } from "./sections/ProblemSection";
 import { RoadmapSection } from "./sections/RoadmapSection";
 import { MethodologySection } from "./sections/MethodologySection";
 import { PhotoStepsSection } from "./sections/PhotoStepsSection";
@@ -29,6 +30,8 @@ function renderSection(section: StorymapSection) {
       return <ObjectivesSection content={section} />;
     case "context":
       return <ContextSection content={section} />;
+    case "problem":
+      return <ProblemSection content={section} />;
     case "roadmap":
       return <RoadmapSection content={section} />;
     case "methodology":

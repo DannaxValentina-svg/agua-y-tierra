@@ -23,7 +23,7 @@ function CardBody({ card }: { card: ConceptCard }) {
         <InlineText text={card.body} />
       </span>
       {card.authors && (
-        <span className="mt-auto block pt-3 font-display text-[0.86rem] italic text-muted">
+        <span className="mt-auto block pt-3 font-display text-[0.86rem] text-muted">
           {card.authors}
         </span>
       )}
@@ -32,6 +32,54 @@ function CardBody({ card }: { card: ConceptCard }) {
 }
 
 function DetailPanel({ id, detail }: { id: string; detail: ConceptDetail }) {
+  const sidePhotos =
+    !!detail.points && detail.points.length <= 2 && !!detail.photos && !detail.quote;
+  const pointsList = detail.points && (
+    <div
+      className={`grid gap-4 ${
+        sidePhotos
+          ? ""
+          : detail.points.length === 4
+            ? "sm:grid-cols-2 lg:grid-cols-4"
+            : detail.points.length >= 3
+              ? "sm:grid-cols-3"
+              : "sm:grid-cols-2"
+      }`}
+    >
+      {detail.points.map((point) => (
+        <div
+          key={point.title}
+          className="border-l-[3px] border-accent pl-3"
+        >
+          <b className="block font-display text-[1.02rem] font-semibold leading-[1.25] text-ink">
+            {point.title}
+          </b>
+          <p className="mt-1 text-[0.92rem] leading-[1.5] text-ink">
+            <InlineText text={point.body} />
+          </p>
+          {point.authors && (
+            <p className="mt-1 font-display text-[0.84rem] text-muted">
+              {point.authors}
+            </p>
+          )}
+        </div>
+      ))}
+    </div>
+  );
+  const photoRow = detail.photos && (
+    <div className="flex flex-none flex-wrap gap-4 pt-2">
+      {detail.photos.map((photo, index) => (
+        <TapedPhotoFigure
+          key={index}
+          photo={photo}
+          index={index}
+          peel
+          className="w-[min(44vw,9.5rem)] hover:z-10 focus:z-10"
+          sizes="152px"
+        />
+      ))}
+    </div>
+  );
   return (
     <div
       id={id}
@@ -39,7 +87,7 @@ function DetailPanel({ id, detail }: { id: string; detail: ConceptDetail }) {
     >
       {detail.lead && (
         <p
-          className={`font-display text-[clamp(1.1rem,2.2vw,1.35rem)] italic leading-[1.3] text-accent ${
+          className={`font-display text-[clamp(1.1rem,2.2vw,1.35rem)] leading-[1.3] text-accent ${
             detail.leadAuthors ? "" : "mb-5"
           }`}
         >
@@ -47,39 +95,19 @@ function DetailPanel({ id, detail }: { id: string; detail: ConceptDetail }) {
         </p>
       )}
       {detail.leadAuthors && (
-        <p className="mt-1 mb-5 font-display text-[0.86rem] italic text-muted">
+        <p className="mt-1 mb-5 font-display text-[0.86rem] text-muted">
           {detail.leadAuthors}
         </p>
       )}
-      {detail.points && (
-        <div
-          className={`grid gap-4 ${
-            detail.points.length === 4
-              ? "sm:grid-cols-2 lg:grid-cols-4"
-              : detail.points.length >= 3
-                ? "sm:grid-cols-3"
-                : "sm:grid-cols-2"
-          }`}
-        >
-          {detail.points.map((point) => (
-            <div
-              key={point.title}
-              className="border-l-[3px] border-accent pl-3"
-            >
-              <b className="block font-display text-[1.02rem] font-semibold leading-[1.25] text-ink">
-                {point.title}
-              </b>
-              <p className="mt-1 text-[0.92rem] leading-[1.5] text-ink">
-                <InlineText text={point.body} />
-              </p>
-              {point.authors && (
-                <p className="mt-1 font-display text-[0.84rem] italic text-muted">
-                  {point.authors}
-                </p>
-              )}
-            </div>
-          ))}
+      {sidePhotos ? (
+        // Few points and photos, no quote: the points stack on the left and
+        // the photos sit beside them, so neither leaves a gap.
+        <div className="grid items-center gap-6 sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-8">
+          {pointsList}
+          {photoRow}
         </div>
+      ) : (
+        detail.points && pointsList
       )}
       {detail.items && (
         <ul className="grid gap-4 sm:grid-cols-2">
@@ -108,16 +136,16 @@ function DetailPanel({ id, detail }: { id: string; detail: ConceptDetail }) {
               <h3 className="font-display text-[1.02rem] font-semibold leading-[1.25] text-ink">
                 {part.title}
                 {part.subtitle && (
-                  <span className="font-display font-normal italic text-muted">
+                  <span className="font-display font-normal text-muted">
                     {" — "}
                     {part.subtitle}
                   </span>
                 )}
               </h3>
               {part.quote && (
-                <blockquote className="mt-3 font-display text-[clamp(1.05rem,2vw,1.25rem)] italic leading-[1.3] text-accent">
+                <blockquote className="mt-3 font-display text-[clamp(1.05rem,2vw,1.25rem)] leading-[1.3] text-accent">
                   <InlineText text={`“${part.quote.text}”`} />
-                  <cite className="mt-1 block font-body text-[0.8rem] not-italic text-muted">
+                  <cite className="mt-1 block font-body text-[0.8rem] text-muted">
                     {part.quote.cite}
                   </cite>
                 </blockquote>
@@ -138,7 +166,7 @@ function DetailPanel({ id, detail }: { id: string; detail: ConceptDetail }) {
               <h3 className="font-display text-[1.02rem] font-semibold leading-[1.25] text-ink">
                 {group.title}
                 {group.subtitle && (
-                  <span className="font-display font-normal italic text-muted">
+                  <span className="font-display font-normal text-muted">
                     {" "}
                     ({group.subtitle})
                   </span>
@@ -166,7 +194,6 @@ function DetailPanel({ id, detail }: { id: string; detail: ConceptDetail }) {
                     photo={photo}
                     index={index}
                     peel
-                    compact
                     className="min-w-0 max-w-[6.4rem] flex-1 hover:z-10 focus:z-10"
                     sizes="104px"
                   />
@@ -176,25 +203,11 @@ function DetailPanel({ id, detail }: { id: string; detail: ConceptDetail }) {
           ))}
         </div>
       )}
-      {(detail.photos || detail.quote) && (
+      {((detail.photos && !sidePhotos) || detail.quote) && (
         <div className="mt-6 flex flex-col gap-6 sm:flex-row sm:items-center">
-          {detail.photos && (
-            <div className="flex flex-none gap-4 pt-2">
-              {detail.photos.map((photo, index) => (
-                <TapedPhotoFigure
-                  key={index}
-                  photo={photo}
-                  index={index}
-                  peel
-                  compact
-                  className="w-[min(44vw,9.5rem)] hover:z-10 focus:z-10"
-                  sizes="152px"
-                />
-              ))}
-            </div>
-          )}
+          {detail.photos && photoRow}
           {detail.quote && (
-            <blockquote className="border-l-[3px] border-accent pl-4 font-display text-[clamp(1.05rem,2vw,1.3rem)] italic leading-[1.35] text-accent">
+            <blockquote className="border-l-[3px] border-accent pl-4 font-display text-[clamp(1.05rem,2vw,1.3rem)] leading-[1.35] text-accent">
               <InlineText text={`“${detail.quote}”`} />
             </blockquote>
           )}

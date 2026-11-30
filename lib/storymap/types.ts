@@ -1,7 +1,6 @@
 export interface MapFigure {
   src: string;
   alt: string;
-  caption: string;
   width: number;
   height: number;
 }
@@ -19,10 +18,16 @@ export interface PullQuote {
   cite: string;
 }
 
+/** A bulleted line, optionally led by a bold title. */
+export interface BulletItem {
+  title?: string;
+  body: string;
+}
+
 export interface CardItem {
   title: string;
   body: string;
-  /** Optional authors, shown in italics at the foot (detail panel points). */
+  /** Optional authors, shown at the foot (detail panel points). */
   authors?: string;
 }
 
@@ -70,13 +75,46 @@ export interface ObjectivesSectionContent {
   items: string[];
 }
 
+/**
+ * One scale of the territory's zoom and the lines that read it. With a
+ * map, any photos are taped small beside the lines; without one (the
+ * closest scale), the photos take the map's place, large.
+ */
+export type ContextStep = {
+  /** Short name on the step's tab, e.g. "San Francisco". */
+  label: string;
+  items: BulletItem[];
+} & ({ map: MapFigure; photos?: TapedPhoto[] } | { photos: TapedPhoto[]; map?: never });
+
+/**
+ * The territory as a zoom that goes down: one map at a time, from the
+ * widest scale to the closest, each with its own lines beside it.
+ */
 export interface ContextSectionContent {
   type: "context";
   id: string;
   eyebrow: string;
   title: string;
-  items: CardItem[];
-  maps: MapFigure[];
+  steps: ContextStep[];
+  /** Label of the button that goes one scale closer, e.g. "Acercarse". */
+  zoomIn: string;
+  /** Label of the button on the last scale that goes back to the first. */
+  zoomOut: string;
+}
+
+/**
+ * The problem statement beside a map: a few bulleted lines that name the
+ * dispute, and the map that grounds it in the place.
+ */
+export interface ProblemSectionContent {
+  type: "problem";
+  id: string;
+  eyebrow: string;
+  title: string;
+  items: BulletItem[];
+  map: MapFigure;
+  /** Name of the map, used as the heading of its enlarged view. */
+  mapTitle: string;
 }
 
 /** A button on a roadmap card that opens the navigation map in a dialog. */
@@ -136,6 +174,11 @@ export interface TapedPhoto {
     alt: string;
     width: number;
     height: number;
+    /**
+     * The part of the photo kept in the 4:3 frame, as a CSS
+     * object-position (e.g. "50% 30%"). Defaults to the center.
+     */
+    focus?: string;
   };
 }
 
@@ -401,6 +444,7 @@ export type StorymapSection =
   | QuestionSectionContent
   | ObjectivesSectionContent
   | ContextSectionContent
+  | ProblemSectionContent
   | RoadmapSectionContent
   | MethodologySectionContent
   | PhotoStepsSectionContent

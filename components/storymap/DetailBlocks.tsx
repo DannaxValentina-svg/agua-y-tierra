@@ -62,7 +62,7 @@ function Column({ column, side }: { column: MapColumn; side: "left" | "right" })
         })}
       </ul>
       {column.authors && (
-        <p className="mt-2 font-display text-[0.86rem] italic text-muted">{column.authors}</p>
+        <p className="mt-2 font-display text-[0.86rem] text-muted">{column.authors}</p>
       )}
     </div>
   );
@@ -106,14 +106,14 @@ export function DetailNoteBlock({ note }: { note: DetailNote }) {
       <p
         className={
           agua && !note.title
-            ? "font-display text-[clamp(1rem,1.9vw,1.15rem)] italic leading-[1.4] text-accent text-balance"
+            ? "font-display text-[clamp(1rem,1.9vw,1.15rem)] leading-[1.4] text-accent text-balance"
             : "mt-1 text-[0.92rem] leading-[1.5] text-ink text-balance"
         }
       >
         <InlineText text={note.text} />
       </p>
       {note.authors && (
-        <p className="mt-1 font-display text-[0.86rem] italic text-muted">{note.authors}</p>
+        <p className="mt-1 font-display text-[0.86rem] text-muted">{note.authors}</p>
       )}
     </div>
   );
@@ -144,7 +144,7 @@ export function FactBandBlock({ band }: { band: FactBand }) {
       {/* The closing line and the figure link share a row when they fit. */}
       <div className="mt-2 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 [&>button]:mt-0">
         {band.closing && (
-          <p className="font-display text-[1rem] italic text-accent">
+          <p className="font-display text-[1rem] text-accent">
             <InlineText text={band.closing} />
           </p>
         )}

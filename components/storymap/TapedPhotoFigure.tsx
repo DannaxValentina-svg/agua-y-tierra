@@ -25,7 +25,6 @@ export function TapedPhotoFigure({
   className,
   sizes,
   peel = false,
-  compact = false,
 }: {
   photo: TapedPhoto;
   index: number;
@@ -34,8 +33,6 @@ export function TapedPhotoFigure({
   sizes: string;
   /** Peel the tape off on hover/tap (the "tirita" gesture). */
   peel?: boolean;
-  /** Smaller caption, for thumbnails. */
-  compact?: boolean;
 }) {
   return (
     <figure
@@ -50,7 +47,11 @@ export function TapedPhotoFigure({
           width={photo.image.width}
           height={photo.image.height}
           sizes={sizes}
-          className="block h-auto w-full"
+          // Every taped photo shares the 4:3 frame of the placeholders, so a
+          // portrait (or odd-sized) file is cropped to it rather than
+          // stretching the polaroid; `focus` picks which part stays.
+          className="block aspect-[4/3] w-full object-cover"
+          style={{ objectPosition: photo.image.focus ?? "50% 50%" }}
         />
       ) : (
         <span
@@ -60,15 +61,8 @@ export function TapedPhotoFigure({
           foto por incluir
         </span>
       )}
-      <figcaption
-        className={`px-1 text-center font-display italic leading-[1.3] text-ink ${
-          compact
-            ? "py-[0.4rem] text-[0.72rem] hyphens-auto"
-            : "py-[0.55rem] text-[0.86rem]"
-        }`}
-      >
-        {photo.caption}
-      </figcaption>
+      {/* No text on the frame: the caption is for screen readers only. */}
+      <figcaption className="sr-only">{photo.caption}</figcaption>
     </figure>
   );
 }

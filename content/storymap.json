@@ -24,7 +24,125 @@
     {
       "type": "epigraph",
       "id": "epigrafe",
-      "text": "“Cuidar el agua más cercana es cuidar el río grande de la Magdalena”."
+      "text": "“Ustedes no tienen escrituras, las tienen en la medida en que la pueden habitar, la han trabajado, se la han sudado… eso ya es de ustedes. Pero nos hace falta el papel, el título”.",
+      "cite": "Santiago Gómez, “Machaca”"
+    },
+    {
+      "type": "context",
+      "id": "contexto",
+      "eyebrow": "El territorio",
+      "title": "De San Francisco a El Algarrobo",
+      "zoomIn": "Acercarse",
+      "zoomOut": "Volver a San Francisco",
+      "steps": [
+        {
+          "label": "San Francisco",
+          "items": [
+            {
+              "title": "Localización general.",
+              "body": "Municipio de bosques y agua en el Oriente lejano; su misma riqueza hídrica lo puso en el mapa de la guerra y hoy en el de la disputa por sus fuentes."
+            }
+          ],
+          "map": {
+            "src": "/images/storymap/mapa-zoom-localizacion.jpg",
+            "alt": "Mapa de localización del municipio de San Francisco en cuatro recuadros: Colombia, el departamento de Antioquia, la subregión del Oriente antioqueño con sus zonas (altiplano, embalses, bosques y páramo) y el municipio con sus veredas",
+            "width": 1280,
+            "height": 716
+          },
+          "photos": [
+            {
+              "caption": "Subiendo a San Francisco",
+              "image": {
+                "src": "/images/storymap/contexto-bus-san-francisco.jpg",
+                "alt": "Desde la ventana del bus, el letrero Municipio de San Francisco, Promesa de Vida, a 15 minutos, junto a una valla de Cocorná que dice La naturaleza nos lo ha dado, devolvámosle el cuidado y respeto",
+                "width": 800,
+                "height": 600
+              }
+            }
+          ]
+        },
+        {
+          "label": "El Pajuí y El Algarrobo",
+          "items": [
+            {
+              "title": "Localización de la vereda.",
+              "body": "Laderas y quebradas regadas por afluentes del río Santo Domingo."
+            },
+            {
+              "title": "Localización de la finca.",
+              "body": "Finca-escuela de la Asociación Campesina de Antioquia."
+            }
+          ],
+          "map": {
+            "src": "/images/storymap/mapa-zoom-pajui-algarrobo.jpg",
+            "alt": "Mapa de la vereda El Pajuí, delimitada en rojo sobre imagen satelital, con la finca El Algarrobo y la ESAGRO marcadas y ampliadas en un círculo",
+            "width": 1280,
+            "height": 904
+          }
+        },
+        {
+          "label": "La ACA y la ESAGRO",
+          "items": [
+            {
+              "title": "La ACA y la ESAGRO.",
+              "body": "La organización campesina y su escuela agroecológica."
+            }
+          ],
+          "photos": [
+            {
+              "caption": "Agua y tierra para cosechar dignidad",
+              "image": {
+                "src": "/images/storymap/contexto-aca-camiseta-grande.jpg",
+                "alt": "Camiseta de la ACA con un árbol y la consigna Agua y tierra para cosechar dignidad, soberanía campesina",
+                "width": 1024,
+                "height": 768
+              }
+            },
+            {
+              "caption": "La ronda de la ESAGRO en la Granja Escuela El Algarrobo",
+              "image": {
+                "src": "/images/storymap/contexto-esagro-ronda.jpg",
+                "alt": "Campesinas, campesinos y visitantes sentados en ronda bajo el techo de la Granja Escuela El Algarrobo, alrededor de la mística en el piso con las banderas y ESAGRO y ACA escritos con semillas, mientras un campesino habla de pie",
+                "width": 1024,
+                "height": 768
+              }
+            },
+            {
+              "caption": "La mística de la ESAGRO",
+              "image": {
+                "src": "/images/storymap/contexto-esagro-mistica.jpg",
+                "alt": "Mística en el piso: ESAGRO y ACA escritos con granos de maíz y frijol sobre un mantel de cuadros verdes, rodeados de un sombrero, cacao, totumas, semillas y las banderas de la CNA, el MST, el CUC de Guatemala y el Movete",
+                "width": 640,
+                "height": 480
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "problem",
+      "id": "problematizacion",
+      "eyebrow": "El territorio · el problema",
+      "title": "El agua en disputa",
+      "items": [
+        {
+          "body": "El Oriente antioqueño fue uno de los territorios más golpeados por la guerra, con su punto más alto hacia 2003."
+        },
+        {
+          "body": "Lo que la guerra empezó lo continúa ahora la planificación, un despojo sin armas, amparado por la técnica, que le asigna a San Francisco, la “ventana ecológica” del departamento, producir energía para la ciudad y, en esa función, empuja al campesinado fuera."
+        },
+        {
+          "body": "Así el agua queda en disputa, entre el orden del Estado que la mide como recurso y decide desde afuera, y el del campesinado que la cuida y la ordena desde el habitar."
+        }
+      ],
+      "mapTitle": "Red hídrica de San Francisco",
+      "map": {
+        "src": "/images/storymap/mapa-red-hidrica-san-francisco.jpg",
+        "alt": "Mapa de la red hídrica del municipio de San Francisco: cientos de quebradas en azul claro que bajan por las laderas del municipio, los ríos Cocorná, Samaná y Claro en azul oscuro sobre sus límites, y recuadros de localización en Antioquia y Colombia",
+        "width": 1280,
+        "height": 904
+      }
     },
     {
       "type": "question",
@@ -41,46 +159,6 @@
         "Comprender las prácticas cotidianas de cuidado y conservación del agua y el suelo en la escala de la finca, reconociéndolas como estrategias que configuran la dimensión íntima del cuerpo-territorio.",
         "Identificar las formas de gestión comunitaria y las relaciones hidrosociales en la escala de la vereda, como procesos de construcción de lo común y fortalecimiento del tejido social.",
         "Comprender las formas de articulación que se producen alrededor del agua en la escala de la cuenca del río Santo Domingo, relacionadas con la defensa colectiva del territorio y la re-existencia campesina frente al modelo de desarrollo impuesto."
-      ]
-    },
-    {
-      "type": "context",
-      "id": "contexto",
-      "eyebrow": "El territorio · un zoom que baja",
-      "title": "Dónde ocurre todo esto",
-      "items": [
-        {
-          "title": "Localización general.",
-          "body": "Municipio de bosques y agua en el Oriente lejano; su misma riqueza hídrica lo puso en el mapa de la guerra y hoy en el de la disputa por sus fuentes."
-        },
-        {
-          "title": "Localización de la vereda.",
-          "body": "Laderas y quebradas regadas por afluentes del río Santo Domingo."
-        },
-        {
-          "title": "Localización de la finca.",
-          "body": "Finca-escuela de la Asociación Campesina de Antioquia."
-        },
-        {
-          "title": "La ESAGRO y la ACA.",
-          "body": "La organización campesina y su escuela agroecológica, que trabaja de campesinx a campesinx y tiene en el convite su lugar de encuentro."
-        }
-      ],
-      "maps": [
-        {
-          "src": "/images/storymap/mapa-localizacion-san-francisco.jpg",
-          "alt": "Mapa de localización de San Francisco: Colombia, Antioquia, subregión del Oriente y el municipio",
-          "caption": "Localización de San Francisco: de Colombia al Oriente antioqueño y el municipio. Elaboración propia a partir de datos del IGAC.",
-          "width": 893,
-          "height": 502
-        },
-        {
-          "src": "/images/storymap/mapa-vereda-pajui-algarrobo.jpg",
-          "alt": "Mapa de la vereda El Pajuí y la finca El Algarrobo (ESAGRO) sobre imagen satelital",
-          "caption": "La vereda El Pajuí y la finca El Algarrobo (ESAGRO). Elaboración propia, MAGNA-SIRGAS / IGAC.",
-          "width": 900,
-          "height": 632
-        }
       ]
     },
     {
@@ -136,8 +214,26 @@
       "eyebrow": "Sistematización",
       "title": "Volver sobre lo vivido",
       "photos": [
-        { "caption": "Jornada en El Algarrobo" },
-        { "caption": "Festival del Agua · San Luis" }
+        {
+          "caption": "Jornada en El Algarrobo",
+          "image": {
+            "src": "/images/storymap/relatoria-esagro-algarrobo.jpg",
+            "alt": "Primera página de la relatoría de la tercera sesión de la Escuela Agroecológica ESAGRO, Módulo 2: Agua y Suelo, en la Escuela El Algarrobo, con una foto de la mística de apertura",
+            "width": 646,
+            "height": 814,
+            "focus": "50% 30%"
+          }
+        },
+        {
+          "caption": "Grupo Agua y Grupo Tierra",
+          "image": {
+            "src": "/images/storymap/relatoria-esagro-grupos.jpg",
+            "alt": "Página de la relatoría de ESAGRO: la actividad grupal, con una tabla de las respuestas del Grupo Agua (¿De quién es el agua?) y del Grupo Tierra (relación entre alimento, salud y agua), y la explicación de los Territorios Campesinos Agroalimentarios (TECAM) con una foto de un promotor frente al mapa",
+            "width": 559,
+            "height": 720,
+            "focus": "50% 15%"
+          }
+        }
       ],
       "stepsHeading": "Los cinco tiempos de la sistematización, según Oscar Jara Holliday:",
       "steps": [
@@ -153,13 +249,19 @@
       "type": "plate",
       "id": "lamina",
       "placeholder": "lámina por incluir",
+      "image": {
+        "src": "/images/storymap/lamina-escalas.jpg",
+        "alt": "Ilustración de las tres escalas: Finca, El Algarrobo, la escala del cuerpo (el agua se trabaja con las manos); Vertiente, vereda El Pajuí, la escala de lo común (el agua se comparte); Cuenca, río Santo Domingo, la escala de la defensa (el agua se defiende). Abajo, unas manos sostienen una cebolla cuyas raíces se vuelven hilos de agua en el suelo.",
+        "width": 1280,
+        "height": 904
+      },
       "caption": "El agua aflora en la finca, desciende por la vertiente, atraviesa la vereda, se reúne con la cuenca y continúa hasta la desembocadura."
     },
     {
       "type": "epigraph",
       "id": "voz-finca",
       "text": "“El agua no nace, el agua aflora”.",
-      "cite": "Santiago Gómez, “Machaca”"
+      "cite": "ESAGRO"
     },
     {
       "type": "concepts",
@@ -206,6 +308,24 @@
                   "width": 640,
                   "height": 480
                 }
+              },
+              {
+                "caption": "El machete abre el monte",
+                "image": {
+                  "src": "/images/storymap/finca-cuerpo-machete.jpg",
+                  "alt": "Una mujer y un hombre con gorra del MST desyerban con machete entre plátanos y frutales de la finca",
+                  "width": 640,
+                  "height": 853
+                }
+              },
+              {
+                "caption": "Afilar la herramienta",
+                "image": {
+                  "src": "/images/storymap/finca-cuerpo-manos-cuchillo.jpg",
+                  "alt": "Manos afilando un cuchillo con una lima, sobre una camiseta de la 17ª Jornada de Agroecología",
+                  "width": 640,
+                  "height": 853
+                }
               }
             ],
             "quote": "El agua es de la tierra y del universo, y nosotros, como parte de ellos, apenas le damos un uso."
@@ -228,9 +348,9 @@
                   "Prueba de actividad microbiológica"
                 ],
                 "photos": [
-                  { "caption": "Lectura del suelo" },
-                  { "caption": "Cromatografía" },
-                  { "caption": "Prueba microbiológica" }
+                  { "caption": "Lectura del suelo", "image": { "src": "/images/storymap/finca-lectura-suelo.jpg", "alt": "Una pala abre un hueco en el suelo de la finca, entre la hierba, para leer su color, olor y textura", "width": 640, "height": 853, "focus": "50% 55%" } },
+                  { "caption": "Cromatografía", "image": { "src": "/images/storymap/finca-cromatografia.jpg", "alt": "Cromatografías de suelo en papel filtro, con sus anillos ocres, sobre una mesa junto a un computador", "width": 640, "height": 853, "focus": "50% 50%" } },
+                  { "caption": "Prueba microbiológica", "image": { "src": "/images/storymap/finca-actividad-microbiologica.jpg", "alt": "Manos que sostienen frascos con muestras de suelo para la prueba de actividad microbiológica, sobre una mesa con semillas", "width": 640, "height": 850, "focus": "50% 30%" } }
                 ]
               },
               {
@@ -241,15 +361,31 @@
                   "Biofiltros",
                   "Monitoreo autónomo de pH"
                 ],
-                "photos": [{ "caption": "Keyline" }]
+                "photos": [
+                  { "caption": "Keyline", "image": { "src": "/images/storymap/finca-keyline.jpg", "alt": "Dos campesinos trazan con palas la línea clave (keyline) en un terreno de la finca", "width": 640, "height": 850, "focus": "50% 50%" } }
+                ]
               },
               {
                 "title": "Alimentar la tierra",
                 "subtitle": "hacer circular los nutrientes",
-                "techniques": ["Biofábrica y biofermentos"],
-                "photos": [{ "caption": "Biofábrica" }]
+                "techniques": [
+                  "Biofábrica y biofermentos"
+                ],
+                "photos": [
+                  { "caption": "Biofermentos", "image": { "src": "/images/storymap/finca-biofermentos.jpg", "alt": "Un campesino con una fumigadora de espalda aplica biofermentos entre los árboles y plátanos de la finca", "width": 640, "height": 853, "focus": "50% 55%" } }
+                ]
               }
-            ]
+            ],
+            "band": {
+              "lead": "Ese diagnóstico también es un acto de lenguaje. Santiago Gómez, “Machaca”, señala los nombres del mercado, que nombran lo que crece como algo que hay que eliminar:",
+              "facts": [
+                "Deshierbe",
+                "Estocada",
+                "Fulminator",
+                "Corrosivo",
+                "Salvaje"
+              ]
+            }
           }
         },
         {
@@ -270,8 +406,9 @@
               }
             ],
             "photos": [
-              { "caption": "El plan de finca de una familia" },
-              { "caption": "La socialización" }
+              { "caption": "El plan de finca de una familia", "image": { "src": "/images/storymap/finca-plan-mapa.jpg", "alt": "Plan de finca dibujado a mano en un pliego verde: el mapa de la finca Los Naranjos con la casa, los estanques, el gallinero, el cultivo y el corral del ganado", "width": 640, "height": 426 } },
+              { "caption": "La socialización", "image": { "src": "/images/storymap/finca-plan-socializacion-1.jpg", "alt": "Una campesina sonríe y señala el plan de finca de su familia, pegado en el tablero donde se lee “coevolución”", "width": 640, "height": 426, "focus": "60% 50%" } },
+              { "caption": "La socialización", "image": { "src": "/images/storymap/finca-plan-socializacion-2.jpg", "alt": "Un campesino con sombrero y pañoleta explica su plan de finca dibujado en papel kraft frente al tablero", "width": 640, "height": 426, "focus": "45% 50%" } }
             ],
             "note": "En la ESAGRO el mapa se socializa, y ahí apareció la palabra “coevolución”."
           }
@@ -282,7 +419,7 @@
       "type": "epigraph",
       "id": "voz-vereda",
       "text": "“Antes la comunidad se reunió más alrededor del agua que alrededor de la junta”.",
-      "cite": "César Daza, Acueducto Comunitario Manantial de Vida (2025)"
+      "cite": "ESAGRO"
     },
     {
       "type": "concepts",
@@ -328,7 +465,10 @@
               {
                 "title": "Los acuerdos",
                 "subtitle": "lo común se produce",
-                "quote": { "text": "Antes fue que cultivamos el agua.", "cite": "César Daza" },
+                "quote": {
+                  "text": "Antes fue que cultivamos el agua.",
+                  "cite": "César Daza"
+                },
                 "paragraphs": [
                   "Dos hectáreas fuera del mercado, compradas en colectivo para proteger el acueducto. El potrero de ganado hoy es bosque de recarga, y abastece a 44 hogares.",
                   "El convite sostiene la red, repara la manguera, limpia la bocatoma.",
@@ -367,8 +507,8 @@
     {
       "type": "epigraph",
       "id": "voz-cuenca",
-      "text": "“EPM tiene una licencia en el río Santo Domingo y el Melcocho”.",
-      "cite": "ESAGRO (2026)"
+      "text": "“Cuidar el agua más cercana es cuidar el río grande de la Magdalena”.",
+      "cite": "ESAGRO"
     },
     {
       "type": "concepts",
@@ -513,7 +653,7 @@
       "type": "epigraph",
       "id": "voz-configuracion",
       "text": "“Soñarnos un territorio colectivamente que nos beneficie a todxs”.",
-      "cite": "Elsa Pilar Parra (ESAGRO, 20 de abril de 2026)"
+      "cite": "ESAGRO"
     },
     {
       "type": "closing",
@@ -555,7 +695,13 @@
       "thread": "El hilo del principio seguirá su recorrido más allá de estas páginas, hasta desembocar en el Magdalena, y con él vendrán las preguntas que superan estas escalas.",
       "farewell": "Por ahora, yo suelto aquí la mano, sin dejar de hacer parte del juego de cuerdas, con la certeza de que el agua sigue su curso y de que en El Pajuí se gesta otro mundo que la cuida para que siga siendo vida.",
       "photo": {
-        "caption": "Las manos, el río, la comunidad"
+        "caption": "Déjeme quieto el río",
+        "image": {
+          "src": "/images/storymap/cierre-dejeme-quieto-rio.jpg",
+          "alt": "Grabado con la consigna Déjeme quieto el río, un río entre piedras con petroglifos, peces y una flor de plátano, sobre un mantel de cuadros verdes con semillas",
+          "width": 640,
+          "height": 480
+        }
       }
     },
     {

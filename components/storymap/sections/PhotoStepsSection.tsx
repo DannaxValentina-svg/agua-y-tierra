@@ -12,7 +12,7 @@ import { TapedPhotoFigure } from "../TapedPhotoFigure";
  */
 function PhotoNote({ text }: { text: string }) {
   return (
-    <p className="mt-1 flex max-w-[18rem] items-end gap-1 font-display text-[1.05rem] italic leading-[1.3] text-agua-2">
+    <p className="mt-1 flex max-w-[18rem] items-end gap-1 font-display text-[1.05rem] leading-[1.3] text-agua-2">
       <svg
         aria-hidden
         viewBox="0 0 48 52"
@@ -56,7 +56,7 @@ export function PhotoStepsSection({ content }: { content: PhotoStepsSectionConte
           {content.closing && <PhotoNote text={content.closing} />}
         </div>
         <Panel className="w-full md:w-auto md:flex-1">
-          <Eyebrow line={false}>{content.eyebrow}</Eyebrow>
+          <Eyebrow>{content.eyebrow}</Eyebrow>
           <h2 className="mb-2 font-display text-[clamp(1.7rem,4.4vw,2.8rem)] font-semibold leading-[1.08] text-balance">
             {content.title}
           </h2>

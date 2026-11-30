@@ -27,14 +27,15 @@ describe("StoryMap", () => {
     }
   });
 
-  it("renders the epigraph card right after the cover", () => {
-    const index = content.sections.findIndex((section) => section.type === "epigraph");
-    expect(content.sections[index - 1]?.type).toBe("cover");
+  it("renders every epigraph as a quote with its source", () => {
+    const epigraphs = content.sections.filter((section) => section.type === "epigraph");
+    expect(epigraphs.length).toBeGreaterThan(0);
 
-    const epigraph = content.sections[index];
     render(<StoryMap content={content} />);
-    if (epigraph.type === "epigraph") {
-      expect(screen.getByText(epigraph.text).closest("blockquote")).toBeInTheDocument();
+    for (const epigraph of epigraphs) {
+      const quote = screen.getByText(epigraph.text).closest("blockquote");
+      expect(quote).toBeInTheDocument();
+      if (epigraph.cite) expect(quote?.closest("figure")).toHaveTextContent(epigraph.cite);
     }
   });
 

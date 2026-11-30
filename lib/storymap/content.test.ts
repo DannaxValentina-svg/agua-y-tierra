@@ -1,7 +1,7 @@
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { getNavigationMapContent, getStorymapContent } from "./content";
+import { collectImages, getNavigationMapContent, getStorymapContent } from "./content";
 
 describe("getStorymapContent", () => {
   const content = getStorymapContent();
@@ -25,6 +25,7 @@ describe("getStorymapContent", () => {
         "question",
         "objectives",
         "context",
+        "problem",
         "roadmap",
         "methodology",
         "photo-steps",
@@ -41,28 +42,7 @@ describe("getStorymapContent", () => {
   it("points every image at a file that exists in public/ with positive dimensions", () => {
     const publicDir = path.join(process.cwd(), "public");
 
-    const images: { src: string; width: number; height: number }[] = [];
-    for (const section of content.sections) {
-      if (section.type === "context") {
-        images.push(...section.maps);
-      }
-      if (section.type === "plate" && section.image) images.push(section.image);
-      if (section.type === "concepts") {
-        for (const card of section.cards) {
-          for (const photo of card.detail?.photos ?? []) if (photo.image) images.push(photo.image);
-          if (card.detail?.band?.figure?.image) images.push(card.detail.band.figure.image);
-          for (const group of card.detail?.groups ?? [])
-            for (const photo of group.photos) if (photo.image) images.push(photo.image);
-        }
-      }
-      if (section.type === "string-figure" && section.photo?.image) {
-        images.push(section.photo.image);
-      }
-      if (section.type === "thanks" && section.image) images.push(section.image);
-      if (section.type === "photo-steps") {
-        for (const photo of section.photos) if (photo.image) images.push(photo.image);
-      }
-    }
+    const images = collectImages(content);
 
     expect(images.length).toBeGreaterThan(0);
     for (const image of images) {

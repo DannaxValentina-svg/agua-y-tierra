@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { readJpegSize } from "./jpeg-size";
-import { getStorymapContent } from "./content";
+import { collectImages, getStorymapContent } from "./content";
 
 describe("readJpegSize", () => {
   it("throws on a non-JPEG buffer", () => {
@@ -18,11 +18,8 @@ describe("storymap image dimensions", () => {
     const content = getStorymapContent();
     const publicDir = path.join(process.cwd(), "public");
 
-    const images: { src: string; width: number; height: number }[] = [];
-    for (const section of content.sections) {
-      if (section.type === "context") images.push(...section.maps);
-      if (section.type === "cluster" && section.stamps) images.push(...section.stamps);
-    }
+    // Every JPEG the content points at (SVGs have no SOF header to read).
+    const images = collectImages(content).filter((image) => /\.jpe?g$/i.test(image.src));
 
     expect(images.length).toBeGreaterThan(0);
     for (const image of images) {
