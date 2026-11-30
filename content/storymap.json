@@ -371,69 +371,149 @@
       "cite": "ESAGRO (2026)"
     },
     {
-      "type": "two-maps",
+      "type": "concepts",
       "id": "cuenca",
       "eyebrow": "Cuenca, la defensa",
-      "title": "Dos formas de ordenar un mismo río",
-      "columns": [
+      "title": "El agua se defiende",
+      "lead": "Comprender las formas de articulación que se producen alrededor del agua en la escala de la cuenca del río Santo Domingo, relacionadas con la defensa colectiva del territorio y la re-existencia campesina frente al modelo de desarrollo impuesto.",
+      "cards": [
         {
-          "tag": "agua-recurso",
-          "title": "El agua institucional",
-          "authors": "Mauricio Arzeno",
-          "items": [
-            "El **EOT** le pone al agua una vocación hidroenergética, la vuelve horizonte de aprovechamiento antes de medirla.",
-            "El **POMCA** la mide con un Índice de Uso y desde ahí decide qué usos del suelo caben y cuáles no.",
-            "La **licencia** la parte en caudales y coordenadas, y nombra el río “cuerpo receptor”."
-          ]
+          "title": "Dos formas de ordenar un mismo río",
+          "body": "El agua institucional y el agua campesina, agua-recurso y agua-vida sobre el mismo río.",
+          "authors": "Mauricio Arzeno · Fiona Devine, Diana Ojeda y Soraya Yie",
+          "detail": {
+            "cta": "Ver los dos órdenes",
+            "columns": {
+              "seam": "solid",
+              "columns": [
+                {
+                  "tag": "agua-recurso",
+                  "title": "El agua institucional",
+                  "authors": "Mauricio Arzeno",
+                  "highlight": 2,
+                  "items": [
+                    "El **EOT** le pone al agua una vocación hidroenergética, la vuelve horizonte de aprovechamiento antes de medirla.",
+                    "El **POMCA** la mide con un Índice de Uso y desde ahí decide qué usos del suelo caben y cuáles no.",
+                    "La **licencia** la parte en caudales y coordenadas, y nombra el río “cuerpo receptor”."
+                  ]
+                },
+                {
+                  "tag": "agua-vida",
+                  "title": "El agua campesina",
+                  "authors": "Fiona Devine, Diana Ojeda y Soraya Yie",
+                  "items": [
+                    "El **Plan de Finca** recoge lo que cada familia dibuja de su parcela, el agua y lo que necesita para quedarse.",
+                    "El **Plan de Vida Digna** junta esos mapas de las fincas y acuerda lo que la vereda quiere para su territorio.",
+                    "El **TECAM** “Agua, Monte y Páramo” lleva ese orden a la cuenca, donde se juntan Calderas, Santo Domingo y La Paloma."
+                  ]
+                }
+              ]
+            },
+            "notes": [
+              {
+                "text": "El mismo río Santo Domingo es sostén de vida y lugar del cuidado, y a la vez agua sobre la que pesan las decisiones de la institucionalidad.",
+                "tone": "agua"
+              }
+            ]
+          }
         },
         {
-          "tag": "agua-vida",
-          "title": "El agua campesina",
-          "authors": "Fiona Devine, Diana Ojeda y Soraya Yie",
-          "items": [
-            "El **Plan de Finca** recoge lo que cada familia dibuja de su parcela, el agua y lo que necesita para quedarse.",
-            "El **Plan de Vida Digna** junta esos mapas de las fincas y acuerda lo que la vereda quiere para su territorio.",
-            "El **TECAM** “Agua, Monte y Páramo” lleva ese orden a la cuenca, donde se juntan Calderas, Santo Domingo y La Paloma."
-          ]
+          "title": "Dos mundos de agua",
+          "body": "Los dos órdenes chocan sobre el mismo cauce, y no pesan igual.",
+          "authors": "Arturo Escobar · Orlando Fals Borda · Doreen Massey",
+          "detail": {
+            "cta": "Ver el choque",
+            "lead": "Desde la ontología relacional, nada del territorio existe por fuera de las relaciones que lo constituyen. Por eso el río es un mundo distinto según las relaciones desde las que se vive.",
+            "leadAuthors": "Arturo Escobar",
+            "columns": {
+              "seam": "broken",
+              "columns": [
+                {
+                  "tag": "agua-recurso",
+                  "items": [
+                    "Para la institución, el río es una corriente que se mide y se regula."
+                  ]
+                },
+                {
+                  "tag": "agua-vida",
+                  "items": [
+                    "Para la comunidad, el río está ligado a la finca, a quienes lo caminan, a los cultivos, a otras aguas y a las generaciones que vendrán."
+                  ]
+                }
+              ]
+            },
+            "notes": [
+              {
+                "text": "La institución, desde afuera, lo traza como polígono, la comunidad conoce sus límites en el andar cotidiano, y “los límites reales casi nunca coinciden con los administrativos”.",
+                "authors": "Orlando Fals Borda",
+                "tone": "agua"
+              },
+              {
+                "title": "Y no pesan igual",
+                "text": "Las decisiones sobre el río se toman en espacios de los que el campesinado carece de incidencia.",
+                "authors": "Doreen Massey",
+                "tone": "tierra"
+              }
+            ],
+            "band": {
+              "lead": "La obra no se ha construido pero el territorio ya está intervenido.",
+              "highlight": 0,
+              "facts": [
+                "licencia CORNARE 2013",
+                "primera solicitud 1996",
+                "+490 ha compradas por EPM",
+                "bajo secreto empresarial"
+              ],
+              "closing": "La sola incertidumbre ya ordena el territorio.",
+              "figure": {
+                "cta": "Ver la línea de tiempo de la licencia",
+                "title": "La licencia, en el tiempo",
+                "placeholder": "Imagen 16 por incluir · la licencia y el POMCA sobre la onda del río",
+                "caption": "Una obra licenciada en 2013 y modificada una y otra vez, sin construirse. La licencia llegó antes que el POMCA, que terminó integrándola como “uso múltiple”."
+              }
+            }
+          }
         }
-      ],
-      "closing": "El mismo río Santo Domingo es sostén de vida y lugar del cuidado, y a la vez agua sobre la que pesan las decisiones de la institucionalidad."
+      ]
     },
     {
-      "type": "clash",
-      "id": "cuenca-choque",
-      "eyebrow": "Cuenca, el choque",
-      "title": "Dos mundos de agua",
-      "titleAuthors": "Arturo Escobar",
-      "worlds": [
+      "type": "concepts",
+      "id": "configuracion",
+      "eyebrow": "Cuenca, la defensa",
+      "title": "La configuración hidrocomunitaria",
+      "lead": "La configuración hidrocomunitaria es la trama territorial que se teje alrededor del agua, que pone en relación prácticas, personas, seres más que humanos y las escalas que el agua enhebra, en medio de acuerdos y diferencias.",
+      "leadAsDefinition": true,
+      "cards": [
         {
-          "tag": "agua-recurso",
-          "text": "Para la institución, el río es una corriente que se mide y se regula."
+          "title": "Multiespecie",
+          "body": "El guaco, la arriera, el mico, el bosque, lo más que humano decide con la comunidad."
         },
         {
-          "tag": "agua-vida",
-          "text": "Para la comunidad, el río está ligado a la finca, a quienes lo caminan, a los cultivos, a otras aguas y a las generaciones que vendrán."
+          "title": "Comunal",
+          "body": "Las dos hectáreas del acueducto, los convites, los acuerdos.",
+          "authors": "Lisa Blackmore"
+        },
+        {
+          "title": "Multiescalar",
+          "body": "De la finca al TECAM, cuidar el agua cercana es cuidar el río grande."
+        },
+        {
+          "title": "Re-existente",
+          "body": "Seguir creando un territorio propio aunque el modelo hidroenergético imponga otros usos.",
+          "authors": "Adolfo Albán"
         }
       ],
-      "synthesis": {
-        "text": "La institución lo traza como polígono y faja, desde afuera; la comunidad conoce sus límites en el andar cotidiano, y “los límites reales casi nunca coinciden con los administrativos”.",
-        "authors": "Orlando Fals Borda"
+      "lens": {
+        "text": "Leída desde lo ch'ixi, la coexistencia que no se resuelve.",
+        "authors": "Silvia Rivera Cusicanqui"
       },
-      "weight": {
-        "title": "Y no pesan igual",
-        "text": "Las decisiones sobre el río se toman en espacios de los que el campesinado carece de incidencia.",
-        "authors": "Doreen Massey"
-      },
-      "band": {
-        "lead": "La obra no se ha construido pero el territorio ya está intervenido.",
-        "facts": [
-          "licencia CORNARE 2013",
-          "primera solicitud 1996",
-          "+490 ha compradas por EPM",
-          "bajo secreto empresarial"
-        ],
-        "closing": "La sola incertidumbre ya ordena el territorio."
-      }
+      "hinge": "La autonomía que empezó en el cuerpo aquí ordena una cuenca. La soberanía diagnóstica de la finca preparó esta categoría."
+    },
+    {
+      "type": "epigraph",
+      "id": "voz-configuracion",
+      "text": "“Soñarnos un territorio colectivamente que nos beneficie a todxs”.",
+      "cite": "Elsa Pilar Parra (ESAGRO, 20 de abril de 2026)"
     },
     {
       "type": "closing",

@@ -22,7 +22,13 @@ export function ConceptsSection({ content }: { content: ConceptsSectionContent }
         <h2 className="font-display text-[clamp(1.9rem,4.8vw,3.3rem)] font-semibold leading-[1.06] text-balance">
           {content.title}
         </h2>
-        <p className="mt-4 border-t border-panel-brd pt-3 text-[0.98rem] text-muted">
+        <p
+          className={`mt-4 border-t border-panel-brd pt-3 ${
+            content.leadAsDefinition
+              ? "font-display text-[clamp(1.1rem,2.1vw,1.35rem)] leading-[1.35] text-ink"
+              : "text-[0.98rem] text-muted"
+          }`}
+        >
           <InlineText text={content.lead} />
         </p>
         {content.leadNote && (
@@ -31,6 +37,21 @@ export function ConceptsSection({ content }: { content: ConceptsSectionContent }
           </p>
         )}
         <ConceptCards cards={content.cards} />
+        {content.lens && (
+          <div className="mt-4">
+            <p className="font-display text-[1rem] italic text-accent">
+              <InlineText text={content.lens.text} />
+            </p>
+            {content.lens.authors && (
+              <p className="font-display text-[0.86rem] italic text-muted">{content.lens.authors}</p>
+            )}
+          </div>
+        )}
+        {content.hinge && (
+          <p className="mt-4 border-t border-panel-brd pt-3 text-[0.95rem] leading-[1.5] text-ink">
+            <InlineText text={content.hinge} />
+          </p>
+        )}
       </Panel>
     </Section>
   );

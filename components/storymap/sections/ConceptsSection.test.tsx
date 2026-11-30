@@ -26,4 +26,24 @@ describe("ConceptsSection", () => {
     expect(screen.getByText("Autora Uno")).toBeInTheDocument();
     expect(screen.getAllByText(/^Autora/)).toHaveLength(1);
   });
+
+  it("shows a definition lead, the lens and the hinge when given", () => {
+    render(
+      <ConceptsSection
+        content={{
+          type: "concepts",
+          id: "c",
+          eyebrow: "Cuenca",
+          title: "La configuración",
+          lead: "Definición.",
+          leadAsDefinition: true,
+          cards: [1, 2, 3, 4].map((n) => ({ title: `C${n}`, body: `B${n}` })),
+          lens: { text: "Lente.", authors: "Autora L" },
+          hinge: "Bisagra.",
+        }}
+      />,
+    );
+    for (const text of ["Definición.", "C4", "Lente.", "Autora L", "Bisagra."])
+      expect(screen.getByText(text)).toBeInTheDocument();
+  });
 });

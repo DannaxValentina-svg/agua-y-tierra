@@ -4,6 +4,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import type { ConceptCard, ConceptDetail } from "@/lib/storymap/types";
 import { InlineText } from "./InlineText";
 import { TapedPhotoFigure } from "./TapedPhotoFigure";
+import { DetailNoteBlock, FactBandBlock, MapColumnsBlock } from "./DetailBlocks";
 
 // Fades elements in when they (re)appear, via @starting-style.
 const FADE_IN = "transition-[opacity,border-color] duration-300 starting:opacity-0";
@@ -37,13 +38,28 @@ function DetailPanel({ id, detail }: { id: string; detail: ConceptDetail }) {
       className="mt-5 transition-opacity duration-300 starting:opacity-0 rounded-[11px] border border-panel-brd bg-panel px-5 py-5 text-left"
     >
       {detail.lead && (
-        <p className="mb-5 font-display text-[clamp(1.1rem,2.2vw,1.35rem)] italic leading-[1.3] text-accent">
+        <p
+          className={`font-display text-[clamp(1.1rem,2.2vw,1.35rem)] italic leading-[1.3] text-accent ${
+            detail.leadAuthors ? "" : "mb-5"
+          }`}
+        >
           <InlineText text={detail.lead} />
+        </p>
+      )}
+      {detail.leadAuthors && (
+        <p className="mt-1 mb-5 font-display text-[0.86rem] italic text-muted">
+          {detail.leadAuthors}
         </p>
       )}
       {detail.points && (
         <div
-          className={`grid gap-4 ${detail.points.length >= 3 ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}
+          className={`grid gap-4 ${
+            detail.points.length === 4
+              ? "sm:grid-cols-2 lg:grid-cols-4"
+              : detail.points.length >= 3
+                ? "sm:grid-cols-3"
+                : "sm:grid-cols-2"
+          }`}
         >
           {detail.points.map((point) => (
             <div
@@ -56,6 +72,11 @@ function DetailPanel({ id, detail }: { id: string; detail: ConceptDetail }) {
               <p className="mt-1 text-[0.88rem] leading-[1.5] text-ink">
                 <InlineText text={point.body} />
               </p>
+              {point.authors && (
+                <p className="mt-1 font-display text-[0.84rem] italic text-muted">
+                  {point.authors}
+                </p>
+              )}
             </div>
           ))}
         </div>
@@ -71,6 +92,14 @@ function DetailPanel({ id, detail }: { id: string; detail: ConceptDetail }) {
             </li>
           ))}
         </ul>
+      )}
+      {detail.columns && <MapColumnsBlock content={detail.columns} />}
+      {detail.notes && (
+        <div className={`flex flex-col gap-4 ${detail.columns || detail.points ? "mt-6" : ""}`}>
+          {detail.notes.map((note) => (
+            <DetailNoteBlock key={note.text} note={note} />
+          ))}
+        </div>
       )}
       {detail.parts && (
         <div className="grid gap-6 sm:grid-cols-2 sm:gap-8">
@@ -171,6 +200,11 @@ function DetailPanel({ id, detail }: { id: string; detail: ConceptDetail }) {
           )}
         </div>
       )}
+      {detail.band && (
+        <div className="mt-6">
+          <FactBandBlock band={detail.band} />
+        </div>
+      )}
       {detail.note && (
         <p className="mt-5 border-t border-panel-brd pt-3 text-[0.88rem] leading-[1.5] text-muted">
           <InlineText text={detail.note} />
@@ -218,7 +252,15 @@ export function ConceptCards({ cards }: { cards: ConceptCard[] }) {
 
   return (
     <div ref={rootRef}>
-      <div className="mt-6 grid gap-4 sm:grid-cols-3">
+      <div
+        className={`mt-6 grid gap-4 ${
+          cards.length === 4
+            ? "sm:grid-cols-2 lg:grid-cols-4"
+            : cards.length === 2
+              ? "sm:grid-cols-2"
+              : "sm:grid-cols-3"
+        }`}
+      >
         {cards.map((card, index) => {
           // While a panel is open, the other cards step aside; they come
           // back when it closes.
@@ -231,7 +273,7 @@ export function ConceptCards({ cards }: { cards: ConceptCard[] }) {
               aria-controls={`${baseId}-${index}`}
               onClick={() => toggle(index)}
               className={`${CARD} ${FADE_IN} cursor-pointer hover:border-accent focus-visible:outline-2 focus-visible:outline-accent ${
-                openIndex === index ? "border-accent sm:col-span-3" : "border-panel-brd"
+                openIndex === index ? "border-accent sm:col-span-full" : "border-panel-brd"
               }`}
             >
               <CardBody card={card} />

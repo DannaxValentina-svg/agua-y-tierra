@@ -11,8 +11,6 @@ import { MethodologySection } from "./sections/MethodologySection";
 import { PhotoStepsSection } from "./sections/PhotoStepsSection";
 import { PlateSection } from "./sections/PlateSection";
 import { ConceptsSection } from "./sections/ConceptsSection";
-import { TwoMapsSection } from "./sections/TwoMapsSection";
-import { ClashSection } from "./sections/ClashSection";
 import { ClusterSection } from "./sections/ClusterSection";
 import { ClosingSection } from "./sections/ClosingSection";
 import { ThanksSection } from "./sections/ThanksSection";
@@ -39,10 +37,6 @@ function renderSection(section: StorymapSection) {
       return <PlateSection content={section} />;
     case "concepts":
       return <ConceptsSection content={section} />;
-    case "two-maps":
-      return <TwoMapsSection content={section} />;
-    case "clash":
-      return <ClashSection content={section} />;
     case "cluster":
       return <ClusterSection content={section} />;
     case "closing":

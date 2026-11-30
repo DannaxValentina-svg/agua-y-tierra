@@ -30,8 +30,6 @@ describe("getStorymapContent", () => {
         "photo-steps",
         "plate",
         "concepts",
-        "two-maps",
-        "clash",
         "closing",
         "thanks",
       ])
@@ -50,6 +48,7 @@ describe("getStorymapContent", () => {
       if (section.type === "concepts") {
         for (const card of section.cards) {
           for (const photo of card.detail?.photos ?? []) if (photo.image) images.push(photo.image);
+          if (card.detail?.band?.figure?.image) images.push(card.detail.band.figure.image);
           for (const group of card.detail?.groups ?? [])
             for (const photo of group.photos) if (photo.image) images.push(photo.image);
         }
@@ -75,14 +74,6 @@ describe("getStorymapContent", () => {
 
     const kinds = new Set(map.cells.flatMap((cell) => cell.cards.map((card) => card.kind)));
     expect(kinds).toEqual(new Set(map.fields.map((field) => field.kind)));
-  });
-
-  it("gives each two-maps section two columns with items", () => {
-    for (const section of content.sections) {
-      if (section.type !== "two-maps") continue;
-      expect(section.columns).toHaveLength(2);
-      for (const column of section.columns) expect(column.items.length).toBeGreaterThan(0);
-    }
   });
 
   it("gives every table row as many cells as the table has columns", () => {

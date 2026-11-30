@@ -22,6 +22,8 @@ export interface PullQuote {
 export interface CardItem {
   title: string;
   body: string;
+  /** Optional authors, shown in italics at the foot (detail panel points). */
+  authors?: string;
 }
 
 export interface CoverSectionContent {
@@ -187,12 +189,76 @@ export interface DetailPart {
   paragraphs: string[];
 }
 
-/** Extra content a concept card reveals when clicked. */
+/**
+ * One of two orders shown side by side in a detail panel. The first is
+ * styled as tierra (agua-recurso), the second as agua (agua-vida).
+ */
+export interface MapColumn {
+  /** Short tag over the column, e.g. "agua-recurso". */
+  tag?: string;
+  title?: string;
+  /** Shown in italics at the foot of the column. */
+  authors?: string;
+  /** Index of the item that carries the station's thread, marked out. */
+  highlight?: number;
+  /** Each item supports the inline `**bold**`/`*italic*` markup. */
+  items: string[];
+}
+
+/** Two orders side by side, joined by a seam: continuous, or broken. */
+export interface MapColumns {
+  seam: "solid" | "broken";
+  columns: [MapColumn, MapColumn];
+}
+
+/** A centered statement with a short colored bar, a heading and authors. */
+export interface DetailNote {
+  title?: string;
+  text: string;
+  authors?: string;
+  /** Color of the bar and, for "agua", of the text. */
+  tone: "agua" | "tierra";
+}
+
+/**
+ * A figure shown in a modal, opened from a discreet link. Until the file
+ * is added, leave out `image` and `placeholder` is shown in its place.
+ */
+export interface FigureDialogContent {
+  /** Label of the link that opens the modal. */
+  cta: string;
+  /** Modal heading. */
+  title: string;
+  placeholder: string;
+  image?: {
+    src: string;
+    alt: string;
+    width: number;
+    height: number;
+  };
+  /** Reading line under the figure. */
+  caption?: string;
+}
+
+/** A boxed band of facts (chips) with a lead, a closing line and a figure. */
+export interface FactBand {
+  lead: string;
+  facts: string[];
+  /** Index of the fact that carries the station's thread, marked out. */
+  highlight?: number;
+  closing?: string;
+  /** A link under the facts that opens a figure in a modal. */
+  figure?: FigureDialogContent;
+}
+
+/** Extra content a concept card reveals when clicked, in this order. */
 export interface ConceptDetail {
   /** Label of the card's open button, e.g. "Ver las tecnologías del cuidado". */
   cta: string;
   /** Phrase heading the panel. */
   lead?: string;
+  /** Shown in italics under the lead. */
+  leadAuthors?: string;
   /** Short titled points (title — body), shown side by side. */
   points?: CardItem[];
   /** Taped photos under the points, peeled with the "tirita" gesture. */
@@ -201,10 +267,16 @@ export interface ConceptDetail {
   quote?: string;
   /** Short untitled statements, shown as a grid with a side rule. */
   items?: string[];
+  /** Two orders side by side. */
+  columns?: MapColumns;
+  /** Centered statements, one under the other. */
+  notes?: DetailNote[];
   /** Titled parts shown side by side (e.g. the agreements / the frictions). */
   parts?: DetailPart[];
   /** Groups of techniques, each with its photos. */
   groups?: TechniqueGroup[];
+  /** A boxed band of facts. */
+  band?: FactBand;
   /** Closing line at the foot of the panel. */
   note?: string;
 }
@@ -229,72 +301,15 @@ export interface ConceptsSectionContent {
   eyebrow: string;
   title: string;
   lead: string;
+  /** Show the lead as a definition: larger, in the display face and ink. */
+  leadAsDefinition?: boolean;
   /** Optional second line under the lead. */
   leadNote?: string;
   cards: ConceptCard[];
-}
-
-/** One of the two orders in a two-maps section: a title and its items. */
-export interface MapColumn {
-  /** Short tag over the title, e.g. "agua-recurso". */
-  tag?: string;
-  title: string;
-  /** Shown in italics at the foot of the column. */
-  authors?: string;
-  /** Each item supports the inline `**bold**`/`*italic*` markup. */
-  items: string[];
-}
-
-/**
- * Two orders facing each other across the river: a header, two columns
- * (left and right of the river, which runs between them) and an optional
- * closing line with its source.
- */
-export interface TwoMapsSectionContent {
-  type: "two-maps";
-  id: string;
-  eyebrow: string;
-  title: string;
-  columns: [MapColumn, MapColumn];
-  closing?: string;
-  closingCite?: string;
-}
-
-/** One side of a clash: what the river is for one world. */
-export interface ClashWorld {
-  /** Short tag over the text, e.g. "agua-recurso". */
-  tag?: string;
-  text: string;
-}
-
-/** A statement with an optional heading and the authors it leans on. */
-export interface ClashNote {
-  title?: string;
-  text: string;
-  authors?: string;
-}
-
-/**
- * Two worlds of water split by an open fault, where the background river
- * shows through. Under them, an optional synthesis line, an optional note
- * on their unequal weight and an optional band of facts.
- */
-export interface ClashSectionContent {
-  type: "clash";
-  id: string;
-  eyebrow: string;
-  title: string;
-  /** Shown in italics under the title, e.g. whose idea it names. */
-  titleAuthors?: string;
-  /** Left world first; the first is styled as tierra, the second as agua. */
-  worlds: [ClashWorld, ClashWorld];
-  synthesis?: ClashNote;
-  weight?: ClashNote;
-  band?: {
-    lead: string;
-    facts: string[];
-    closing?: string;
-  };
+  /** A short line at the foot: where the cards are read from. */
+  lens?: { text: string; authors?: string };
+  /** The closing line at the foot of the panel, under a rule. */
+  hinge?: string;
 }
 
 export interface ClusterSectionContent {
@@ -347,8 +362,6 @@ export type StorymapSection =
   | PhotoStepsSectionContent
   | PlateSectionContent
   | ConceptsSectionContent
-  | TwoMapsSectionContent
-  | ClashSectionContent
   | ClusterSectionContent
   | ClosingSectionContent
   | ThanksSectionContent;

@@ -125,4 +125,40 @@ describe("ConceptCards", () => {
     fireEvent.click(screen.getByText("Afuera"));
     expect(button).toHaveAttribute("aria-expanded", "false");
   });
+
+  it("renders two orders with their seam and thread, centered notes and a band of facts", () => {
+    const { container } = render(
+      <ConceptCards
+        cards={[
+          {
+            title: "Choque",
+            body: "Texto.",
+            detail: {
+              cta: "Ver el choque",
+              lead: "Encuadre.",
+              leadAuthors: "Autor E",
+              columns: {
+                seam: "broken",
+                columns: [
+                  { tag: "agua-recurso", items: ["Uno.", "licencia"], highlight: 1 },
+                  { tag: "agua-vida", items: ["Dos."] },
+                ],
+              },
+              notes: [
+                { text: "Nota agua.", authors: "Autor A", tone: "agua" },
+                { title: "Y no pesan igual", text: "Nota tierra.", tone: "tierra" },
+              ],
+              band: { lead: "Banda.", facts: ["licencia 2013", "otra"], highlight: 0, closing: "Cierre." },
+            },
+          },
+        ]}
+      />,
+    );
+    fireEvent.click(screen.getByRole("button", { name: /Choque/ }));
+    for (const text of ["Encuadre.", "Autor E", "agua-recurso", "agua-vida", "Nota agua.", "Autor A", "Y no pesan igual", "Banda.", "Cierre."])
+      expect(screen.getByText(text)).toBeInTheDocument();
+    expect(container.querySelector("[data-seam]")).toHaveAttribute("data-seam", "broken");
+    const thread = [...container.querySelectorAll("[data-thread]")].map((el) => el.textContent);
+    expect(thread).toEqual(["licencia", "licencia 2013"]);
+  });
 });
