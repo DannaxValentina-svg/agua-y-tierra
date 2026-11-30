@@ -30,6 +30,8 @@ describe("getStorymapContent", () => {
         "photo-steps",
         "plate",
         "concepts",
+        "claim",
+        "string-figure",
         "closing",
         "thanks",
       ])
@@ -53,6 +55,10 @@ describe("getStorymapContent", () => {
             for (const photo of group.photos) if (photo.image) images.push(photo.image);
         }
       }
+      if (section.type === "string-figure" && section.photo?.image) {
+        images.push(section.photo.image);
+      }
+      if (section.type === "thanks" && section.image) images.push(section.image);
       if (section.type === "photo-steps") {
         for (const photo of section.photos) if (photo.image) images.push(photo.image);
       }

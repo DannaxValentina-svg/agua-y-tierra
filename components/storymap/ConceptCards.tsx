@@ -16,10 +16,10 @@ function CardBody({ card }: { card: ConceptCard }) {
   return (
     <>
       {/* Spans, not <p>: inside a <button> only phrasing content is valid. */}
-      <b className="mb-[0.35rem] block font-body text-[0.95rem] font-bold text-ink">
+      <b className="mb-[0.35rem] block font-display text-[1.05rem] font-semibold leading-[1.25] text-ink">
         {card.title}
       </b>
-      <span className="block text-[0.88rem] leading-[1.5] text-ink">
+      <span className="block text-[0.92rem] leading-[1.5] text-ink">
         <InlineText text={card.body} />
       </span>
       {card.authors && (
@@ -66,10 +66,10 @@ function DetailPanel({ id, detail }: { id: string; detail: ConceptDetail }) {
               key={point.title}
               className="border-l-[3px] border-accent pl-3"
             >
-              <b className="block font-body text-[0.95rem] font-bold text-ink">
+              <b className="block font-display text-[1.02rem] font-semibold leading-[1.25] text-ink">
                 {point.title}
               </b>
-              <p className="mt-1 text-[0.88rem] leading-[1.5] text-ink">
+              <p className="mt-1 text-[0.92rem] leading-[1.5] text-ink">
                 <InlineText text={point.body} />
               </p>
               {point.authors && (
@@ -105,7 +105,7 @@ function DetailPanel({ id, detail }: { id: string; detail: ConceptDetail }) {
         <div className="grid gap-6 sm:grid-cols-2 sm:gap-8">
           {detail.parts.map((part) => (
             <section key={part.title} className="min-w-0 border-t-[3px] border-accent pt-3">
-              <h3 className="font-body text-[0.95rem] font-bold text-ink">
+              <h3 className="font-display text-[1.02rem] font-semibold leading-[1.25] text-ink">
                 {part.title}
                 {part.subtitle && (
                   <span className="font-display font-normal italic text-muted">
@@ -135,7 +135,7 @@ function DetailPanel({ id, detail }: { id: string; detail: ConceptDetail }) {
         <div className="grid gap-6 sm:grid-cols-3">
           {detail.groups.map((group) => (
             <section key={group.title} className="min-w-0">
-              <h3 className="font-body text-[0.95rem] font-bold text-ink">
+              <h3 className="font-display text-[1.02rem] font-semibold leading-[1.25] text-ink">
                 {group.title}
                 {group.subtitle && (
                   <span className="font-display font-normal italic text-muted">
@@ -278,7 +278,7 @@ export function ConceptCards({ cards }: { cards: ConceptCard[] }) {
             >
               <CardBody card={card} />
               <span
-                className="mt-2 text-[0.78rem] font-semibold text-accent"
+                className="mt-2 font-label text-[0.78rem] font-semibold text-accent"
                 aria-hidden
               >
                 {openIndex === index ? "Cerrar ↑" : `${card.detail.cta} ↓`}

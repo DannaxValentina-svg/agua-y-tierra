@@ -16,7 +16,7 @@ export function Table({ table, className = "" }: { table: DataTable; className?:
               <th
                 key={column}
                 scope="col"
-                className="py-[0.45rem] pr-4 text-[0.7rem] font-bold uppercase tracking-[0.14em] text-accent last:pr-0"
+                className="py-[0.45rem] pr-4 font-label text-[0.7rem] font-bold uppercase tracking-[0.14em] text-accent last:pr-0"
               >
                 {column}
               </th>

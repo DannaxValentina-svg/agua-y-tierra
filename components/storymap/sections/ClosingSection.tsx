@@ -27,7 +27,12 @@ export function ClosingSection({ content }: { content: ClosingSectionContent }) 
             {content.title}
           </h2>
         )}
-        {content.intro && <p className="mb-4">{content.intro}</p>}
+        {content.intro && (
+          // The question and its answer: the frame the findings hang from.
+          <p className="mb-5 border-l-[3px] border-accent pl-4 font-display text-[clamp(1.05rem,1.9vw,1.25rem)] italic leading-[1.4] text-accent">
+            <InlineText text={content.intro} />
+          </p>
+        )}
         {content.findings && (
           <NumberedList
             items={content.findings}

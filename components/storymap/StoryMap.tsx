@@ -11,6 +11,8 @@ import { MethodologySection } from "./sections/MethodologySection";
 import { PhotoStepsSection } from "./sections/PhotoStepsSection";
 import { PlateSection } from "./sections/PlateSection";
 import { ConceptsSection } from "./sections/ConceptsSection";
+import { ClaimSection } from "./sections/ClaimSection";
+import { StringFigureSection } from "./sections/StringFigureSection";
 import { ClusterSection } from "./sections/ClusterSection";
 import { ClosingSection } from "./sections/ClosingSection";
 import { ThanksSection } from "./sections/ThanksSection";
@@ -37,6 +39,10 @@ function renderSection(section: StorymapSection) {
       return <PlateSection content={section} />;
     case "concepts":
       return <ConceptsSection content={section} />;
+    case "claim":
+      return <ClaimSection content={section} />;
+    case "string-figure":
+      return <StringFigureSection content={section} />;
     case "cluster":
       return <ClusterSection content={section} />;
     case "closing":

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Fraunces, Hanken_Grotesk } from "next/font/google";
+import { EB_Garamond, Fraunces, Hanken_Grotesk } from "next/font/google";
 import { getStorymapContent } from "@/lib/storymap/content";
 import "./globals.css";
 
@@ -11,6 +11,15 @@ const fraunces = Fraunces({
   display: "swap",
 });
 
+// Body text: a classic book face.
+const ebGaramond = EB_Garamond({
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  variable: "--font-eb-garamond",
+  display: "swap",
+});
+
+// Small labels (eyebrows, buttons, tags): a sans stays crisp at small sizes.
 const hankenGrotesk = Hanken_Grotesk({
   subsets: ["latin"],
   weight: ["400", "500", "700"],
@@ -32,7 +41,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     // attribute mismatches on <html> itself, not on its children.
     <html
       lang="es"
-      className={`${fraunces.variable} ${hankenGrotesk.variable} h-full antialiased`}
+      className={`${fraunces.variable} ${ebGaramond.variable} ${hankenGrotesk.variable} h-full antialiased`}
       data-snap={meta.scrollSnap ?? "off"}
       suppressHydrationWarning
     >

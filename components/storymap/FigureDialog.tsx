@@ -24,7 +24,7 @@ export function FigureDialog({ content }: { content: FigureDialogContent }) {
         type="button"
         aria-haspopup="dialog"
         onClick={() => dialogRef.current?.showModal()}
-        className="mt-3 cursor-pointer text-[0.85rem] font-semibold text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent focus-visible:outline-2 focus-visible:outline-accent"
+        className="mt-3 cursor-pointer font-label text-[0.85rem] font-semibold text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent focus-visible:outline-2 focus-visible:outline-accent"
       >
         {content.cta} <span aria-hidden>→</span>
       </button>

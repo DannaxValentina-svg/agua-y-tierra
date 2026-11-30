@@ -518,34 +518,50 @@
     {
       "type": "closing",
       "id": "desembocadura",
-      "eyebrow": "Desembocadura · reflexiones finales",
+      "eyebrow": "Desembocadura · lo que el agua dejó",
       "title": "Lo que el agua dejó",
-      "intro": "El agua entrega lo que trae y deja al descubierto los hallazgos de este recorrido:",
+      "intro": "Esa manera en que el agua articula y mantiene unido el espacio es la pregunta que abrió esta investigación, y su respuesta es la configuración hidrocomunitaria, la forma concreta que toma esa articulación cuando quien la teje es el campesinado de la ACA en El Pajuí.",
       "findings": [
         "**El agua como articuladora socioespacial.** La finca, la vereda y la cuenca no son escalas separadas: son una trama que el agua mantiene unida. En El Pajuí, cuidar el agua más cercana es cuidar el río grande.",
         "**La configuración hidrocomunitaria.** El cuidado de una fuente, los convites, el TECAM y la movilización son la misma trama — una forma de ordenar donde caben los desacuerdos. Se muestra multiespecie, cosmopolítica y comunal.",
         "**El campesinado ordena el territorio.** A su manera y en sus ritmos (Plan de Finca, Plan de Vida Digna, TECAM). Su legitimidad nace del conocimiento de la comunidad, antes que del reconocimiento jurídico.",
-        "**Lo común, un campo de fricciones.** No se idealiza: se hace y se rehace conversando los desacuerdos, sobre todo cuando lo común está en riesgo.",
+        "**Lo común como un campo de fricciones.** No se idealiza: se hace y se rehace conversando los desacuerdos, sobre todo cuando lo común está en riesgo.",
         "**En términos metodológicos.** Investigar con el cuerpo puesto; reconocer los bordes de los propios alcances; la reciprocidad frente al ejercicio extractivo.",
         "**Lo pedagógico de la ACA y la ESAGRO.** Una praxis autogestionada que enseña el territorio; la cebolla de huevo hace visible una relación que ya existe.",
         "**La pregunta por la escuela.** El vínculo campo–ciudad, unido por el agua y la comida; llevar lo socioespacial al aula."
       ]
     },
     {
-      "type": "closing",
+      "type": "claim",
+      "id": "aporte",
+      "eyebrow": "Desembocadura · el aporte",
+      "title": "Lo que esta tesis aporta",
+      "premise": "El Estado ordena el territorio con polígonos, cifras y licencias, por encima de la memoria de quienes lo habitan, y es apenas uno de los actores que ordenan.",
+      "lead": "Esta investigación le aporta a los estudios socioespaciales una manera de comprender el ordenamiento del territorio que el orden institucional ignora, una en la que ordenar",
+      "points": [
+        "incluye a los seres que no son humanos,",
+        "sostiene la tensión entre mundos que no se reconcilian,",
+        "y se produce en lo común."
+      ],
+      "statement": "Si el espacio se produce relacionalmente, entonces pueden existir ordenamientos territoriales de diverso origen, hechos desde el agua y desde quienes lo habitan."
+    },
+    {
+      "type": "string-figure",
       "id": "desembocadura-cierre",
-      "closingParagraph": "Y de ahí, aportes a debates abiertos: la Ley de Acueductos Comunitarios, el lugar del sujeto campesino en el ordenamiento y el acueducto con agencia. La deuda que se honra: la devolución a la ACA — el fanzine, la radio, volver al territorio.",
-      "pullQuote": {
-        "text": "El agua unió lo íntimo con lo político y el conocimiento con la vida. Suelto aquí la mano, sin dejar de hacer parte del juego de cuerdas.",
-        "cite": "el hilo sigue hasta el Magdalena"
+      "eyebrow": "Desembocadura · el juego de cuerdas",
+      "figure": {
+        "text": "El ordenamiento del territorio se parece al juego de cuerdas de Donna Haraway, donde nadie arma la figura solo, el hilo pasa de una mano a otra, y las manos que juegan son muchas, porque también el agua, el suelo, el bosque y los animales reciben y pasan el hilo."
       },
-      "photoPlaceholder": "tu foto — el río grande, un atardecer, la comunidad"
+      "thread": "El hilo del principio seguirá su recorrido más allá de estas páginas, hasta desembocar en el Magdalena, y con él vendrán las preguntas que superan estas escalas.",
+      "farewell": "Por ahora, yo suelto aquí la mano, sin dejar de hacer parte del juego de cuerdas, con la certeza de que el agua sigue su curso y de que en El Pajuí se gesta otro mundo que la cuida para que siga siendo vida.",
+      "photo": {
+        "caption": "Las manos, el río, la comunidad"
+      }
     },
     {
       "type": "thanks",
       "id": "gracias",
-      "title": "Gracias",
-      "subtitle": "A la Asociación Campesina de Antioquia, a la ESAGRO y a la vereda El Pajuí. A Denisse. Lo recibido excede lo que cualquier tesis puede devolver."
+      "title": "Gracias"
     }
   ]
 }

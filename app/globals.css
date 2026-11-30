@@ -68,16 +68,25 @@
   --color-sand: var(--sand);
   --color-stamp: var(--stamp);
   --font-display: var(--font-fraunces);
-  --font-body: var(--font-hanken-grotesk);
+  --font-body: var(--font-eb-garamond);
+  --font-label: var(--font-hanken-grotesk);
 }
 
 body {
   background: var(--bg);
   color: var(--ink);
   font-family: var(--font-body);
+  /* EB Garamond has a small x-height: scale it to read like the sizes the
+     layout was set with. Titles and labels use other faces and opt out. */
+  font-size-adjust: 0.45;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
+}
+
+.font-display,
+.font-label {
+  font-size-adjust: none;
 }
 
 /*

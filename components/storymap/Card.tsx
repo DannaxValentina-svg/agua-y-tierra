@@ -3,10 +3,10 @@ import type { CardItem } from "@/lib/storymap/types";
 export function Card({ card }: { card: CardItem }) {
   return (
     <div className="min-w-0 rounded-[11px] border border-panel-brd bg-panel px-4 py-[0.85rem]">
-      <b className="mb-[0.15rem] block font-body text-[0.92rem] font-bold text-ink">
+      <b className="mb-[0.2rem] block font-display text-[1rem] font-semibold leading-[1.25] text-ink">
         {card.title}
       </b>
-      <small className="block text-[0.82rem] leading-[1.4] text-muted">{card.body}</small>
+      <small className="block text-[0.88rem] leading-[1.4] text-ink/80">{card.body}</small>
     </div>
   );
 }

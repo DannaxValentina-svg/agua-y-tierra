@@ -11,7 +11,7 @@ export function WaterTag({ text, side }: { text: string; side: "left" | "right" 
   const resource = side === "left";
   return (
     <p
-      className={`mb-2 flex items-center gap-2 text-[0.72rem] font-bold uppercase tracking-[0.16em] ${
+      className={`mb-2 flex items-center gap-2 font-label text-[0.72rem] font-bold uppercase tracking-[0.16em] ${
         resource ? "text-tierra sm:flex-row-reverse" : "text-accent"
       }`}
     >
@@ -98,7 +98,11 @@ export function DetailNoteBlock({ note }: { note: DetailNote }) {
         aria-hidden
         className={`mx-auto mb-2 block w-10 border-t-[3px] ${agua ? "border-accent" : "border-tierra"}`}
       />
-      {note.title && <b className="block font-body text-[0.95rem] font-bold text-ink">{note.title}</b>}
+      {note.title && (
+        <b className="block font-display text-[1.02rem] font-semibold leading-[1.25] text-ink">
+          {note.title}
+        </b>
+      )}
       <p
         className={
           agua && !note.title

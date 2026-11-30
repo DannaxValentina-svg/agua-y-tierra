@@ -312,6 +312,39 @@ export interface ConceptsSectionContent {
   hinge?: string;
 }
 
+/**
+ * A theoretical claim on its own lámina: a lead sentence that the points
+ * continue (the how), then a statement shown as the largest element (the
+ * why it matters).
+ */
+export interface ClaimSectionContent {
+  type: "claim";
+  id: string;
+  eyebrow: string;
+  title: string;
+  /** The premise the claim moves aside, shown small above it as a backdrop. */
+  premise?: string;
+  /** Opening of the sentence the points complete. */
+  lead: string;
+  points: string[];
+  statement: string;
+}
+
+/**
+ * The closing lámina in the author's own voice: the image of the string
+ * figure game with its author, the thread that goes on, and the
+ * farewell as the largest element, with an optional taped photo.
+ */
+export interface StringFigureSectionContent {
+  type: "string-figure";
+  id: string;
+  eyebrow: string;
+  figure: { text: string; authors?: string };
+  thread: string;
+  farewell: string;
+  photo?: TapedPhoto;
+}
+
 export interface ClusterSectionContent {
   type: "cluster";
   id: string;
@@ -344,11 +377,22 @@ export interface ClosingSectionContent {
   photoPlaceholder?: string;
 }
 
+/**
+ * The last screen: the title alone, large. With `image`, it sits over a
+ * full-bleed photo instead.
+ */
 export interface ThanksSectionContent {
   type: "thanks";
   id: string;
   title: string;
-  subtitle: string;
+  /** Optional line under the title. */
+  subtitle?: string;
+  image?: {
+    src: string;
+    alt: string;
+    width: number;
+    height: number;
+  };
 }
 
 export type StorymapSection =
@@ -362,6 +406,8 @@ export type StorymapSection =
   | PhotoStepsSectionContent
   | PlateSectionContent
   | ConceptsSectionContent
+  | ClaimSectionContent
+  | StringFigureSectionContent
   | ClusterSectionContent
   | ClosingSectionContent
   | ThanksSectionContent;
