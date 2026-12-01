@@ -5,21 +5,21 @@ import { Eyebrow } from "../Eyebrow";
 import { InlineText } from "../InlineText";
 
 /**
- * The thesis's claim, alone on its lámina, read from the left like the
- * rest of the page: the title, the premise it moves
+ * The thesis's claim, alone on its lámina, set against the right edge
+ * (its text still reads from the left): the title, the premise it moves
  * aside (small, as a backdrop), a lead sentence that
  * three points complete side by side (the how), and the statement as the
  * largest element of the page (why it matters to the discipline).
  */
 export function ClaimSection({ content }: { content: ClaimSectionContent }) {
   return (
-    <Section>
+    <Section className="sm:items-end">
       <span
         aria-hidden
-        className="mb-[1.2rem] ml-6 block h-[14px] w-[14px] self-start rounded-[50%_50%_50%_0] rotate-45 bg-accent"
+        className="mb-[1.2rem] ml-6 block h-[14px] w-[14px] self-start rounded-[50%_50%_50%_0] rotate-45 bg-accent sm:mr-6 sm:ml-0 sm:self-end"
         style={{ boxShadow: "0 0 0 6px color-mix(in srgb, var(--accent) 22%, transparent)" }}
       />
-      <Panel className="w-full" maxWidthClassName="max-w-[62rem]">
+      <Panel className="w-full" maxWidthClassName="max-w-[52rem]">
         <Eyebrow>
           {content.eyebrow}
         </Eyebrow>
@@ -27,7 +27,7 @@ export function ClaimSection({ content }: { content: ClaimSectionContent }) {
           {content.title}
         </h2>
         {content.premise && (
-          <p className="mt-3 max-w-[52rem] text-[1rem] leading-[1.5] text-muted">
+          <p className="mt-3 max-w-[46rem] text-[1rem] leading-[1.5] text-muted">
             <InlineText text={content.premise} />
           </p>
         )}

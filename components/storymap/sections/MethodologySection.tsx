@@ -14,7 +14,7 @@ export function MethodologySection({
   content: MethodologySectionContent;
 }) {
   const panel = (
-    <Panel className={content.cards ? "min-w-0 flex-1 basis-[20rem]" : "w-full"} maxWidthClassName={content.cards ? "max-w-none" : "max-w-[62rem]"}>
+    <Panel className={content.cards ? "min-w-0 flex-1 basis-[20rem]" : "w-full"} maxWidthClassName={content.cards ? "max-w-none" : "max-w-[52rem]"}>
       <Eyebrow>{content.eyebrow}</Eyebrow>
       <h2 className="mb-4 max-w-[44rem] font-display text-[clamp(1.7rem,4.4vw,2.8rem)] font-semibold leading-[1.08] text-balance">
         {content.title}
@@ -55,9 +55,9 @@ export function MethodologySection({
   );
 
   return (
-    <Section>
+    <Section className="sm:items-end">
       {content.cards ? (
-        <div className="flex w-full max-w-[62rem] flex-col items-start gap-4 sm:flex-row sm:items-center">
+        <div className="flex w-full max-w-[56rem] flex-col items-start gap-4 sm:flex-row sm:items-center">
           {panel}
           <CardList cards={content.cards} />
         </div>

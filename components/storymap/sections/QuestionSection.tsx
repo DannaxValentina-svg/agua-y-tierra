@@ -5,10 +5,10 @@ import { Eyebrow } from "../Eyebrow";
 
 export function QuestionSection({ content }: { content: QuestionSectionContent }) {
   return (
-    <Section>
-      <Panel className="w-full" maxWidthClassName="max-w-[62rem]">
+    <Section className="sm:items-end">
+      <Panel className="w-full" maxWidthClassName="max-w-[52rem]">
         <Eyebrow>{content.eyebrow}</Eyebrow>
-        <p className="max-w-[52rem] font-display text-[clamp(1.4rem,3.2vw,2.1rem)] font-medium leading-[1.28] text-balance">
+        <p className="max-w-[46rem] font-display text-[clamp(1.4rem,3.2vw,2.1rem)] font-medium leading-[1.28] text-balance">
           {content.question}
         </p>
       </Panel>
