@@ -126,6 +126,15 @@
       },
       "closing": "Seguir esa disputa en el espacio, en la escala de la finca, la vertiente y la cuenca, es el interés socioespacial de esta investigación.",
       "mapTitle": "Red hídrica de San Francisco",
+      "mapOpens": {
+        "title": "EOT de San Francisco, artículo 6: vocación de desarrollo municipal",
+        "image": {
+          "src": "/images/storymap/problema-eot-articulo-6.jpg",
+          "alt": "Artículo 6 del Esquema de Ordenamiento Territorial, De la vocación de desarrollo municipal: matriz con siete vocaciones (agro-silvo-pastoril, ecoturística, forestal, minería, hidroenergético, manufactura y servicios ambientales y biodiversidad), cada una con su nombre corto y su descripción",
+          "width": 775,
+          "height": 685
+        }
+      },
       "map": {
         "src": "/images/storymap/mapa-red-hidrica-san-francisco.jpg",
         "alt": "Mapa de la red hídrica del municipio de San Francisco: cientos de quebradas en azul claro que bajan por las laderas del municipio, los ríos Cocorná, Samaná y Claro en azul oscuro sobre sus límites, y recuadros de localización en Antioquia y Colombia",

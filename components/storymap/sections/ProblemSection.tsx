@@ -25,7 +25,7 @@ export function ProblemSection({ content }: { content: ProblemSectionContent }) 
             <BulletList items={content.items} />
           </div>
           <figure className="min-w-0">
-            <ZoomableMap map={content.map} title={content.mapTitle} />
+            <ZoomableMap map={content.map} title={content.mapTitle} opens={content.mapOpens} />
           </figure>
         </div>
         {content.actors && (

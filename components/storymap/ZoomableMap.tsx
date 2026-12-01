@@ -7,15 +7,25 @@ import { FigureDialog } from "./FigureDialog";
 /**
  * A map shown in its card that opens in large in a modal (with an X to
  * close), so reading its details never takes the reader off the page.
+ * With `opens`, the click shows that figure instead of the map itself
+ * (e.g. the planning document the map stands for).
  */
-export function ZoomableMap({ map, title }: { map: MapFigure; title: string }) {
+export function ZoomableMap({
+  map,
+  title,
+  opens,
+}: {
+  map: MapFigure;
+  title: string;
+  opens?: { title: string; image: MapFigure };
+}) {
   return (
     <FigureDialog
       content={{
-        cta: `Ver en grande: ${title}`,
-        title,
+        cta: opens ? `Ver: ${opens.title}` : `Ver en grande: ${title}`,
+        title: opens?.title ?? title,
         placeholder: "",
-        image: map,
+        image: opens?.image ?? map,
       }}
     >
       <Image

@@ -50,4 +50,22 @@ describe("ProblemSection", () => {
     expect(screen.getByText("desde el habitar.")).toBeInTheDocument();
     expect(screen.getByText("Seguir esa disputa.")).toBeInTheDocument();
   });
+
+  it("opens another figure instead of the map when the content names one", () => {
+    const { container } = render(
+      <ProblemSection
+        content={{
+          ...content,
+          mapOpens: {
+            title: "Artículo 6",
+            image: { src: "/images/art6.jpg", alt: "Matriz del artículo 6", width: 775, height: 685 },
+          },
+        }}
+      />,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Ver: Artículo 6" }));
+    const dialog = container.querySelector("dialog")!;
+    expect(dialog.hasAttribute("open")).toBe(true);
+    expect(dialog.querySelector('img[alt="Matriz del artículo 6"]')).not.toBeNull();
+  });
 });

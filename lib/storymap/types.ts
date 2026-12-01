@@ -119,6 +119,8 @@ export interface ProblemSectionContent {
   map: MapFigure;
   /** Name of the map, used as the heading of its enlarged view. */
   mapTitle: string;
+  /** Optional figure a click on the map opens instead of the map itself. */
+  mapOpens?: { title: string; image: MapFigure };
   /** Optional row under the map: who disputes the water, side by side. */
   actors?: {
     lead: string;
