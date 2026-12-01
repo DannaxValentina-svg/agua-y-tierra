@@ -41,6 +41,8 @@ export interface CoverSectionContent {
     name: string;
     role: string;
   };
+  /** Optional institutional logo shown at the top of the cover card. */
+  logo?: MapFigure;
   /** Optional line above the animated cue at the foot of the cover. */
   scrollCue?: string;
   /** Labels for the optional "fullscreen" toggle on the cover. */

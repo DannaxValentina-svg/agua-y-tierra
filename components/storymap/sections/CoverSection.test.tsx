@@ -29,4 +29,18 @@ describe("CoverSection", () => {
     render(<CoverSection content={{ ...content, scrollCue: undefined }} />);
     expect(screen.queryByText("baja por el río")).not.toBeInTheDocument();
   });
+
+  it("shows the institutional logo only when the content has one", () => {
+    const { rerender } = render(<CoverSection content={content} />);
+    expect(screen.queryByRole("img")).not.toBeInTheDocument();
+    rerender(
+      <CoverSection
+        content={{
+          ...content,
+          logo: { src: "/images/storymap/logo-udea-iner.png", alt: "Universidad de Antioquia", width: 1245, height: 394 },
+        }}
+      />,
+    );
+    expect(screen.getByRole("img", { name: "Universidad de Antioquia" })).toBeInTheDocument();
+  });
 });

@@ -15,6 +15,12 @@
         "name": "Danna Valentina Castiblanco Castellanos",
         "role": "Directora: Denisse Roca-Servat"
       },
+      "logo": {
+        "src": "/images/storymap/logo-udea-iner.png",
+        "alt": "Universidad de Antioquia · Instituto de Estudios Regionales",
+        "width": 1245,
+        "height": 394
+      },
       "fullscreen": {
         "enter": "Pantalla completa",
         "exit": "Salir de pantalla completa"
