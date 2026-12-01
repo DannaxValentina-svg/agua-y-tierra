@@ -1,6 +1,7 @@
 import type { StorymapContent, StorymapSection } from "@/lib/storymap/types";
 import { RiverBackground } from "./RiverBackground";
 import { FullscreenButton } from "./FullscreenButton";
+import { CardPager } from "./CardPager";
 import { CoverSection } from "./sections/CoverSection";
 import { EpigraphSection } from "./sections/EpigraphSection";
 import { QuestionSection } from "./sections/QuestionSection";
@@ -61,6 +62,7 @@ export function StoryMap({ content }: { content: StorymapContent }) {
 
   return (
     <>
+      <CardPager />
       {fullscreen && (
         // Outside the centered column on purpose: with no positioned
         // ancestor it sits in the page's top-right corner and scrolls away
@@ -74,8 +76,9 @@ export function StoryMap({ content }: { content: StorymapContent }) {
       <div className="relative mx-auto max-w-[1100px] px-[max(16px,env(safe-area-inset-left,0px))] sm:px-[max(16px,env(safe-area-inset-right,0px))]">
         <RiverBackground />
         {content.sections.map((section) => (
-          // Each section is a snap point, centered (cards sit in the middle).
-          <div key={section.id} className="snap-center">
+          // Each section is a snap point one screen tall; snap-always stops
+          // a fast scroll at every card instead of skipping past it.
+          <div key={section.id} data-card className="snap-start snap-always">
             {renderSection(section)}
           </div>
         ))}

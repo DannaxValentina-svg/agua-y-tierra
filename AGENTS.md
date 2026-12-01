@@ -66,6 +66,17 @@ edge on desktop but revert to left-aligned on narrow screens (below
 Tailwind's `sm` breakpoint) for readability — see `Section.tsx`, `Eyebrow.tsx`,
 and `PullQuote.tsx` for the `sm:`-gated classes that implement this.
 
+### One card per screen
+
+On wide screens (Tailwind's `sm` and up) every section is exactly one
+screen tall and is a mandatory scroll-snap point. `FitToScreen` (used by
+`Section.tsx`) scales a card down, never up, when it is taller than the
+screen, so it always fits whole; `CardPager` makes one wheel gesture,
+arrow key or Page Up/Down move exactly one card, whatever the mouse or
+touchpad. Both stay off on phones (cards stack tall there and scroll
+freely) and `CardPager` pauses while a dialog is open. A new section type
+should render through `Section` so it gets this for free.
+
 ### Testing
 
 Unit tests run on Vitest + React Testing Library + jsdom (see

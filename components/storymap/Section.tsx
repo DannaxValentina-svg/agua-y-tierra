@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { FitToScreen } from "./FitToScreen";
 
 export function Section({
   children,
@@ -19,11 +20,11 @@ export function Section({
       ? "items-start text-left sm:items-end sm:text-right"
       : "";
 
+  // On wide screens every section is exactly one screen tall, its card
+  // shrunk to fit if needed, so one scroll always moves one card.
   return (
-    <section
-      className={`relative z-[1] flex min-h-[100svh] flex-col justify-center py-[3svh] ${alignment} ${className}`}
-    >
-      {children}
+    <section className="relative z-[1] min-h-[100svh] sm:h-[100svh] sm:min-h-0 sm:overflow-hidden">
+      <FitToScreen className={`${alignment} ${className}`}>{children}</FitToScreen>
     </section>
   );
 }

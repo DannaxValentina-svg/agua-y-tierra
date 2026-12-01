@@ -142,8 +142,9 @@ body {
 }
 
 /* Scroll snapping between sections, set by meta.scrollSnap in
-   content/storymap.json (rendered as <html data-snap>). Sections taller
-   than the screen still scroll freely inside. */
+   content/storymap.json (rendered as <html data-snap>). On wide screens
+   each section is one screen tall (see FitToScreen); on phones the taller
+   ones still scroll freely inside. */
 html[data-snap="mandatory"] {
   scroll-snap-type: y mandatory;
 }
