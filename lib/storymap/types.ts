@@ -119,6 +119,13 @@ export interface ProblemSectionContent {
   map: MapFigure;
   /** Name of the map, used as the heading of its enlarged view. */
   mapTitle: string;
+  /** Optional row under the map: who disputes the water, side by side. */
+  actors?: {
+    lead: string;
+    items: { name: string; body: string }[];
+  };
+  /** Optional closing line across the card's foot. */
+  closing?: string;
 }
 
 /** A button on a roadmap card that opens the navigation map in a dialog. */

@@ -7,15 +7,16 @@ import { ZoomableMap } from "../ZoomableMap";
 
 /**
  * A card set to the left of the page, so it reads apart from the wide
- * territory card before it: the lines that state the problem, and the map
- * (which opens in large) beside them.
+ * territory card before it: the lines that state the problem with the map
+ * (which opens in large) beside them, then the actors in dispute side by
+ * side, and a closing line across the foot.
  */
 export function ProblemSection({ content }: { content: ProblemSectionContent }) {
   return (
     <Section>
-      <Panel className="w-full" maxWidthClassName="max-w-[54rem]">
+      <Panel className="w-full" maxWidthClassName="max-w-[60rem]">
         <Eyebrow>{content.eyebrow}</Eyebrow>
-        <h2 className="mb-6 font-display text-[clamp(1.7rem,4.4vw,2.8rem)] font-semibold leading-[1.08] text-balance">
+        <h2 className="mb-4 font-display text-[clamp(1.7rem,4.4vw,2.8rem)] font-semibold leading-[1.08] text-balance">
           {content.title}
         </h2>
         {/* Mirrors the territory card before it: lines first, map on the right. */}
@@ -27,6 +28,26 @@ export function ProblemSection({ content }: { content: ProblemSectionContent }) 
             <ZoomableMap map={content.map} title={content.mapTitle} />
           </figure>
         </div>
+        {content.actors && (
+          <div className="mt-5 text-left">
+            <p className="max-w-[44rem]">{content.actors.lead}</p>
+            <ul className="mt-3 grid gap-4 sm:grid-cols-3 sm:gap-5">
+              {content.actors.items.map((actor) => (
+                <li key={actor.name} className="border-l-2 border-tierra pl-3">
+                  <b className="block font-label text-[0.78rem] uppercase tracking-[0.12em] text-ink">
+                    {actor.name}
+                  </b>
+                  <span className="text-muted">{actor.body}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+        {content.closing && (
+          <p className="mt-5 border-t border-panel-brd pt-4 text-left text-[1.08rem] font-semibold text-ink">
+            {content.closing}
+          </p>
+        )}
       </Panel>
     </Section>
   );

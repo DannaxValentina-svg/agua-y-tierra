@@ -29,4 +29,25 @@ describe("ProblemSection", () => {
     fireEvent.click(screen.getByRole("button", { name: "Ver en grande: Red hídrica" }));
     expect(container.querySelector("dialog")!.hasAttribute("open")).toBe(true);
   });
+
+  it("lays the actors side by side and closes with the research interest", () => {
+    render(
+      <ProblemSection
+        content={{
+          ...content,
+          actors: {
+            lead: "Varios actores:",
+            items: [
+              { name: "El Estado", body: "con sus planes." },
+              { name: "El campesinado", body: "desde el habitar." },
+            ],
+          },
+          closing: "Seguir esa disputa.",
+        }}
+      />,
+    );
+    expect(screen.getByText("El Estado")).toBeInTheDocument();
+    expect(screen.getByText("desde el habitar.")).toBeInTheDocument();
+    expect(screen.getByText("Seguir esa disputa.")).toBeInTheDocument();
+  });
 });
