@@ -674,7 +674,16 @@
         "sostiene la tensión entre mundos que no se reconcilian,",
         "y se produce en lo común."
       ],
-      "statement": "Si el espacio se produce relacionalmente, entonces pueden existir ordenamientos territoriales de diverso origen, hechos desde el agua y desde quienes lo habitan."
+      "statement": "Si el espacio se produce relacionalmente, entonces pueden existir ordenamientos territoriales de diverso origen, hechos desde el agua y desde quienes lo habitan.",
+      "photo": {
+        "caption": "Re-existencia",
+        "image": {
+          "src": "/images/storymap/aporte-olla-reexistencia.jpg",
+          "alt": "Una olla de aluminio en desuso convertida en matera, con una planta de hojas rosadas y verdes, junto a un vaso de plástico reutilizado donde crece un arbolito, sobre un muro al lado de la huerta",
+          "width": 1280,
+          "height": 960
+        }
+      }
     },
     {
       "type": "string-figure",

@@ -385,6 +385,8 @@ export interface ClaimSectionContent {
   lead: string;
   points: string[];
   statement: string;
+  /** Optional field photo taped beside the card, on its left. */
+  photo?: TapedPhoto;
 }
 
 /**
