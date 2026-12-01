@@ -14,19 +14,19 @@ export function MethodologySection({
   content: MethodologySectionContent;
 }) {
   const panel = (
-    <Panel className={content.cards ? "flex-1 basis-[20rem]" : ""}>
-      <Eyebrow align="right">{content.eyebrow}</Eyebrow>
-      <h2 className="mb-4 sm:ml-auto max-w-[34rem] font-display text-[clamp(1.7rem,4.4vw,2.8rem)] font-semibold leading-[1.08] text-balance">
+    <Panel className={content.cards ? "min-w-0 flex-1 basis-[20rem]" : "w-full"} maxWidthClassName={content.cards ? "max-w-none" : "max-w-[62rem]"}>
+      <Eyebrow>{content.eyebrow}</Eyebrow>
+      <h2 className="mb-4 max-w-[44rem] font-display text-[clamp(1.7rem,4.4vw,2.8rem)] font-semibold leading-[1.08] text-balance">
         {content.title}
       </h2>
       {content.paragraphs.map((paragraph, index) => (
-        <p key={index} className="sm:ml-auto mb-4 max-w-[34rem] last:mb-0">
+        <p key={index} className="mb-4 max-w-[44rem] last:mb-0">
           <InlineText text={paragraph} />
         </p>
       ))}
-      {content.table && <Table table={content.table} className="sm:ml-auto" />}
+      {content.table && <Table table={content.table} />}
       {content.fieldwork && (
-        <div className="mt-[1.2rem] max-w-[34rem] text-left">
+        <div className="mt-[1.2rem] max-w-[44rem]">
           <p className="font-label text-[0.7rem] font-bold uppercase tracking-[0.14em] text-accent">
             <InlineText text={content.fieldwork.heading} />
           </p>
@@ -49,15 +49,15 @@ export function MethodologySection({
         </div>
       )}
       {content.pullQuote && (
-        <PullQuote quote={content.pullQuote} align="right" />
+        <PullQuote quote={content.pullQuote} />
       )}
     </Panel>
   );
 
   return (
-    <Section align="right">
+    <Section>
       {content.cards ? (
-        <div className="ml-auto flex max-w-[55rem] flex-col flex-wrap items-start gap-4 sm:flex-row-reverse sm:items-center">
+        <div className="flex w-full max-w-[62rem] flex-col items-start gap-4 sm:flex-row sm:items-center">
           {panel}
           <CardList cards={content.cards} />
         </div>

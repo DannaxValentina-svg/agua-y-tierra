@@ -8,9 +8,13 @@ export function ObjectivesSection({ content }: { content: ObjectivesSectionConte
   const right = content.align === "right";
   return (
     <Section align={content.align}>
-      <Panel>
+      <Panel className="w-full" maxWidthClassName="max-w-[62rem]">
         <Eyebrow align={content.align}>{content.eyebrow}</Eyebrow>
-        <NumberedList items={content.items} marker="drop" className={right ? "sm:ml-auto" : ""} />
+        <NumberedList
+          items={content.items}
+          marker="drop"
+          className={`max-w-[52rem] [&>li]:text-[1.08rem] ${right ? "sm:ml-auto" : ""}`}
+        />
       </Panel>
     </Section>
   );

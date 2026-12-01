@@ -14,7 +14,7 @@ export function RoadmapSection({ content }: { content: RoadmapSectionContent }) 
   return (
     <Section>
       <div
-        className={`relative mx-auto max-w-[44rem] rounded-2xl border-2 border-dashed border-accent bg-panel p-[clamp(28px,6vw,64px)] text-center ${clickable}`}
+        className={`relative mx-auto w-full max-w-[62rem] rounded-2xl border-2 border-dashed border-accent bg-panel p-[clamp(28px,6vw,64px)] text-center ${clickable}`}
       >
         <p className="font-label text-[0.76rem] font-bold uppercase tracking-[0.18em] text-accent">
           {content.tag}
@@ -22,7 +22,7 @@ export function RoadmapSection({ content }: { content: RoadmapSectionContent }) 
         <h2 className="mt-[0.8rem] mb-[0.4rem] font-display text-[clamp(1.7rem,4.4vw,2.8rem)] font-semibold leading-[1.08] text-balance">
           {content.title}
         </h2>
-        <p className="mx-auto max-w-[34rem] text-muted">
+        <p className="mx-auto max-w-[40rem] text-[1.08rem] text-muted">
           <InlineText text={content.body} />
         </p>
         {content.navigationMap && map && (

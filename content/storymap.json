@@ -145,7 +145,6 @@
     {
       "type": "question",
       "id": "pregunta",
-      "align": "right",
       "eyebrow": "La pregunta",
       "question": "¿Cómo configura el agua el espacio de la finca, la vereda y la cuenca del río Santo Domingo, articulando las prácticas de cuidado, la gestión comunitaria y la autonomía campesina, en tensión con el ordenamiento territorial institucional?"
     },
@@ -173,7 +172,6 @@
     {
       "type": "methodology",
       "id": "metodologia",
-      "align": "right",
       "eyebrow": "Metodología",
       "title": "Del taller que no fue, al acompañamiento",
       "paragraphs": [

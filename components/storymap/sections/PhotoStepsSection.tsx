@@ -40,8 +40,8 @@ function PhotoNote({ text }: { text: string }) {
 export function PhotoStepsSection({ content }: { content: PhotoStepsSectionContent }) {
   return (
     <Section>
-      <div className="flex w-full flex-col items-center gap-10 md:flex-row md:items-center md:gap-8">
-        <div className="flex w-full flex-1 flex-col items-center">
+      <div className="flex w-full max-w-[62rem] flex-col items-center gap-10 md:flex-row md:items-center md:gap-8">
+        <div className="flex w-full flex-col items-center md:w-[17rem] md:flex-none">
           <div className="flex w-full flex-nowrap items-start justify-center gap-[6%] pt-3 md:flex-col md:items-center md:gap-9">
             {content.photos.map((photo, index) => (
               <TapedPhotoFigure
@@ -55,13 +55,13 @@ export function PhotoStepsSection({ content }: { content: PhotoStepsSectionConte
           </div>
           {content.closing && <PhotoNote text={content.closing} />}
         </div>
-        <Panel className="w-full md:w-auto md:flex-1">
+        <Panel className="w-full min-w-0 md:flex-1" maxWidthClassName="max-w-none">
           <Eyebrow>{content.eyebrow}</Eyebrow>
           <h2 className="mb-2 font-display text-[clamp(1.7rem,4.4vw,2.8rem)] font-semibold leading-[1.08] text-balance">
             {content.title}
           </h2>
-          <p className="text-[0.9rem] text-muted">{content.stepsHeading}</p>
-          <NumberedList items={content.steps} />
+          <p className="text-[1rem] text-muted">{content.stepsHeading}</p>
+          <NumberedList items={content.steps} className="[&>li]:text-[1.08rem]" />
         </Panel>
       </div>
     </Section>
