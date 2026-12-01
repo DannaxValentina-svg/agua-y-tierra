@@ -33,7 +33,7 @@ export function ProblemSection({ content }: { content: ProblemSectionContent }) 
             <p className="max-w-[44rem]">{content.actors.lead}</p>
             <ul className="mt-3 grid gap-4 sm:grid-cols-3 sm:gap-5">
               {content.actors.items.map((actor) => (
-                <li key={actor.name} className="border-l-2 border-tierra pl-3">
+                <li key={actor.name} className="border-l-2 border-accent pl-3">
                   <b className="block font-label text-[0.78rem] uppercase tracking-[0.12em] text-ink">
                     {actor.name}
                   </b>
