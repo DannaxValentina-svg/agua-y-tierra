@@ -57,10 +57,9 @@ usable as ordinary utilities (`bg-panel`, `text-accent`, `border-panel-brd`,
 etc.). Dark mode follows `prefers-color-scheme` by default, with a manual
 `[data-theme="dark"]`/`[data-theme="light"]` escape hatch.
 
-A couple of effects have no Tailwind equivalent and stay as handwritten CSS
-in `globals.css`: the polaroid corner-cut mask (`.photo-stamp`, a
-multi-gradient `mask-composite` trick) and the `pour` keyframe used by the
-scroll cue.
+A few effects have no Tailwind equivalent and stay as handwritten CSS in
+`globals.css`, such as the polaroid corner-cut mask (`.photo-stamp`, a
+multi-gradient `mask-composite` trick).
 
 Right-aligned sections (`align: "right"` in the JSON) mirror to the right
 edge on desktop but revert to left-aligned on narrow screens (below

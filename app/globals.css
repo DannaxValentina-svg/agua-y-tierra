@@ -141,18 +141,6 @@ body {
   );
 }
 
-@keyframes pour {
-  0%,
-  100% {
-    opacity: 0.3;
-    transform: scaleY(0.7);
-  }
-  50% {
-    opacity: 1;
-    transform: scaleY(1);
-  }
-}
-
 /* Scroll snapping between sections, set by meta.scrollSnap in
    content/storymap.json (rendered as <html data-snap>). Sections taller
    than the screen still scroll freely inside. */
