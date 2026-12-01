@@ -174,6 +174,8 @@ export interface MethodologySectionContent {
   pullQuote?: PullQuote;
   /** Optional side cards, laid out like the cluster sections' cards. */
   cards?: CardItem[];
+  /** Optional field photo taped beside the fieldwork days. */
+  photo?: TapedPhoto;
 }
 
 /**

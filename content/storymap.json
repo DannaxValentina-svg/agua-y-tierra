@@ -189,6 +189,16 @@
         ],
         "extra": "Festival del Agua · 29 y 30 de noviembre de 2025"
       },
+      "photo": {
+        "caption": "Módulo 2: Agua y Suelo",
+        "image": {
+          "src": "/images/storymap/metodologia-modulo-agua-suelo.jpg",
+          "alt": "En primer plano, la guía del Módulo 2 de la Escuela Agroecológica ESAGRO, Agua y Suelo, Escuela El Algarrobo, octubre 8 y 9 de 2025; al fondo, la mística en el piso con semillas, frutos, herramientas y una vela",
+          "width": 960,
+          "height": 1280,
+          "focus": "50% 62%"
+        }
+      },
       "cards": [
         {
           "title": "Sistematización de experiencias",
