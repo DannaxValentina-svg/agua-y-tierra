@@ -41,15 +41,15 @@ export function PhotoStepsSection({ content }: { content: PhotoStepsSectionConte
   return (
     <Section>
       <div className="flex w-full max-w-[62rem] flex-col items-center gap-10 md:flex-row md:items-center md:gap-8">
-        <div className="flex w-full flex-col items-center md:w-[17rem] md:flex-none">
+        <div className="flex w-full flex-col items-center md:w-[24rem] md:flex-none">
           <div className="flex w-full flex-nowrap items-start justify-center gap-[6%] pt-3 md:flex-col md:items-center md:gap-9">
             {content.photos.map((photo, index) => (
               <TapedPhotoFigure
                 key={index}
                 photo={photo}
                 index={index}
-                className="w-[min(46%,14rem)] md:w-[15rem]"
-                sizes="(min-width: 768px) 240px, 46vw"
+                className="w-[min(47%,18rem)] md:w-[22rem]"
+                sizes="(min-width: 768px) 352px, 47vw"
               />
             ))}
           </div>
