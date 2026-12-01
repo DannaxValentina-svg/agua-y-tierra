@@ -86,7 +86,8 @@ export interface ObjectivesSectionContent {
 export type ContextStep = {
   /** Short name on the step's tab, e.g. "San Francisco". */
   label: string;
-  items: BulletItem[];
+  /** Optional lines read beside the map; a map with nothing beside it spans the card. */
+  items?: BulletItem[];
 } & ({ map: MapFigure; photos?: TapedPhoto[] } | { photos: TapedPhoto[]; map?: never });
 
 /**

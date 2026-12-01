@@ -19,6 +19,9 @@ export function ContextZoom({
   const [current, setCurrent] = useState(0);
   const step = steps[current];
   const isLast = current === steps.length - 1;
+  const hasItems = Boolean(step.items?.length);
+  // Lines or small photos beside the map; with neither, the map spans the card.
+  const hasSide = hasItems || Boolean(step.map && step.photos?.length);
 
   return (
     <div className="mt-2 text-left">
@@ -50,7 +53,7 @@ export function ContextZoom({
         className="grid items-center gap-5 transition-opacity duration-500 starting:opacity-0 sm:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] sm:gap-7"
       >
         {step.map ? (
-          <figure className="min-w-0">
+          <figure className={`min-w-0 ${hasSide ? "" : "sm:col-span-2 sm:mx-auto sm:w-full sm:max-w-[46rem]"}`}>
             <ZoomableMap map={step.map} title={step.label} />
           </figure>
         ) : (
@@ -78,12 +81,13 @@ export function ContextZoom({
             </div>
           </div>
         )}
+        {hasSide && (
         <div
           className={`min-w-0 [&>ul]:mt-0 ${step.map ? "" : "sm:col-span-2 sm:mx-auto sm:max-w-[36rem]"}`}
         >
-          <BulletList items={step.items} />
+          {hasItems && <BulletList items={step.items!} />}
           {step.map && step.photos && (
-            <div className="mt-6 flex gap-4 px-1">
+            <div className={`${hasItems ? "mt-6" : ""} flex gap-4 px-1`}>
               {step.photos.map((photo, index) => (
                 <TapedPhotoFigure
                   key={photo.caption}
@@ -97,6 +101,7 @@ export function ContextZoom({
             </div>
           )}
         </div>
+        )}
       </div>
 
       <div className="mt-5 flex">

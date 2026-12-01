@@ -62,4 +62,11 @@ describe("ContextZoom", () => {
     fireEvent.click(screen.getByRole("button", { name: "Cerrar", hidden: true }));
     expect(dialog.hasAttribute("open")).toBe(false);
   });
+
+  it("shows a scale with no lines as the map alone", () => {
+    render(<ContextZoom steps={[{ label: "Municipio", map: map("municipio") }]} zoomIn="Acercarse" zoomOut="Volver" />);
+    expect(shown("Mapa de municipio")).toBe(true);
+    // Only the tabs remain as a list: no bullet lines beside the map.
+    expect(screen.queryAllByRole("list")).toHaveLength(1);
+  });
 });

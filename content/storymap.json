@@ -42,12 +42,6 @@
       "steps": [
         {
           "label": "San Francisco",
-          "items": [
-            {
-              "title": "Localización general.",
-              "body": "Municipio de bosques y agua en el Oriente lejano; su misma riqueza hídrica lo puso en el mapa de la guerra y hoy en el de la disputa por sus fuentes."
-            }
-          ],
           "map": {
             "src": "/images/storymap/mapa-zoom-localizacion.jpg",
             "alt": "Mapa de localización del municipio de San Francisco en cuatro recuadros: Colombia, el departamento de Antioquia, la subregión del Oriente antioqueño con sus zonas (altiplano, embalses, bosques y páramo) y el municipio con sus veredas",
@@ -68,16 +62,6 @@
         },
         {
           "label": "El Pajuí y El Algarrobo",
-          "items": [
-            {
-              "title": "Localización de la vereda.",
-              "body": "Laderas y quebradas regadas por afluentes del río Santo Domingo."
-            },
-            {
-              "title": "Localización de la finca.",
-              "body": "Finca-escuela de la Asociación Campesina de Antioquia."
-            }
-          ],
           "map": {
             "src": "/images/storymap/mapa-zoom-pajui-algarrobo.jpg",
             "alt": "Mapa de la vereda El Pajuí, delimitada en rojo sobre imagen satelital, con la finca El Algarrobo y la ESAGRO marcadas y ampliadas en un círculo",
@@ -87,12 +71,6 @@
         },
         {
           "label": "La ACA y la ESAGRO",
-          "items": [
-            {
-              "title": "La ACA y la ESAGRO.",
-              "body": "La organización campesina y su escuela agroecológica."
-            }
-          ],
           "photos": [
             {
               "caption": "Agua y tierra para cosechar dignidad",
