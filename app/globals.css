@@ -18,6 +18,8 @@
   --panel-brd: rgba(46, 42, 34, 0.14);
   --sand: #c9b79b;
   --stamp: #faf6ec;
+  /* The green UdeA logo turns cream on dark panels, where green would sink. */
+  --logo-filter: none;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -34,6 +36,7 @@
     --panel-brd: rgba(236, 228, 214, 0.16);
     --sand: #3a3222;
     --stamp: #efe9da;
+    --logo-filter: brightness(0) invert(0.9) sepia(0.15);
     color-scheme: dark;
   }
 }
@@ -51,6 +54,7 @@
   --panel-brd: rgba(236, 228, 214, 0.16);
   --sand: #3a3222;
   --stamp: #efe9da;
+  --logo-filter: brightness(0) invert(0.9) sepia(0.15);
   color-scheme: dark;
 }
 

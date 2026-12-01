@@ -9,19 +9,6 @@ export function CoverSection({ content }: { content: CoverSectionContent }) {
   return (
     <Section center>
       <Panel className="mx-auto max-w-[40rem] text-center" maxWidthClassName="max-w-[40rem]">
-        {content.logo && (
-          /* A light plate keeps the green logo readable in dark mode too. */
-          <div className="mx-auto mb-8 w-fit rounded-md bg-stamp px-4 py-3">
-            <Image
-              src={content.logo.src}
-              alt={content.logo.alt}
-              width={content.logo.width}
-              height={content.logo.height}
-              priority
-              className="h-auto w-[min(16rem,62vw)]"
-            />
-          </div>
-        )}
         <h1 className="font-display text-[clamp(2.3rem,6.6vw,4.4rem)] font-semibold leading-[1.02] tracking-[-0.01em] text-balance">
           {content.title}
         </h1>
@@ -37,6 +24,19 @@ export function CoverSection({ content }: { content: CoverSectionContent }) {
         <div className="mt-6 [&>p]:mb-0">
           <Eyebrow justify="center">{content.eyebrow}</Eyebrow>
         </div>
+        {content.logo && (
+          /* The institutional mark signs the card off, under the program line. */
+          <div className="mx-auto mt-6 w-fit border-t border-panel-brd pt-6">
+            <Image
+              src={content.logo.src}
+              alt={content.logo.alt}
+              width={content.logo.width}
+              height={content.logo.height}
+              priority
+              className="h-auto w-[min(13rem,56vw)] [filter:var(--logo-filter)]"
+            />
+          </div>
+        )}
       </Panel>
       <ScrollCue>{content.scrollCue}</ScrollCue>
     </Section>
